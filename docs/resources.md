@@ -53,7 +53,8 @@ Install with the skills CLI: `npx skills add <owner/repo> --skill <name>`. Brows
 | `ui-ux-pro-max` | nextlevelbuilder/ui-ux-pro-max-skill (MIT): `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` | Searchable design data: 194 palettes with reasoning, 74 font pairings, 141 UX rules, 80 styles, a design-system generator and a pre-delivery checklist. Input for the design director, never the final answer |
 | `awesome-design-md` | VoltAgent/awesome-design-md (MIT) | DESIGN.md files of well-known product sites |
 | `ui-taste` | uizze.sh | Visual polish and judgement |
-| `landing-page-design` | elayadesign/ai-design-skills (MIT) | Landing page from scratch: intake questions, structure, conversion copy, full visual system |
+| `landing-page-design` | elayadesign/ai-design-skills (MIT, checked December 2026) | Reference only, do not install as an active skill: it fixes one font list, flat backgrounds, a grey heading gradient and a mandatory word reveal for every site, which fights our per-business design; it also asks intake questions. Its useful rules are already in [craft.md](craft.md#rules-adopted-from-other-skills) |
+| `figma-designer` | same repo (MIT) | Designs inside Figma with variables, text styles and components in every state. Install only when a Figma file is a deliverable |
 | `redesign-skill` | elayadesign/redesign-skill | Upgrading an existing site instead of starting over |
 | `motionsites-web-builder` | MotionSites | Reference designs, 58 effect recipes, screenshot review loop |
 | `design-taste-frontend`, `impeccable` | skills.sh | Pushing visuals past generic output, design critique |

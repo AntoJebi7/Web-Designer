@@ -86,3 +86,16 @@ Pick one pairing archetype:
 | Menu leaves page scrollable | Lock body scroll; close on link, Esc and resize |
 
 Working code for 58 of these effects: the `references/techniques/` folder of the MotionSites Web Builder skill (see [resources.md](resources.md)).
+
+## Rules adopted from other skills
+
+Checked against our rules and kept because they hold for every site:
+
+- **Nested radius:** when a shape sits inside another with a gap under 32px, inner radius = outer radius minus gap (skip if the result is 2px or less).
+- **No orphans:** `text-wrap: balance` on headings, `text-wrap: pretty` on body text. Break hero lines where the thought breaks, never mid-phrase.
+- **Hero measure:** headline and subheading capped near 680px wide (or about 20 to 28 characters a line for display sizes).
+- **Snap to the scale:** every size, space and radius comes from the token scale. No one-off values such as `text-[19px]`.
+- **Borders all the way round or not at all** on cards.
+- **Every state designed:** hover, focus, active, disabled, loading, empty, error and success.
+- **Real content:** real names, prices, times and photos of this business, never lorem or generic stock UI.
+
