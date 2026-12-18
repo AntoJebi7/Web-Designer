@@ -50,7 +50,7 @@ Install with the skills CLI: `npx skills add <owner/repo> --skill <name>`. Brows
 | `web-quality-audit`, `performance`, `accessibility`, `seo` | addyosmani/web-quality-skills (MIT) | Lighthouse and Core Web Vitals fixes |
 | `react-view-transitions` | vercel-labs/agent-skills | Correct native page transitions in Next.js |
 | `anti-slop` | miqdadbadjuber/anti-slop (MIT) | PASS or FAIL against 40 generic-design rules |
-| `ui-ux-pro-max` | nextlevelbuilder/ui-ux-pro-max-skill (MIT): `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` | Searchable design data: 194 palettes with reasoning, 74 font pairings, 141 UX rules, 80 styles, a design-system generator and a pre-delivery checklist. Input for the design director, never the final answer |
+| `ui-ux-pro-max` | nextlevelbuilder/ui-ux-pro-max-skill (MIT): `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` | Searchable design data: 194 palettes, 74 font pairings, 141 UX rules, 80 styles, a design-system generator and a pre-delivery checklist. Input for the design director, never the final answer. Its palette rows are category defaults: never use one as the palette ([brand.md](brand.md#banned-colour-sources)). Its pairings lean on overused faces; use its font data (axes, popularity, licences) for lookups |
 | `awesome-design-md` | VoltAgent/awesome-design-md (MIT) | DESIGN.md files of well-known product sites |
 | `ui-taste` | uizze.sh | Visual polish and judgement |
 | `landing-page-design` | elayadesign/ai-design-skills (MIT, checked December 2026) | Reference only, do not install as an active skill: it fixes one font list, flat backgrounds, a grey heading gradient and a mandatory word reveal for every site, which fights our per-business design; it also asks intake questions. Its useful rules are already in [craft.md](craft.md#rules-adopted-from-other-skills) |
@@ -60,6 +60,49 @@ Install with the skills CLI: `npx skills add <owner/repo> --skill <name>`. Brows
 | `design-taste-frontend`, `impeccable` | skills.sh | Pushing visuals past generic output, design critique |
 | `gsap-*` skills | GreenSock (official) | Correct GSAP, ScrollTrigger and React patterns |
 | GEO audits | zubair-trabzada/geo-seo-claude, Cognitic-Labs/geoskills | AI search visibility audits (this repo has its own `/geo-audit` too) |
+
+## Brand, colour and type tools
+
+The method is in [brand.md](brand.md). These are the tools it uses. Skills install once per machine; npm packages go in each site project.
+
+| Tool | Install | Use for |
+|---|---|---|
+| `better-colors`, `better-typography` (MIT) | `npx skills add jakubkrehel/skills --skill better-colors --skill better-typography` | Measured colour systems and type settings; never reports a value it did not measure |
+| `logo-design` (MIT) | `npx skills add https://github.com/rampstackco/claude-skills --skill logo-design` | SVG wordmark and monogram variants when the business has no logo, marked as a proposal |
+| `brand-studio` (MIT plugin: brief, strategy, identity system, review) | `/plugin marketplace add Israelmusondaayliffe/plugins` then install `brand-studio` from it | Positioning, personality and the five logo methods before any colour or font |
+| `impeccable` (Apache-2.0) | `npx skills add pbakaus/impeccable` | `colorize`, `typeset`, `layout` and its overused-font detector |
+| `design-taste-frontend` (taste-skill) | `npx skills add leonxlnx/taste-skill` | Trade palettes (`start.mjs deal`) and `gate.mjs` density checks |
+| `antislop` family (MIT) | `npx skills add miqdadbadjuber/anti-slop` | Default-font and stock-colour tells in review |
+| `ui-ux-pro-max` (MIT) | see the table above | Category convention and font lookups only |
+| DESIGN.md CLI (Apache-2.0, spec still alpha) | no install: `npx @google/design.md lint DESIGN.md`, `npx @google/design.md diff A.md B.md` | One token file the builder, checkers and people share; broken references and WCAG contrast in the lint |
+| Google Design MCP (free, no key) | `claude mcp add --transport http google-design https://design.googleapis.com/mcp` | `search_fonts` and `describe_font`: live axes, languages and usage notes for Google fonts |
+| Firecrawl `branding` (connected) | hosted connector | Existing brand and competitor colours, fonts and logos |
+| culori, colorjs.io (MIT) | `npm i -D culori colorjs.io` | Engines for `scripts/check-palette.mjs`: OKLCH, gamut, WCAG and APCA |
+| Leonardo (Apache-2.0) | `npm i -D @adobe/leonardo-contrast-colors` | Ramps built to target contrast ratios |
+| apcach (MIT) | `npm i -D apcach` | Pick the ramp step that hits a target APCA Lc |
+| node-vibrant, colorthief (MIT) | `npm i -D node-vibrant colorthief` | Swatches from a logo or product photo |
+| utopia-core (ISC) | `npm i -D utopia-core` | Fluid type and space `clamp()` scales |
+| fontaine, Capsize (MIT) | `npm i -D fontaine @capsizecss/core` | Metric-matched font fallbacks outside Next.js; Capsize also trims leading |
+| OKLCH picker (oklch.com), Leonardo web app, Huetone | web | Checking a ramp by eye; Huetone is no longer developed |
+
+Optional: the Google Fonts MCP (`claude mcp add google-fonts -- uvx google-fonts-mcp`, MIT, low adoption) for font search inside the agent; the OKLCH skill (`npx skills add jakubkrehel/oklch-skill`) only if `better-colors` lacks gamut detail; `modern-web-guidance` (`/plugin install modern-web-guidance@claude-plugins-official`) for current CSS such as `text-box-trim`.
+
+**Skip, with reasons:**
+
+| Tool | Why |
+|---|---|
+| Coolors for anything automated | Terms forbid palettes in template creators, applications and model training. Human mood reference only |
+| `ui-ux-pro-max` palette rows as final colours | Category defaults (`#2563EB`, `#6366F1`): exactly the generic look we must avoid |
+| The `apca-w3` package | Restrictive licence, unchanged since 2022. Use the APCA in colorjs.io |
+| A community SVG Logo Designer skill | Stale and no licence |
+| extract-design-system skill | Security audit warnings; Firecrawl `branding` covers the need |
+| Anthropic's `brand-guidelines` and `theme-factory` skills | Anthropic's own brand and preset themes, the opposite of a researched palette |
+| Monotype fonts MCP | Recommends paid fonts; no licence |
+| Colour MCP servers (standby-design-mcp, mcp-ink-design, tokven) | Unproven or missing repos; the local scripts are more reliable |
+| Fontsource MCP | Very low adoption and unclear licence; read the code first if ever needed |
+| logo-maker plugin as the default logo path | Paid and raster only, no SVG |
+| Image-model brand kits (taste brandkit, now imagegen-skills) | Needs a paid image model |
+| Khroma, Realtime Colors | Fine for a person to browse; terms for automated use not verified, never evidence |
 
 ## Checking tools
 
@@ -77,7 +120,8 @@ Install with the skills CLI: `npx skills add <owner/repo> --skill <name>`. Brows
 - Vercel Hobby: no commercial use, so no client sites on it.
 - Unicorn Studio free: badge and no commercial licence. Rive free: splash screen on exports.
 - Unsplash API: not for automated use. unDraw: no automated downloading.
-- Fontshare: no subsetting, converting or committing font files to a public repo. Pangram Pangram and Off-Type free fonts: personal trials only.
+- Fontshare: no subsetting, converting or committing font files to a public repo. Pangram Pangram and Off-Type free fonts: personal trials only. Every site keeps `fonts/LICENCES.md`.
+- Coolors: no palettes in automated builders or templates. `apca-w3`: do not ship a changed APCA in a public tool.
 - React Bits: use in client projects, never copy its source into this repo.
 - Sketchfab: CC0, CC BY or CC BY-SA only, credited. Never NonCommercial or Editorial.
 - anthropics/skills and vercel-labs/agent-skills have no repo-wide licence: check each skill's own licence before copying anything.

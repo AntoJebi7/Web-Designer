@@ -9,7 +9,7 @@ The lead (the main Claude session) owns the plan, the shared code (layout, token
 | Agent | Role | Writes | Runs |
 |---|---|---|---|
 | `business-researcher` | Content researcher | `research/brief.md` | First |
-| `design-director` | Design director, brand, UX | `DESIGN.md` Direction | After research |
+| `design-director` | Design director, brand, UX | `DESIGN.md` Direction and tokens, `palette.json` ([brand.md](brand.md)) | After research |
 | `copywriter` | Content strategist and copywriter | `content/site.ts` | In parallel with the foundation build |
 | `section-builder` | Front-end developer and motion designer, one per section | `components/sections/<Name>.tsx` | In parallel, after the hero |
 | `visual-reviewer` | Independent design critic | `review/visual-<n>.md` | After the build and each fix round |

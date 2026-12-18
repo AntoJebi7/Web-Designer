@@ -7,7 +7,7 @@ Adapted from the MIT-licensed references in the MotionSites Web Builder skill (C
 ## Composition
 
 - **One idea per first screen.** Logo, nav, one headline, one sub line, one or two buttons, one media plane, plus at most one quiet strip (logos, stats or socials). No cards, stat grids or icon rows in the first viewport unless they are the concept.
-- **The media carries the design, the UI stays quiet.** 3 to 5 nav links at 12 to 15px, pill buttons, sparse text.
+- **The media carries the design, the UI stays quiet.** 3 to 5 nav links at 14 to 16px, pill buttons, sparse text.
 - **Anchor the hero on purpose.** Pick one: centred stack, bottom-anchored (headline bottom left, secondary element bottom right), left column, or editorial four corners. Centred is the safe default, not the best one.
 - **Text and subject never collide.** Move the media (`object-position`, oversize 110 to 120%) before shrinking the text.
 - **Negative space:** sub line max 28 to 42rem; gutters 20 to 24px on mobile, 48 to 64px on desktop; section padding 128 to 176px vertical on desktop.
@@ -17,33 +17,34 @@ Adapted from the MIT-licensed references in the MotionSites Web Builder skill (C
 
 ## Typography
 
-Pick one pairing archetype:
+Choose faces by the method in [brand.md](brand.md#2-type) (type brief, an object from the business's world, a written reason for every family). Then pick one pairing archetype:
 
 1. **Editorial serif + neutral grotesk.** Italic serif for the headline or for 1 to 3 accent words inside a sans headline (accent words in a muted colour).
 2. **Single grotesk.** Headline at weight 400 to 500, never bold, tight tracking. Size and space do the work.
 3. **Heavy condensed display** for mega words: uppercase, 14 to 28vw, calm body face.
-4. **Mono micro-labels** for tech personality: 10 to 12px, uppercase, +0.15 to 0.3em tracking, 40 to 60% opacity (`01 / 05`, eyebrows, metadata).
+4. **Mono micro-labels** only for tech, data or code businesses: 12 to 13px, uppercase, +0.04 to +0.08em tracking, a muted text token that passes its contrast pair (`01 / 05`, metadata). Never as a "tech mood" on other businesses.
 
 | | Display / H1 | Mega type | Body | Labels |
 |---|---|---|---|---|
-| Size | 72 to 96px desktop, 36 to 48px mobile (`clamp()`) | 14 to 28vw | 14 to 18px | 10 to 13px |
+| Size | 72 to 96px desktop, 36 to 48px mobile (`clamp()` with a rem term) | 14 to 28vw | 16 to 20px | 12 to 14px |
 | Line height | 0.9 to 1.05 (0.95 sweet spot) | 0.75 to 0.88 | 1.5 to 1.6 | 1 to 1.3 |
-| Tracking | -0.02 to -0.05em | -0.04 to -0.08em | 0 to -0.01em | +0.15 to +0.3em |
-| Weight | 400 to 500 (300 for big numerals) | 800 to 900 | 300 to 400 | 500 to 600 |
+| Tracking | -0.02 to -0.05em | -0.04 to -0.08em | 0 | capitals +0.04 to +0.08em |
+| Weight | 400 to 500 (300 for big numerals) | 800 to 900 | 400 or more under 18px | 500 to 600 |
 
 - The H1 is 5 to 6 times the body size.
 - Break headlines by hand into 2 or 3 lines on desktop; let them flow on mobile.
-- Two families at most, plus an optional mono for labels. Load only the weights used.
-- Pairings that keep working: Instrument Serif italic + Inter; Geist alone; Manrope alone; Anton + Inter (poster); Kanit alone; Neue Haas or Helvetica Now (Swiss); a pixel or dot-matrix face + Inter.
+- Two families at most, plus an optional mono for code or data. Load only the weights used.
+- No stock pairings. Inter, Geist, Manrope, Instrument Serif and the other overused faces in [brand.md](brand.md#overused-defaults-need-a-written-reason) need a written reason in `DESIGN.md`. Script and handwritten faces stay within [their limits](brand.md#script-and-handwritten-fonts).
+- Body text: line length 45 to 75 characters, line height 1.5 to 1.65, left aligned. Full rules in [brand.md](brand.md#body-text-rules) and [density.md](density.md).
 - `font-variant-numeric: tabular-nums` on changing numbers; `-webkit-font-smoothing: antialiased`.
 
 ## Colour
 
-- **Palette:** one background, one foreground, one or two greys, at most one accent. The accent appears on no more than three element types (button fill, a dot, a glyph). Monochrome plus strong media wins most often.
-- **Hierarchy from opacity, not new colours:** text steps 100, 80, 60, 40%. Borders at 10 to 20% of the foreground.
+- **Palette:** built by [brand.md](brand.md#1-colour) from this business, checked by `scripts/check-palette.mjs`. One background, one foreground, one or two tinted greys, at most one accent. The accent appears on no more than three element types (button fill, a dot, a glyph). Monochrome plus strong media wins most often.
+- **Hierarchy from a few measured steps, not new colours:** `text` and `text-muted` from the neutral ramp, each passing its contrast pair (body Lc 75, other text Lc 60). Opacity only for decoration; dividers at 10 to 20% of the foreground, input borders at 3:1.
 - **The page background matches the media's edge colour,** so heroes need no overlay and never flash.
-- **Near-blacks and off-whites:** `#050505`, `#0a0a0a`, `#0c0c0c`; `#f0f0ee`, `#f7f5f0`, `#fcfcfc`.
-- Define tokens as HSL triplets (`--fg: 0 0% 100%`) so `hsl(var(--fg) / .6)` works. Theme the text selection colour.
+- **Near-blacks and off-whites tinted toward the brand hue:** dark surfaces at OKLCH lightness 0.14 to 0.20, papers at 0.97 to 0.99, chroma 0.004 to 0.02. Not pure black for large areas.
+- Define tokens in `oklch()` (`--fg: oklch(0.98 0.008 80)`). Transparency with `color-mix(in oklch, var(--fg) 60%, transparent)` or Tailwind v4 opacity modifiers. Gradients always `in oklch`. Theme the text selection colour.
 - **Banned by default:** purple to indigo gradients, glow orbs, blobs, a radial gradient as "the visual", heavy drop shadows.
 
 ## Surfaces and components
@@ -92,7 +93,7 @@ Working code for 58 of these effects: the `references/techniques/` folder of the
 Checked against our rules and kept because they hold for every site:
 
 - **Nested radius:** when a shape sits inside another with a gap under 32px, inner radius = outer radius minus gap (skip if the result is 2px or less).
-- **No orphans:** `text-wrap: balance` on headings, `text-wrap: pretty` on body text. Break hero lines where the thought breaks, never mid-phrase.
+- **No orphans:** `text-wrap: balance` on headings, `text-wrap: pretty` on body text (an extra: Firefox ignores it). Break hero lines where the thought breaks, never mid-phrase.
 - **Hero measure:** headline and subheading capped near 680px wide (or about 20 to 28 characters a line for display sizes).
 - **Snap to the scale:** every size, space and radius comes from the token scale. No one-off values such as `text-[19px]`.
 - **Borders all the way round or not at all** on cards.

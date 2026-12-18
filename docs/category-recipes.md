@@ -4,6 +4,8 @@ A detailed recipe for every category in [categories.md](categories.md): the feel
 
 How to use one: start from its values, then pass the [originality test](quality-standard.md#originality-test). The signature ideas are examples of ideas that come from the business itself; find this business's own version rather than copying one. Mobile versions follow [responsive.md](responsive.md).
 
+Fonts and colours named in a recipe are candidates to test, never answers. Pick them by [brand.md](brand.md): an overused default face (Inter, Geist, Manrope, Instrument Serif, Fraunces, Bricolage Grotesque and the rest of its list) needs a written reason in `DESIGN.md`. Body text stays at 16px or more.
+
 ## Contents
 
 - [Restaurant, cafe, bakery, bar](#restaurant-cafe-bakery-bar)

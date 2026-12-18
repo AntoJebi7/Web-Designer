@@ -6,10 +6,10 @@ Layout, alignment and usability rules. Read with [design-directions.md](design-d
 
 | Need | Use |
 |---|---|
-| Styling and tokens | Tailwind CSS (theme tokens in CSS variables) |
+| Styling and tokens | Tailwind CSS (theme tokens in CSS variables, colours in `oklch()`, generated from `DESIGN.md`) |
 | Accessible components | shadcn/ui on top of Radix UI primitives |
 | Class handling | `clsx` + `tailwind-merge` (the `cn()` helper) and `class-variance-authority` for variants |
-| Fonts | `next/font` (self-hosted, no layout shift) or Fontsource |
+| Fonts | `next/font` (self-hosted, no layout shift) or Fontsource with fontaine or Capsize fallbacks; chosen and licensed by [brand.md](brand.md#2-type) |
 | Fluid type and spacing | `clamp()` scales generated with Utopia (utopia.fyi) |
 | Icons | One Iconify family chosen for the direction, stroke and size matched to the type, plus custom SVG for business-specific items (see [stack.md](stack.md#latest-and-tailored)) |
 | Class order | `prettier-plugin-tailwindcss` |
@@ -22,18 +22,19 @@ Layout, alignment and usability rules. Read with [design-directions.md](design-d
 - **12-column grid** on desktop, 4 on mobile. Content snaps to columns. Nothing floats at an arbitrary offset.
 - **One left edge.** Headings, body text, buttons and images in a section share the same starting line unless the design breaks it on purpose.
 - **Centre alignment only for short blocks** (a hero line, a closing CTA). Paragraphs longer than two lines are left aligned.
-- **Line length** 60 to 75 characters for body text (`max-w-prose` or `max-w-[65ch]`).
+- **Line length** 45 to 75 characters for body text (`max-w-prose` or `max-w-[65ch]`), never over 80. Words per section and gaps follow [density.md](density.md).
 - **Vertical rhythm**: one spacing scale (4 or 8 based). Section padding uses the same 2 or 3 values across the site, larger on desktop.
 - **Optical alignment**: align icons and text by their visual centre. Pull large quotes and display type slightly into the margin when it looks off.
 - **Consistent cards**: same radius, padding, shadow and image ratio in a row. Equal heights in a grid row.
 - **Balanced headings**: `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
+- **Heading spacing**: more space above a heading than below it, so it belongs to its own content.
 
 ## Hierarchy
 
 - One clear primary action per screen. Secondary actions look secondary.
 - Size, weight and colour do the work; avoid boxes and borders around everything.
 - 3 or 4 type sizes per page plus the display size. No more.
-- Body text 16px minimum (18px on desktop for reading pages), line height 1.5 to 1.7.
+- Body text 16px minimum on every screen (18px on desktop for reading pages), line height 1.5 to 1.65, never justified.
 
 ## Usability
 

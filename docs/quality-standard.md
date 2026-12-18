@@ -151,7 +151,8 @@ A visitor who has seen a hundred AI-built sites must not recognise ours as one. 
 - Purple to blue (or teal to pink) gradient backgrounds, glow blobs, aurora meshes behind a centred headline.
 - Centred hero, two buttons, a grid of three or six identical cards with an icon on top.
 - Glass cards everywhere, a gradient border on every box, the same soft shadow on everything.
-- Default font with no decisions: Inter, Roboto, Poppins or system sans used at default sizes, weights and tracking.
+- Default font with no decisions: Inter, Roboto, Poppins or system sans used at default sizes, weights and tracking, or any overused face in [brand.md](brand.md#overused-defaults-need-a-written-reason) with no written reason. Script fonts on body text, buttons or long lines.
+- Stock colour: an untouched Tailwind or shadcn palette, a `ui-ux-pro-max` category palette, beige and terracotta "tasteful AI", muddy olive or khaki by accident. Every colour needs a source in this business ([brand.md](brand.md#1-colour)).
 - One default icon set dropped in as is; emoji as decoration; sparkle icons for "AI".
 - Stock or generated images that could belong to any company: handshakes, laptops, smiling teams, abstract 3D shapes, people with wrong hands or melted text.
 - Every section the same height, same padding, same fade-up animation.

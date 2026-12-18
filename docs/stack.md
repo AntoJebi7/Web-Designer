@@ -68,6 +68,7 @@ Preview deploys for every change; production only after the quality gate. After 
 
 **Tailored, never default:**
 - **Icons:** pick one family per site to match the direction and type, from Iconify (one API, 289 sets, licence per set). Examples: Phosphor duotone or fill for warm brands, Tabler or Hugeicons for crisp tech, Remix for bold. Set stroke width to match the body text weight, size icons to the type scale and colour them with the palette. Draw custom SVG icons for anything specific to the business (its products, services or process). No default icon set dropped in as is, no emoji.
+- **Colours and fonts:** never the library or template default. Built from the business by [brand.md](brand.md) and checked by `scripts/check-palette.mjs` and `scripts/check-layout.mjs`.
 - **Components:** shadcn/ui and library components are a starting skeleton. Restyle radius, spacing, colour, type, motion and states to the design tokens. Nobody should recognise the library.
 - **Library effects:** change the timing, colours, shapes and trigger so they belong to this site. An effect used unchanged caps the visual review's Signature score at 5.
 

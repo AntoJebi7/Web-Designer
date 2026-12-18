@@ -25,7 +25,7 @@ Read the brief. If more than one business matches the name, the researcher has p
 
 Spawn `design-director`. It reads the brief, the category map, the craft values and the site log, finds a real reference, passes the originality test and writes `DESIGN.md` Direction.
 
-Read `DESIGN.md`. Check: one idea that comes from this business, nothing from the "overused now" list as the main idea, a different direction and signature from the last two sites. If any check fails, send it back with the reason.
+Read `DESIGN.md`. Check: one idea that comes from this business, nothing from the "overused now" list as the main idea, a different direction and signature from the last two sites, a source for every colour and a reason for every font ([docs/brand.md](../../docs/brand.md)), `node scripts/check-palette.mjs palette.json` with zero fails and `npx @google/design.md lint DESIGN.md` with zero errors. If any check fails, send it back with the reason.
 
 ## 3. Media (never wait for it)
 
@@ -43,7 +43,7 @@ Every asset goes in `media/CREDITS.md` with source, licence and whether it is a 
 Spawn `copywriter`. In the same turn, start the foundation yourself:
 
 - Next.js (App Router, TypeScript), Tailwind, shadcn/ui, Lenis, GSAP + ScrollTrigger + `@gsap/react`, Motion, React Hook Form + Zod, Iconify, all installed `@latest`. Three, R3F and drei only if the signature uses 3D.
-- Tokens in CSS variables from `DESIGN.md`: colours (HSL triplets), fonts, spacing, radius, easing, durations.
+- Tokens in CSS variables generated from the `DESIGN.md` front matter: colours in `oklch()`, fonts, spacing, radius, easing, durations. Fonts self-hosted and listed in `fonts/LICENCES.md` ([docs/brand.md](../../docs/brand.md#font-loading)).
 - Root layout: `next/font`, background colour as the first CSS rule, Lenis synced with ScrollTrigger, Clarity and `track()` ([docs/analytics.md](../../docs/analytics.md)), nav and footer.
 - The hero, with its signature technique, to full quality, with its mobile version from [docs/responsive.md](../../docs/responsive.md). It sets the language every section follows. Use the `motionsites-web-builder` techniques and the GSAP skills if installed.
 - `app/sitemap.ts`, `app/robots.ts`, `public/llms.txt`, metadata, Open Graph image, JSON-LD for the business type. `.env.example` with names only.

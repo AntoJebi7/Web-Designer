@@ -15,6 +15,8 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | Full design recipe for each of the 16 categories | [docs/category-recipes.md](docs/category-recipes.md) |
 | Design directions, so each site looks different | [docs/design-directions.md](docs/design-directions.md) |
 | Craft: exact type, colour, spacing and motion values | [docs/craft.md](docs/craft.md) |
+| Brand: colour, fonts and logo drawn from the business, with a palette checker | [docs/brand.md](docs/brand.md) |
+| Density: words per section, line length, gaps and text over images | [docs/density.md](docs/density.md) |
 | Signature techniques with code (product wheel and more) | [docs/techniques.md](docs/techniques.md) |
 | Responsive: mobile versions of effects, no overflow | [docs/responsive.md](docs/responsive.md) |
 | Media: finding, checking and crediting assets | [docs/media.md](docs/media.md) |
@@ -47,7 +49,11 @@ Skills live in `skills/`. Copy them to `.claude/skills/` in a project, or to `~/
 
 ## Layout check
 
-`node scripts/check-layout.mjs http://localhost:3000 / /contact` checks 11 screen sizes for sideways scroll, cut-off text, edge problems, tiny text and small tap targets, with screenshots.
+`node scripts/check-layout.mjs http://localhost:3000 / /contact` checks 11 screen sizes for sideways scroll, cut-off text, edge problems, tiny text and small tap targets, with screenshots. It also checks type and spacing: body line length and line height, body size on phones, too many font families, script fonts used where they cannot be read, overlapping text and heading spacing.
+
+## Palette check
+
+`node scripts/check-palette.mjs palette.json` checks a palette before any page is built: contrast (WCAG 2.2 and APCA), gamut, weak or muddy colours, near-duplicates, stock default colours, competitor clashes and gradients that grey out. Needs `npm i -D culori colorjs.io` in the site project.
 
 ## Copy check
 

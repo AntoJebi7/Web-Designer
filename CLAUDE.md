@@ -27,11 +27,12 @@ Fully automatic. The input is a business name plus whatever details exist. Run `
 7. **Real content only.** Use the client's real services, city, prices and questions. Never invent reviews, awards, stats, clients or team members. Mark missing facts as `TODO(client):`.
 8. **Track what matters.** Every primary button and form step fires a Clarity event as in [docs/analytics.md](docs/analytics.md).
 9. **Findable by search and AI.** Ship the SEO and GEO checklist in [docs/seo-geo.md](docs/seo-geo.md) with the first deploy, not later.
-10. **Aligned and usable.** Follow [docs/ui-ux.md](docs/ui-ux.md): one container, one grid, one left edge, one spacing scale.
-11. **Human copy.** Follow [docs/content.md](docs/content.md): no comma before "and", no long dashes, no AI slop words. Run `scripts/check-copy.sh`.
-12. **3D only with purpose** and within the budget in [docs/3d.md](docs/3d.md).
-13. **Latest and tailored.** Every package at its latest stable version, checked against current docs before use. Nothing left at its default look: icons, components and library effects are chosen and restyled for this business. See [docs/stack.md](docs/stack.md#latest-and-tailored).
-14. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
+10. **Aligned and usable.** Follow [docs/ui-ux.md](docs/ui-ux.md): one container, one grid, one left edge, one spacing scale. Keep words and spacing within [docs/density.md](docs/density.md).
+11. **Brand from the business.** Colours, fonts and any logo come from this business by [docs/brand.md](docs/brand.md), never from a default: every colour has a source, every font a written reason, the palette passes `scripts/check-palette.mjs`.
+12. **Human copy.** Follow [docs/content.md](docs/content.md): no comma before "and", no long dashes, no AI slop words. Run `scripts/check-copy.sh`.
+13. **3D only with purpose** and within the budget in [docs/3d.md](docs/3d.md).
+14. **Latest and tailored.** Every package at its latest stable version, checked against current docs before use. Nothing left at its default look: icons, components and library effects are chosen and restyled for this business. See [docs/stack.md](docs/stack.md#latest-and-tailored).
+15. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
 
 ## Default stack
 
