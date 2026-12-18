@@ -14,7 +14,7 @@ Outside tools that help. Read any third-party skill's files before installing it
 
 ## MotionSites setup
 
-1. **Skill (free):** install `motionsites-web-builder` into `~/.claude/skills/`. `/build-site` uses its examples and technique recipes when it is there.
+1. **Skill (free, MIT, github.com/Motionsites-AI/claude-skill):** in Claude Code run `/plugin marketplace add Motionsites-AI/claude-skill` then `/plugin install motionsites-web-builder@motionsites`. On claude.ai, upload the release zip under Customize, Skills. Its screenshot loop needs Playwright (`pip install playwright && python -m playwright install chromium`). `/build-site` uses its examples and technique recipes when it is there.
 2. **MCP (needs an account; full library on a paid plan):** in Claude, Settings, Connectors, Add custom connector, name `MotionSites`, URL `https://studio.motionsites.ai/api/mcp`, then sign in. For Claude Code: `claude mcp add --transport http motionsites https://studio.motionsites.ai/api/mcp` then run `/mcp` to sign in. Tools: `find_designs`, `get_prompt`, `find_backgrounds`.
 3. Links shared on social media can carry a personal token in the URL. Open the plain `motionsites.ai` address instead and never paste a tokenised link into a repo.
 
@@ -49,7 +49,8 @@ Install with the skills CLI: `npx skills add <owner/repo> --skill <name>`. Brows
 | `web-quality-audit`, `performance`, `accessibility`, `seo` | addyosmani/web-quality-skills (MIT) | Lighthouse and Core Web Vitals fixes |
 | `react-view-transitions` | vercel-labs/agent-skills | Correct native page transitions in Next.js |
 | `anti-slop` | miqdadbadjuber/anti-slop (MIT) | PASS or FAIL against 40 generic-design rules |
-| `ui-ux-pro-max`, `awesome-design-md` | skills.sh (MIT) | Style references and design-system files |
+| `ui-ux-pro-max` | nextlevelbuilder/ui-ux-pro-max-skill (MIT): `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` | Searchable design data: 194 palettes with reasoning, 74 font pairings, 141 UX rules, 80 styles, a design-system generator and a pre-delivery checklist. Input for the design director, never the final answer |
+| `awesome-design-md` | VoltAgent/awesome-design-md (MIT) | DESIGN.md files of well-known product sites |
 | `ui-taste` | uizze.sh | Visual polish and judgement |
 | `landing-page-design` | elayadesign/ai-design-skills (MIT) | Landing page from scratch: intake questions, structure, conversion copy, full visual system |
 | `redesign-skill` | elayadesign/redesign-skill | Upgrading an existing site instead of starting over |

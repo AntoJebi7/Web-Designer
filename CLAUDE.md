@@ -29,7 +29,8 @@ Fully automatic. The input is a business name plus whatever details exist. Run `
 9. **Aligned and usable.** Follow [docs/ui-ux.md](docs/ui-ux.md): one container, one grid, one left edge, one spacing scale.
 10. **Human copy.** Follow [docs/content.md](docs/content.md): no comma before "and", no long dashes, no AI slop words. Run `scripts/check-copy.sh`.
 11. **3D only with purpose** and within the budget in [docs/3d.md](docs/3d.md).
-12. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
+12. **Latest and tailored.** Every package at its latest stable version, checked against current docs before use. Nothing left at its default look: icons, components and library effects are chosen and restyled for this business. See [docs/stack.md](docs/stack.md#latest-and-tailored).
+13. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
 
 ## Default stack
 

@@ -5,7 +5,7 @@ Missing media never stops a build. The agent sources what the design needs, chec
 ## Order of preference
 
 1. **The business's own** photos, video, product shots and logo: from the user, their site or social profiles. Mark social images `TODO(client): confirm use`.
-2. **Generated** to the media plan, if a generation tool is connected (image, video or 3D). Never generate people presented as staff or customers, fake products or fake places.
+2. **Generated** to the media plan, if a generation tool is connected (image, video or 3D). Best results come from turning the business's own stills into short hero clips with an image-to-video model (for example Seedance or Kling on Higgsfield): their real product or place, now moving. Never generate people presented as staff or customers, fake products or fake places.
 3. **Free licensed sources** (below), art directed: cropped, graded and layered to the direction.
 4. **No media:** a type-, colour- and motion-led design. Never an empty image box.
 

@@ -57,3 +57,17 @@ Vercel's free Hobby plan is for personal, non-commercial use only. For client si
 - **Vercel Pro:** when the client pays for it.
 
 Preview deploys for every change; production only after the quality gate. After launch, ping IndexNow so Bing and others index the pages fast.
+
+## Latest and tailored
+
+**Latest:**
+- Install with `@latest` (`npm i next@latest gsap@latest ...`) at project start. Never copy version numbers from old code or memory.
+- Before using an API, read the current docs (Context7 MCP, the official site or the package README). Libraries change: Motion was Framer Motion, GSAP plugins are now free, Next.js has native view transitions.
+- Before handover: `npx npm-check-updates` shows anything behind; `npm audit` shows known vulnerabilities. Fix both.
+- Never use a package with no release in two years unless nothing else does the job (note it in `DESIGN.md`).
+
+**Tailored, never default:**
+- **Icons:** pick one family per site to match the direction and type, from Iconify (one API, 289 sets, licence per set). Examples: Phosphor duotone or fill for warm brands, Tabler or Hugeicons for crisp tech, Remix for bold. Set stroke width to match the body text weight, size icons to the type scale and colour them with the palette. Draw custom SVG icons for anything specific to the business (its products, services or process). No default icon set dropped in as is, no emoji.
+- **Components:** shadcn/ui and library components are a starting skeleton. Restyle radius, spacing, colour, type, motion and states to the design tokens. Nobody should recognise the library.
+- **Library effects:** change the timing, colours, shapes and trigger so they belong to this site. An effect used unchanged caps the visual review's Signature score at 5.
+

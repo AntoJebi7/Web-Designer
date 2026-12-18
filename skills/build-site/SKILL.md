@@ -42,7 +42,7 @@ Every asset goes in `media/CREDITS.md` with source, licence and whether it is a 
 
 Spawn `copywriter`. In the same turn, start the foundation yourself:
 
-- Next.js (App Router, TypeScript), Tailwind, shadcn/ui, Lenis, GSAP + ScrollTrigger + `@gsap/react`, Motion, React Hook Form + Zod, Lucide. Three, R3F and drei only if the signature uses 3D.
+- Next.js (App Router, TypeScript), Tailwind, shadcn/ui, Lenis, GSAP + ScrollTrigger + `@gsap/react`, Motion, React Hook Form + Zod, Iconify, all installed `@latest`. Three, R3F and drei only if the signature uses 3D.
 - Tokens in CSS variables from `DESIGN.md`: colours (HSL triplets), fonts, spacing, radius, easing, durations.
 - Root layout: `next/font`, background colour as the first CSS rule, Lenis synced with ScrollTrigger, Clarity and `track()` ([docs/analytics.md](../../docs/analytics.md)), nav and footer.
 - The hero, with its signature technique, to full quality, with its mobile version from [docs/responsive.md](../../docs/responsive.md). It sets the language every section follows. Use the `motionsites-web-builder` techniques and the GSAP skills if installed.

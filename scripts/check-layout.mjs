@@ -8,6 +8,7 @@
 // and long animation frames (jank) while scrolling.
 //
 // Usage: node scripts/check-layout.mjs <base-url> [path ...] [--all-browsers]
+//   In Git Bash on Windows, prefix with MSYS_NO_PATHCONV=1 so "/" is not turned into a folder path.
 //   node scripts/check-layout.mjs http://localhost:3000 / /services /contact
 //   --all-browsers also runs Firefox and WebKit (Safari) at 390 and 1440 wide
 // Needs: npm i -D playwright && npx playwright install chromium
@@ -70,6 +71,8 @@ for (const path of pages) {
 
     // Scroll through so lazy content and scroll-triggered animations settle.
     await page.evaluate(async () => {
+      await new Promise((r) => setTimeout(r, 600));
+      window.__longFrames = []; // ignore start-up work, count only frames while scrolling
       const step = window.innerHeight * 0.6;
       for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
         window.scrollTo(0, y);
@@ -128,8 +131,11 @@ for (const path of pages) {
             (el.scrollHeight > el.clientHeight + 2 && /(hidden|clip)/.test(s.overflowY) && s.webkitLineClamp === "none")) {
           issues.push(`Text is cut off: ${describe(el)}`);
         }
-        // Text touching the screen edge (less than 12px gutter).
-        if (r.width < vw - 4 && (r.left < 12 && r.left >= 0 || vw - r.right < 12 && r.right <= vw) && edge < 5) {
+        // Text touching the screen edge (less than 12px gutter), measured on the text itself.
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const t = range.getBoundingClientRect();
+        if (t.width > 0 && t.width < vw - 4 && ((t.left < 12 && t.left >= 0) || (vw - t.right < 12 && t.right <= vw)) && !clippedByAncestor(el) && edge < 5) {
           edge++;
           issues.push(`Text touches the screen edge: ${describe(el)}`);
         }

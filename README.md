@@ -18,6 +18,7 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | Signature techniques with code (product wheel and more) | [docs/techniques.md](docs/techniques.md) |
 | Responsive: mobile versions of effects, no overflow | [docs/responsive.md](docs/responsive.md) |
 | Media: finding, checking and crediting assets | [docs/media.md](docs/media.md) |
+| References, reverse engineering and scraping the business's own data | [docs/references.md](docs/references.md) |
 | Motion rules (scroll, hover, page transitions) | [docs/motion.md](docs/motion.md) |
 | UI, UX, layout and alignment | [docs/ui-ux.md](docs/ui-ux.md) |
 | Copy rules, house style, no AI slop | [docs/content.md](docs/content.md) |

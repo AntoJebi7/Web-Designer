@@ -11,7 +11,7 @@ Layout, alignment and usability rules. Read with [design-directions.md](design-d
 | Class handling | `clsx` + `tailwind-merge` (the `cn()` helper) and `class-variance-authority` for variants |
 | Fonts | `next/font` (self-hosted, no layout shift) or Fontsource |
 | Fluid type and spacing | `clamp()` scales generated with Utopia (utopia.fyi) |
-| Icons | Lucide (one icon set per site, one stroke width) |
+| Icons | One Iconify family chosen for the direction, stroke and size matched to the type, plus custom SVG for business-specific items (see [stack.md](stack.md#latest-and-tailored)) |
 | Class order | `prettier-plugin-tailwindcss` |
 | Accessibility linting | `eslint-plugin-jsx-a11y` |
 | Automated checks | Playwright + `@axe-core/playwright`, Lighthouse CI |
