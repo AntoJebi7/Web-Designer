@@ -22,6 +22,30 @@ These are starting points. Vary palette, type and the signature inside them so t
 | Personal brand, creator, influencer | Bold brutal / Cinematic | Magnetic 3D portrait, arched row of video cards | About, content, collaborations, media kit, contact | Work with me | creator, portfolio |
 | Gaming, entertainment, music, nightlife | Dark tech / Bold brutal | WebGL scene, glitch or scramble type, video hero with sound off | Releases or events, lineup, trailer, community, tickets | Get tickets, play | gaming, 3D, entertainment |
 
+## Category recipes
+
+Detailed recipes for categories where the motion style is the product. Use the values as they are, then vary palette, type and the hero signature.
+
+### Luxury real estate, villas, premium interiors
+
+The feeling: a slow walk through the property. Calm, expensive, cinematic.
+
+| Part | Recipe |
+|---|---|
+| Hero | Full-screen (`100dvh`) video or photo of the property at its best light. Bottom-anchored headline, one button ("Book a viewing"). Media settles from scale 1.08 to 1 over 2 to 2.5s |
+| Scroll | Lenis with `lerp: 0.07 to 0.09` (slower than default) synced to ScrollTrigger |
+| Depth | Two or three layers per image section: background image moves `yPercent: -8 to -15` with `scrub: 1`, the headline moves less, a small caption moves least. Desktop only |
+| Image expansion | An inset image grows to full-bleed as it scrolls in: `clip-path: inset(15% 20% round 24px)` to `inset(0% 0% round 0px)`, scrubbed while the section is pinned for about one screen |
+| Reveals | Masked line rise on headings (1.2 to 1.4s, `cubic-bezier(0.22,1,0.36,1)`, 0.12s stagger), fades with 30 to 40px rise on text, images unmask with clip-path |
+| Type | One light serif display (weight 300 to 400, large, tight tracking) or a refined grotesk; small caps labels with +0.2em tracking for location, size and price. No bold headlines |
+| Colour | Warm off-white or deep near-black, one muted accent (bronze, sand, olive). The photography carries the colour |
+| Hover and cursor | Property cards: image zooms 1.05 over 0.8 to 1s, a custom cursor circle with "View" replaces the pointer over cards. Magnetic primary button at small strength. All of it off on touch |
+| Timing | Everything slower than a tech site: reveals 1 to 1.4s, hovers 400 to 600ms, no bounce or spring overshoot |
+| Sections | Signature properties (stacking cards or a horizontal pinned gallery), location and lifestyle, floor plans and specs, the developer or agent, enquiry form (property, budget, timeline, contact) |
+| Tracking | `cta_book_viewing`, `property_card_open`, `gallery_open`, `brochure_download`, form step events |
+
+Keep: `prefers-reduced-motion` turns off parallax, pinning and Lenis smoothing; images stay sharp (AVIF, correct sizes); the hero video is under 4 MB with a poster image.
+
 ## When the category is unclear
 
 1. Read the business's own site, social profiles and map listing.
