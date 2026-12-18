@@ -125,6 +125,14 @@ export function SmoothScroll() {
 
 Mount it once in the root layout. No `scrollerProxy` is needed. Call `ScrollTrigger.refresh()` after fonts, after images in pinned areas decode, after an R3F canvas mounts and after a route change. Modals, menus, maps and code blocks get `data-lenis-prevent`. Phone and browser rules for Lenis are in [browsers.md](browsers.md#scaffold-defaults-every-site-from-the-first-commit).
 
+## Held screens and rewinding
+
+- **Prefer a tall wrapper with a sticky child over `pin: true`** for held screens: the wrapper is 2 to 4 screens tall, the child is `position: sticky; top: 0; height: 100vh`; one scrubbed trigger runs from `top top` to `bottom bottom`. Sticky never toggles fixed positioning, so it does not jitter against Lenis.
+- **Every entrance has a mirrored exit.** Scrolling back up should rewind, not re-trigger. Exits run faster than entrances.
+- **Scrub backgrounds, scale and clips; never scrub text.** Text fires on enter and reverses on leave back.
+- **One trigger per group.** A heading and its paragraph reveal from one trigger so they stagger together; in long lists only the first item animates.
+- **Sideways scroll:** set the wrapper height from the track width so the distance matches 1:1, ease the track, keep a small buffer at both ends; give anything inside the track `containerAnimation`.
+
 ## Hidden states: never in static CSS
 
 A reveal that never fires must not leave text invisible. Also, `opacity: 0` in a stylesheet trips the reviewers' `hidden-at-rest` and `content-hidden-at-rest` detectors.

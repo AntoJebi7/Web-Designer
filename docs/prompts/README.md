@@ -12,6 +12,7 @@ Reusable briefs for signature heroes, written in our own words from studied tech
 | [studio-editorial-motion-kit.md](studio-editorial-motion-kit.md) | A photo stack collapses into a framed card while a giant wordmark rises; scroll word fades, difference-blend titles, sticky image swap, roll buttons | Photo-led businesses: studios, agencies, salons, fashion, gyms, architects |
 | [photo-deck-marquee.md](photo-deck-marquee.md) | A tilted stack of photo cards shuffles in front of a giant word that slides sideways and reacts to scroll speed | Photo-led businesses, as a hero or a bold mid-page section |
 | [paper-explainer.md](paper-explainer.md) | The page plays like a paper explainer video: chapter cards tear away, a highlighter swipes key lines, a marker circle draws around numbers and a camera pushes in, all driven by scroll | Explaining something: a treatment, a process, a history, a case study, pricing logic |
+| [film-reel-sections.md](film-reel-sections.md) | A curtain opens through a shaped window and dives away as the hero grows; then six sections with six different scroll behaviours, each rewinding on the way up, then a closing page that shrinks into a card | One place or product with strong photography: a development, hotel, venue, destination, flagship store |
 
 ## Rules for every prompt here
 
