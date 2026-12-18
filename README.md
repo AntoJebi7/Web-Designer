@@ -25,6 +25,8 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | 3D websites | [docs/3d.md](docs/3d.md) |
 | Interactive multi-step forms | [docs/interactive-forms.md](docs/interactive-forms.md) |
 | Analytics and button tracking (Microsoft Clarity) | [docs/analytics.md](docs/analytics.md) |
+| Growth strategy: measurement, consent, Search Console, AI visibility, leads, legal, monthly routine | [docs/strategy.md](docs/strategy.md) |
+| Owner onboarding checklist: what to ask for after handover, in three tiers | [docs/onboarding.md](docs/onboarding.md) |
 | SEO and GEO (being cited by AI answers) | [docs/seo-geo.md](docs/seo-geo.md) |
 | Security basics for public sites | [docs/security.md](docs/security.md) |
 | Outside resources worth using | [docs/resources.md](docs/resources.md) |
@@ -39,7 +41,7 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | `/geo-audit <url>` | Audits how search and AI engines see a site, scores it and writes the fixes |
 | `/intent-pages` | Finds comparison and pricing searches in Search Console and adds the sections those searchers want |
 
-Agents live in `agents/` (researcher, design director, copywriter, section builder, visual reviewer, QA auditor). Copy them to `.claude/agents/` in a project or `~/.claude/agents/`.
+Agents live in `agents/` (researcher, design director, copywriter, section builder, visual reviewer, QA auditor, growth strategist). Copy them to `.claude/agents/` in a project or `~/.claude/agents/`.
 
 Skills live in `skills/`. Copy them to `.claude/skills/` in a project, or to `~/.claude/skills/` to use them everywhere.
 
@@ -60,7 +62,8 @@ Type `/build-site` and the business name. Everything else is automatic:
 3. **Reference**: it starts from a real award-level design (MotionSites if connected), then makes it the business's own.
 4. **Build**: section by section, with motion, Clarity events, the multi-step form, schema, sitemap, robots and llms.txt.
 5. **Look and fix**: screenshots, a ten-point visual score, fixes until it scores 8 or more.
-6. **Gate**: the quality standard. Nothing ships below it.
+6. **Gate**: the quality standard. Nothing ships below it. In the same round the growth strategist wires consent, tracking, lead delivery and search setup.
+7. **Handover**: the site, the scores and one onboarding list for the owner: the accounts and facts still needed, in three tiers.
 
 Missing facts are listed as `TODO(client):` items instead of being invented.
 

@@ -8,15 +8,18 @@ SEO gets the site ranked in Google results. GEO (generative engine optimisation)
 - [ ] Canonical URL, `lang` attribute, semantic HTML (one `h1`, ordered headings)
 - [ ] `sitemap.xml` and `robots.txt` generated (`app/sitemap.ts`, `app/robots.ts`)
 - [ ] `llms.txt` at the root: a short plain summary of the business, services and key pages. Cheap to add and some AI tools read it, but Google says Search ignores it: never sell it as a ranking factor
-- [ ] IndexNow key file and a ping on publish; Bing Webmaster Tools (its AI Performance report shows Copilot citations) and Search Console (Generative AI performance report) connected
+- [ ] IndexNow key file and a ping on publish
+- [ ] Search Console Domain property verified by DNS TXT, sitemap submitted and **Settings > Search generative AI set to Include** (checked on every launch: Exclude means no AI Overviews or AI Mode). Bing Webmaster Tools imported from Search Console (its AI Performance report shows Copilot citations). Without owner access these stay `TODO(client):` items; see [strategy.md](strategy.md#3-search-and-ai-visibility)
 - [ ] Open Graph and Twitter card images
-- [ ] JSON-LD schema: `Organization` or `LocalBusiness`, `Service` per service, `FAQPage`, `BreadcrumbList`; `Review` or `AggregateRating` only with real reviews
+- [ ] JSON-LD schema: `Organization` or `LocalBusiness`, `Service` per service, `BreadcrumbList`. Never `Review` or `AggregateRating` about the business on its own `LocalBusiness` or `Organization`: Google ignores self-serving stars. Ratings belong on `Product` or `Course` items with real reviews
+- [ ] No promise of FAQ rich results: Google stopped showing them on 7 May 2026. `FAQPage` markup is optional, earns no rich result and is kept only as a light structure hint
 - [ ] One page per service, never all services on one page
-- [ ] FAQ section answering what customers actually ask, with the direct answer in the first sentence
+- [ ] FAQ section answering what customers actually ask, with the direct answer in the first sentence (for people and AI answers, not for a search feature)
 - [ ] Name, address and phone identical everywhere (site, Google Business Profile, directories)
 - [ ] Trust pages: about, team, credentials, case studies
 - [ ] Fast and crawlable: content rendered on the server, not only after JavaScript runs
-- [ ] robots.txt allows the search and AI crawlers the client wants citing them
+- [ ] robots.txt allows the search and answer crawlers (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot and their user fetchers); training bots are the owner's choice; the CDN's bot settings do not block them. See [strategy.md](strategy.md#34-ai-crawlers-and-robotstxt)
+- [ ] No text only in canvas, WebGL or SVG paths: mirror it in real DOM text. Never fade the LCP element in from opacity 0
 
 ## Write for AI answers
 
@@ -35,11 +38,11 @@ Use the `/geo-audit` skill. It checks:
 3. Reviews: count, rating, recency, service and city mentions
 4. Service pages: one per service, depth, clarity
 5. FAQ coverage
-6. Schema markup
+6. Schema markup (no self-serving review stars, no FAQ rich result promises)
 7. Google Business Profile signals
 8. Local citations and name, address and phone consistency
 9. Trust signals
-10. Technical access: robots.txt, sitemap, speed, llms.txt
+10. Technical access: robots.txt, CDN bot settings, the Search Console Search generative AI setting, sitemap, speed, llms.txt, canvas-only text, LCP fade-in, hreflang reciprocity
 11. Content gaps against the top 3 competitors
 
 It produces a score out of 100, the top 10 fixes ranked by impact and effort, and, after approval, the files for those fixes.

@@ -46,7 +46,7 @@ Rules:
 
 ## Measurement
 
-Microsoft Clarity (heatmaps, recordings, custom events). For traffic numbers add Umami Cloud (free for one site) or PostHog (free tier); Google Analytics 4 only if the client wants it. Add a consent banner before any of them where the law asks for one (EU; India under the DPDP Rules). `web-vitals/attribution` reports which element made real visitors' INP, LCP or CLS slow. See [analytics.md](analytics.md).
+Microsoft Clarity (heatmaps, recordings, custom events) plus Search Console and Bing Webmaster Tools on every site. Google Analytics 4 next to Clarity for most businesses (channels, conversions, Google Ads); skip it only for tiny sites with no ads. Sites aimed at under 18s get no Clarity, only a cookieless counter such as Umami. A consent banner (vanilla-cookieconsent v3) with Google Consent Mode v2 and Clarity `consentv2` wherever EEA, UK or Swiss visitors can arrive; Indian sites need it from 13 May 2027 under the DPDP Rules. Details in [strategy.md](strategy.md). `web-vitals/attribution` reports which element made real visitors' INP, LCP or CLS slow. See [analytics.md](analytics.md).
 
 ## Deploy
 

@@ -51,4 +51,5 @@ Use the `/build-site` skill for a new site or a rebuild. It follows the steps in
 - [ ] All Clarity events fire (check in the browser console)
 - [ ] Forms submit, validate and show success and error states
 - [ ] sitemap.xml, robots.txt, llms.txt, schema and Open Graph present
+- [ ] `review/growth.md` written: consent, tracking, lead delivery and search setup wired; owner items listed for [docs/onboarding.md](docs/onboarding.md)
 - [ ] No `TODO`, `console.log` or placeholder text left, except `TODO(client):` items listed in the handover

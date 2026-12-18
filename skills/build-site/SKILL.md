@@ -60,6 +60,8 @@ When they return: assemble the page, fix anything that does not match the hero, 
 
 Spawn `visual-reviewer` and `qa-auditor` in the same turn. Give them the project path and the round number only, not your opinion of the site.
 
+In round one, spawn `growth-strategist` in the same turn too. Brief it with the project path, `research/brief.md`, `DESIGN.md` and whether the business runs ads or sells online. It follows [docs/strategy.md](../../docs/strategy.md): consent banner and bridge, Clarity with `consentv2`, `track()` fan-out, attribution on every lead, dual lead delivery, WhatsApp reference codes, `robots.ts` with the AI crawler policy, schema checks (no FAQ rich result promises, no self-serving review stars), legal pages from a data inventory. It never asks the user: missing access becomes `TODO(client):` and a row in `review/growth.md`. Read that file when it returns; QA checks its wiring in round two onward.
+
 Read both reports. Fix every blocking item and every QA failure, then the visual reviewer's top fixes. Small fixes: do them yourself. A section that needs a rebuild: send it back to a `section-builder` with the review notes.
 
 **Do not stop early.** Run at least three full review rounds, even if round one passes: each round looks with fresh eyes and catches what the last one missed. Keep going until all of these hold in the same round:
@@ -76,3 +78,4 @@ When all gates pass in the same round (and it is round three or later), write `r
 - Finish `DESIGN.md`: direction, reference, originality answers, tokens, event list, final scores.
 - Add a line to the workspace `sites.md` log: business, category, direction, signature idea, date.
 - Tell the user: what was built, the choices and why, the scores, the desktop and mobile screenshots plus every `TODO(client):` item.
+- Give the owner onboarding list: every open item from `review/growth.md`, in the three tiers of [docs/onboarding.md](../../docs/onboarding.md) (needed now, only if running ads or selling online, optional), each with what to give, why and how. One message; this is the only time the owner is asked for anything.

@@ -20,11 +20,11 @@ Run these checks in parallel with subagents where available. Each returns a scor
 3. **Reviews**: count, rating, recency, whether reviews mention the services and city.
 4. **Service pages**: one page per service, depth, clarity, price information.
 5. **Customer questions**: FAQ coverage of real questions, answers in the first sentence.
-6. **Schema**: LocalBusiness or Organization, Service, FAQPage, Review, BreadcrumbList. Valid?
+6. **Schema**: LocalBusiness or Organization, Service, BreadcrumbList, Product or Event where real. Valid? Flag `Review` or `AggregateRating` on the business's own LocalBusiness or Organization (self-serving, ignored) and any claim of FAQ rich results (gone since 7 May 2026). `FAQPage` is optional and earns no rich result.
 7. **Google Business Profile**: complete, categories, photos, posts, matches the site.
 8. **Citations**: name, address and phone identical across the site and directories.
 9. **Trust**: about page, team, credentials, case studies, real photos.
-10. **Technical**: robots.txt (are AI crawlers allowed?), sitemap, llms.txt, speed, server-rendered content.
+10. **Technical**: robots.txt (are OAI-SearchBot, PerplexityBot and Claude-SearchBot allowed?), CDN or WAF bot settings that block them anyway, the Search Console "Search generative AI" setting (must be Include; ask for a screenshot if no access), sitemap, llms.txt, speed, server-rendered content, text drawn only in canvas or WebGL, an LCP element that fades in from opacity 0, hreflang reciprocity on multilingual sites.
 11. **Content gaps**: topics and pages the top 3 competitors have that this site lacks.
 
 ## Phase 3: Report
@@ -36,6 +36,6 @@ Run these checks in parallel with subagents where available. Each returns a scor
 
 ## Phase 4: Fix (only after the user approves)
 
-Write the files for the approved fixes: service pages, FAQ answers, JSON-LD schema, llms.txt, robots.txt changes and review-request message templates. Use the business's real services, city and prices.
+Write the files for the approved fixes: service pages, FAQ answers (for people and AI answers), JSON-LD schema, llms.txt, robots.txt changes and review-request message templates. Use the business's real services, city and prices.
 
 Never publish anything. Never invent reviews, awards, numbers or facts about the business; mark unknowns as `TODO(client):`. Follow `docs/content.md` for all copy.

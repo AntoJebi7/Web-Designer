@@ -29,7 +29,7 @@ Show the plan to the user and wait for approval.
 
 ## 4. Write
 
-Write the approved sections and pages following `docs/content.md` and `docs/ui-ux.md`. Comparisons must be fair and factual; never invent competitor facts or prices. Add FAQ schema where questions are answered. Add a clear call to action and a `track()` event on it.
+Write the approved sections and pages following `docs/content.md` and `docs/ui-ux.md`. Comparisons must be fair and factual; never invent competitor facts or prices. Answer each question in the first sentence under its heading; that is what AI answers quote. `FAQPage` markup is optional and earns no rich result since 7 May 2026, so never promise one. Add a clear call to action and a `track()` event on it.
 
 ## 5. Re-check
 

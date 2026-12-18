@@ -17,8 +17,9 @@ Run each check and record the result:
 8. Form: required fields, errors, success, server validation.
 9. Security headers: `npx @mdn/mdn-http-observatory <host>` on the preview deploy, grade B or better.
 10. `sitemap.xml`, `robots.txt`, `llms.txt`, Open Graph image, JSON-LD present and valid.
-11. Every row of the Zero defects table in `docs/quality-standard.md`, including a Chrome DevTools MCP performance trace while scrolling the home page with 4x CPU slowdown and a memory snapshot after navigating between pages five times.
-12. Every item in `docs/quality-standard.md`.
+11. Growth wiring, if `review/growth.md` exists: with consent denied no analytics or ad cookies are set and Clarity reports no consent; with consent granted `clarity("consentv2")` and the `gtag` consent update fire; a test lead reaches both sinks with its attribution fields; `generate_lead` fires only after the server confirms.
+12. Every row of the Zero defects table in `docs/quality-standard.md`, including a Chrome DevTools MCP performance trace while scrolling the home page with 4x CPU slowdown and a memory snapshot after navigating between pages five times.
+13. Every item in `docs/quality-standard.md`.
 
 ## Output
 Write `review/qa-<round>.md` as a pass or fail table with the exact fix for each failure. Return the count of failures and the top three. Do not edit any project file.

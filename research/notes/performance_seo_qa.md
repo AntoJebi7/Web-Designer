@@ -103,7 +103,7 @@ Google's official guide (2026) says llms.txt and "special" AI markup are ignored
 - IndexNow: up to 10,000 URLs per POST (JSON with host, key, urlList); ownership proven by hosting a UTF-8 key file (8–128 hex-ish chars) at site root; HTTP 200 on success — [IndexNow documentation](https://www.indexnow.org/documentation)
 
 ### Inferences
-- Keep llms.txt (cheap, harmless) but stop presenting it as a ranking lever; the playbook should prioritise: crawlable SSR HTML (critical for 3D/animated sites where text may be in canvas), Organization/LocalBusiness/Product/FAQ JSON-LD for rich results, consistent NAP + sameAs entity links, and IndexNow ping on every deploy.
+- Keep llms.txt (cheap, harmless) but stop presenting it as a ranking lever; the playbook should prioritise: crawlable SSR HTML (critical for 3D/animated sites where text may be in canvas), Organization/LocalBusiness/Product JSON-LD for rich results, FAQ content for people and AI answers (no FAQ rich result since 7 May 2026; see growth_search_ai_visibility.md), consistent NAP + sameAs entity links, and IndexNow ping on every deploy.
 - A post-deploy script can compute changed URLs from the sitemap diff and POST them to `https://api.indexnow.org/indexnow` with the key file in `public/`.
 - Add "Verify in Bing Webmaster Tools (import from Search Console)" to the launch checklist so AI-citation data exists for the client.
 - `next/og` (ImageResponse) for OG images and `app/sitemap.ts` over next-sitemap are standard App Router practice, but not re-verified this session.
