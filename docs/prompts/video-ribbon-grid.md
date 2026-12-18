@@ -15,11 +15,11 @@ Ribbon (three.js, one WebGL canvas): {6 to 8} landscape cards of {real clips of 
 
 Card shader: an analytic rounded rectangle, cover-fit from the video's aspect, a dark fill until the video loads plus a faint light edge. Flip uv.x when !gl_FrontFacing so a card seen from behind never shows mirrored video. Keep the video colours true (texture NoColorSpace, linear output passthrough).
 
-Grid: as each card reaches the end of the rail it flies to its slot in a {3 x 2} grid over about 0.13 of scroll, eased 1 - (1 - t)^3, each from its own side with a small tilt. Below an aspect of 0.9 the grid is {2 x 3}. A hairline draws between the rows near the end. After the grid settles, hovering a card shows a small label pill that follows the cursor, and each card links to {its page}.
+Grid: as each card reaches the end of the rail it flies to its slot in a {3 x 2} grid over about 0.13 of scroll, eased 1 - (1 - t)^3, each from its own side with a small tilt. Below an aspect of 0.9 the grid is {2 x 3}. A hairline draws between the rows near the end. After the grid settles, hovering a card shows a small label pill that follows the cursor. Each card links to {its page}.
 
 Camera: field of view 35 degrees; below 16:9 recompute it so the horizontal view stays fixed and the ribbon is never squashed.
 
 Videos play only while their card is visible. Reduced motion: no pinning, show the grid directly. Phones: a shorter track, fewer cards, posters until the grid; check pin fit at 390x844 and 1366x657.
 ```
 
-**Make it ours:** the brand's own colours and type, the business's own footage, our own headline and labels, and a rail shape and grid that suit the content. Respect [CLAUDE.md](../../CLAUDE.md) rule 20 and [viewport-fit.md](../viewport-fit.md) for pinned sections.
+**Make it ours:** the brand's own colours and type, the business's own footage, our own headline and labels plus a rail shape and grid that suit the content. Respect [CLAUDE.md](../../CLAUDE.md) rule 20 and [viewport-fit.md](../viewport-fit.md) for pinned sections.

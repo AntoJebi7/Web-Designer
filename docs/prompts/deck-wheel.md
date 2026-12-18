@@ -13,7 +13,7 @@ Two values drive everything:
 - deal, 0 to 1, about 2.6s linear, while a real counter loads covers and previews. Order cards by distance from the top. Each card: p = easeOutCubic((deal - order * 0.6) / 0.4); its angle sweeps from home + 70 to home, its distance from 0 to the radius starting 140px low, rotateY 180 to 0 (it flips face up mid-flight), scale 0.7 to 1. Every card has a designed back: {back face: brand colour panel with the monogram}.
 - lift, 0 to 1, about 1.9s on cubic-bezier(.5, 0, .15, 1), starting when the deal is done and assets are ready: cards grow 35%, radius {580} to {1010}, pivot {500} to {814}, the scene tips back 12 degrees and scales up 14%, every card turns 28 degrees left, the same way the wheel then drifts (7 degrees a second, ramped by lift). Never let the opening turn and the drift oppose.
 
-World: as the lift starts, {backdrop from the business's own setting} fades in behind, and an opaque {front band} rises over the lower half, so the wheel rises out of it. Header and headline start about one second into the lift.
+World: as the lift starts, {backdrop from the business's own setting} fades in behind. An opaque {front band} rises over the lower half, so the wheel rises out of it. Header and headline start about one second into the lift.
 
 Hero content: {headline}, {sub line}, {cta} with data-primary-cta, {one hard fact}; inside the first screen at 390x844, 1366x657 and 1440x900.
 
