@@ -71,3 +71,4 @@ Preview deploys for every change; production only after the quality gate. After 
 - **Components:** shadcn/ui and library components are a starting skeleton. Restyle radius, spacing, colour, type, motion and states to the design tokens. Nobody should recognise the library.
 - **Library effects:** change the timing, colours, shapes and trigger so they belong to this site. An effect used unchanged caps the visual review's Signature score at 5.
 
+**StringTune** (`@fiddle-digital/string-tune`, MIT): attribute-driven parallax, magnetic, split text and cursor effects. Optional for small effects; never alongside Lenis smooth scroll. See [techniques.md](techniques.md#studied-an-open-source-editorial-portfolio-december-2026).

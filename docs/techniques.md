@@ -79,3 +79,49 @@ export function ProductWheel({ products }: { products: { name: string; src: stri
 **Tracking:** `product_wheel_next`, `product_wheel_prev`, `product_wheel_select`, `product_cta_click`.
 
 **Checks:** neighbours must not create sideways scroll (the section clips), the active product never covers the headline at 320px, buttons are 44px and labelled.
+
+## Studied: an open-source editorial portfolio (December 2026)
+
+A public portfolio repo shown in a reel. Static HTML, Tailwind, vanilla ES modules, OGL and StringTune. Four ideas worth keeping, rewritten here in our own words. Its README says MIT but the repo has no LICENSE file, so learn the technique and never copy its code or images.
+
+### 1. Ring that becomes a drum (works index)
+
+Cards start arranged in a flat ring (like a clock face), then on first scroll fold into a vertical 3D drum you spin through.
+
+- One progress value `t`. `m = clamp(t, 0, 1)` morphs ring to drum; `pos = max(0, t - 1)` spins the drum.
+- Each card's transform blends both layouts with `m`: `translateX(bow) rotateZ((1-m) * ringAngle) translateY(-(1-m) * ringRadius) rotateX(m * drumAngle) translateZ(m * drumRadius)`. The parent gets `translateZ(-m * drumRadius)` so the front card stays at its natural size.
+- `bow = -k * (1 - cos(drumAngle))` pushes cards sideways as they leave the front, so the drum curves like a reel instead of a flat column.
+- All sizes are fractions of the stage height (card 38%, drum radius 2.2 card heights, perspective 2.7), recalculated in a ResizeObserver. That makes it work on any screen without breakpoints.
+- Input: wheel (`deltaY / 900`), pointer drag with pointer capture, keys and a numbered index. After 140ms of no input it snaps to the nearest whole card. Easing is `turn += (target - turn) * 0.12` in one rAF loop.
+- Edge handling: the wheel listener only calls `preventDefault()` while inside the drum's range, so the page scrolls on at the first and last card. Cards more than 1.6 steps away get opacity 0 (culling).
+- Accessibility: `aria-activedescendant` on the stage, reduced motion sets the easing to 1 (instant).
+
+**Use it for:** a menu, product range, room types, treatments, portfolio. Use the business's own items, never screenshots of generic UI.
+
+### 2. Scroll-expanding media (hero to full screen)
+
+A small framed image or video grows to fill the screen as you scroll a tall sticky section.
+
+- Progress = scrolled distance / track length, read in a passive scroll listener and applied once per rAF.
+- Interpolate width and height from a card size to the viewport. Title fades out at 1.6x speed, subtitle at 2.8x, so text leaves before the media covers it.
+- Cheap "unblur": stack a pre-blurred copy on top and fade its opacity out over the first 45% of progress. Never animate `filter: blur()` itself.
+- Following content fades in only from 85% progress.
+- Ours: drive it with ScrollTrigger scrub or native `animation-timeline: view()`; animate `clip-path: inset()` or `scale` instead of width and height (those cause layout).
+
+### 3. Horizontal timeline from vertical scroll
+
+A sticky section that turns vertical scroll into sideways travel, with parallax layers (dates and two ticker lines) moving at different speeds and jump buttons with a target progress. Reduced motion shows a plain vertical list. Our version: GSAP `containerAnimation` or `position: sticky` plus `animation-timeline`; on phones switch to a vertical stack or swipe (see [responsive.md](responsive.md)).
+
+### 4. Liquid lens carousel (WebGL)
+
+Cards render to a texture with OGL, then a full-screen pass bends it through a rounded "superellipse" lens: distance field `(|x|^n + |y|^n)^(1/n)`, a smooth ramp near the edge, a sideways swirl and a few colour taps for dispersion (chromatic split). `textureGrad` keeps it sharp. Presets change lens size and strength. Load it only on desktop with WebGL2; phones get the plain carousel.
+
+### Also in the repo
+
+- **StringTune** (`@fiddle-digital/string-tune`, MIT, actively released): attribute-driven parallax, magnetic, split text, spotlight, cursor and progress (`string="parallax" string-factor="0.5"`). A light alternative to hand-written GSAP for small effects. It ships its own agent skill. Do not mix its smooth scroll with Lenis on the same page.
+- **Orbital preloader:** dots on a wavy orbit in rAF, dissolved on first load only.
+- Design started from a Google Stitch export.
+
+### What not to copy
+
+Tailwind from the CDN script (development only), 69 MB of uncompressed screenshots, one 1,756-line HTML file, `cdn.tailwindcss.com` and esm.sh imports in production. Our stack bundles, compresses media to AVIF and splits each section into its own component.
