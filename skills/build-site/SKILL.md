@@ -25,16 +25,16 @@ Spawn `design-director`. It reads the brief, the category map, the craft values 
 
 Read `DESIGN.md`. Check: one idea that comes from this business, nothing from the "overused now" list as the main idea, a different direction and signature from the last two sites. If any check fails, send it back with the reason.
 
-## 3. Media
+## 3. Media (never wait for it)
 
-Following the media plan in `DESIGN.md`, in order:
+Missing media never stops the build. Source it, check it and use it, then list it for the user to keep or replace. Follow [docs/media.md](../../docs/media.md):
 
-1. The business's own photos and video.
-2. Generated images or video, if a generation tool is available. Never generate people presented as staff or customers.
-3. Licensed stock or the MotionSites background library, art directed: cropped, graded and layered.
-4. None: a type-, colour- and motion-led design. No empty image boxes.
+1. The business's own photos, video and product shots (from the user, their site or their social profiles with permission noted as `TODO(client): confirm use`).
+2. Generated images, video or product renders if a generation tool is connected, made to the media plan in `DESIGN.md`. Never generate people presented as staff or customers, or fake product claims.
+3. Free licensed sources by API: Pexels (photos and video), Poly Haven (CC0 3D models, HDRIs, textures), Sketchfab models under CC0 or CC BY only, Iconify sets with MIT or Apache licences.
+4. A type-, colour- and motion-led design where nothing suitable exists. No empty image boxes.
 
-Never invent media URLs. Skip anything showing other brands, logos or famous people.
+Every asset goes in `media/CREDITS.md` with source, licence and whether it is a stand-in. Never invent media URLs. Skip anything showing other brands, logos or recognisable people.
 
 ## 4. Copy and foundation, at the same time
 
@@ -60,11 +60,12 @@ Spawn `visual-reviewer` and `qa-auditor` in the same turn. Give them the project
 
 Read both reports. Fix every blocking item and every QA failure, then the visual reviewer's top fixes. Small fixes: do them yourself. A section that needs a rebuild: send it back to a `section-builder` with the review notes.
 
-Repeat the review round until:
-- visual average is 8 or more with no score under 7; Signature is 8 or more;
-- QA has zero failures.
+**Do not stop early.** Run at least three full review rounds, even if round one passes: each round looks with fresh eyes and catches what the last one missed. Keep going until all of these hold in the same round:
+- visual average 8 or more, no score under 7, Signature 8 or more, mobile 8 or more;
+- QA zero failures;
+- `node scripts/check-layout.mjs` zero problems at all 11 sizes ([docs/responsive.md](../../docs/responsive.md)).
 
-Stop after three rounds if it still fails. Report plainly what is blocking and what would fix it (usually media or a missing fact).
+The only reason to stop before that is something no agent can produce (a fact only the client knows). Then finish everything else, use the best stand-in and report exactly what is left.
 
 ## 7. Handover
 

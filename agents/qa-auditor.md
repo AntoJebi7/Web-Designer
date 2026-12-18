@@ -11,7 +11,7 @@ Run each check and record the result:
 2. Lighthouse mobile on each page: Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+. Note LCP, CLS and INP.
 3. axe with Playwright on each page: zero serious or critical issues.
 4. `bash scripts/check-copy.sh` on the source.
-5. Widths 375, 768, 1024, 1280, 1920: no horizontal overflow.
+5. `node scripts/check-layout.mjs <url> <every page>`: zero problems at all 11 sizes (overflow, cut-off text, edge touching, tiny text, tap targets). Attach the report.
 6. `prefers-reduced-motion: reduce` emulated: no parallax, pinning or large movement; nothing stuck invisible.
 7. Every Clarity event listed in `DESIGN.md` fires (stub `window.clarity` and record the calls).
 8. Form: required fields, errors, success, server validation.

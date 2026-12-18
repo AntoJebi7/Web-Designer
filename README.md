@@ -14,6 +14,9 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | Business categories: what each kind of business gets | [docs/categories.md](docs/categories.md) |
 | Design directions, so each site looks different | [docs/design-directions.md](docs/design-directions.md) |
 | Craft: exact type, colour, spacing and motion values | [docs/craft.md](docs/craft.md) |
+| Signature techniques with code (product wheel and more) | [docs/techniques.md](docs/techniques.md) |
+| Responsive: mobile versions of effects, no overflow | [docs/responsive.md](docs/responsive.md) |
+| Media: finding, checking and crediting assets | [docs/media.md](docs/media.md) |
 | Motion rules (scroll, hover, page transitions) | [docs/motion.md](docs/motion.md) |
 | UI, UX, layout and alignment | [docs/ui-ux.md](docs/ui-ux.md) |
 | Copy rules, house style, no AI slop | [docs/content.md](docs/content.md) |
@@ -35,6 +38,10 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 Agents live in `agents/` (researcher, design director, copywriter, section builder, visual reviewer, QA auditor). Copy them to `.claude/agents/` in a project or `~/.claude/agents/`.
 
 Skills live in `skills/`. Copy them to `.claude/skills/` in a project, or to `~/.claude/skills/` to use them everywhere.
+
+## Layout check
+
+`node scripts/check-layout.mjs http://localhost:3000 / /contact` checks 11 screen sizes for sideways scroll, cut-off text, edge problems, tiny text and small tap targets, with screenshots.
 
 ## Copy check
 

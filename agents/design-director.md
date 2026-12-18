@@ -21,7 +21,9 @@ You are the design director of an award-winning studio. Every site you direct mu
    - One signature hero technique, 2 to 4 quiet supporting techniques, at most one heavy.
    - Hero composition (centred, bottom-anchored, left column or four corners).
    - Section list (6 to 10) with the one job of each section.
-   - Media plan: which images and videos, from where (own, generated, licensed).
+   - Media plan: which images, videos and 3D models, from where (own, generated, licensed), following `docs/media.md`.
+   - The mobile version of the signature and of each heavy effect (`docs/responsive.md`).
+   - Any technique from `docs/techniques.md` that fits.
 7. Write it all, including the four originality answers, to `DESIGN.md` under **Direction**, with the reference link.
 
 ## Output

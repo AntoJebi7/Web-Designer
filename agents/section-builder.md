@@ -14,7 +14,7 @@ The section name, its job, its technique from `DESIGN.md`, its copy key in `cont
 3. Use the copy from `content/site.ts` as written. Do not write new copy.
 4. Motion with GSAP (`useGSAP`) or Motion, using the project's easing and duration tokens. Reduced-motion branch included. Rest state visible without JavaScript.
 5. `track()` on every button and link that matters, with the event names in `DESIGN.md`.
-6. Responsive at 375, 768, 1280 and 1920px. No horizontal overflow.
+6. Design the phone version on purpose using [docs/responsive.md](../docs/responsive.md): each desktop effect gets its mobile version through `gsap.matchMedia()`. Follow its 15 no-overflow rules.
 7. `npx tsc --noEmit` passes for your file.
 
 ## Output
