@@ -1,0 +1,55 @@
+# Review lessons
+
+Corrections an owner made while watching a full build live (December 2026). Each one is a rule now. Read this before building any section, and check every item before showing work.
+
+## Originality
+
+- **Never an exact copy.** When the owner shares a reference, a prompt or a screenshot, keep the craft and replace the idea, layout details, shapes and words. Reviewers said "looks like an exact copy" three times before a version felt distinct. Ask: would someone who saw the reference recognise it? If yes, change more.
+- **Shared prompts follow one workflow:** save the original privately, write our own template in [prompts/](prompts/README.md), then adapt it into the current site with a note in `DESIGN.md`.
+
+## The opening
+
+- **The opening plays on every page load**, not once per session. The owner wants to see it on every reload.
+- **The loader must be unique to the business.** A ring or circle loader read as a copy. Tie it to what the business does (for a sports clinic: a motion study of stride frames filling a wordmark).
+- **Not too modified either.** When adapting a reference opening, keep its rhythm and its control (scroll and pointer response). Change the look, not the feel.
+
+## Every section
+
+- **Every section has a wow moment**: one standout, memorable thing, not just a fade-in. Plain sections were rejected twice.
+- **Every section has imagery.** No text-only sections. Use editorial grids with mixed sizes and shapes, not plain columns.
+- **No giant stacked uppercase headings over a long text column.** That read as heavy and dated. Prefer a small label, one strong line and an image-led layout.
+- **Scroll-driven, not auto-playing.** A photo stack that shuffled on a timer was rejected: the owner wanted motion they control by scrolling.
+- **Pinned scenes follow strict rules:**
+  - No dead scroll. The pin length matches the animation, and the end hold is 5% or less. A long tail where nothing moves was the top complaint.
+  - The first frame is never blank. The scene arrives already showing something.
+  - When layers stack, only the active layer is visible. A later layer's closed covers once hid two whole phases.
+  - Smoothing is tight, so the scene stops when the visitor stops.
+- **Prices are structured, never one long string in the display face.** Each card has a number, a duration chip, a one-line description, a big price with a small qualifier ("$75" over "1–2 areas · $100 for 3+") and a clear button.
+- **Credentials and long lists are not gimmicks.** A pinned deck of flipping ID cards was rejected. Use an editorial list that fills in as it scrolls past.
+
+## Forms
+
+- **Never a wall of fields.** Follow [interactive-forms.md](interactive-forms.md) every time: steps, tap answers, one contact field and the name last. A long form was built even though that guide existed. Check it before building any form.
+
+## Smooth and in control
+
+- **Measure, don't guess.** Scroll the whole page at desktop and phone sizes and record frame times per section. No frame over 50 ms in any section. Fix the worst section first.
+- **One video plays at a time.** Everything pauses off screen. Cap the WebGL pixel ratio near 1.25 on desktop.
+- **No stale triggers.** Pins and lazy images change the page height after load. Re-measure ScrollTrigger when the body height changes. Use an IntersectionObserver for one-time reveals, so a headline never stays hidden on a blank band.
+- **No sideways scroll:** `overflow-x: clip` on `html` and `body` (clip, not hidden, so sticky still works), and find the element that sticks out.
+- **Layer order:** when a canvas draws images into HTML card slots, the canvas sits above the card backgrounds with `pointer-events: none`, or the cards cover their own photos.
+- **Hydration:** wrap the page content in one element inside `<body>`, so a browser extension that adds a node to the body cannot break hydration.
+
+## Phones
+
+- **Phones get their own motion plan** ([ui-ux.md](ui-ux.md#responsive)): fewer pinned scenes, taps instead of drag and hover, shorter pins, one video. Not every desktop animation belongs on a phone.
+
+## Pages beyond the home page
+
+- **Inner pages use minimal motion.** The home page carries the show. Inner pages (services, about, FAQ, contact, policies) present their information neatly: clear hierarchy, quiet reveals, fast to read.
+
+## Working with agents
+
+- **One owner per file.** Two agents editing the same file broke it twice. Before handing out work, say who owns each file.
+- **Never delete CSS by filtering lines.** Removing a rule's first line left its body behind and broke the whole stylesheet. Remove whole rules, then confirm the CSS parses.
+- **Relay every owner message to the agent building that part, straight away,** and check the result yourself in screenshots before reporting.

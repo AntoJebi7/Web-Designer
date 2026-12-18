@@ -157,7 +157,7 @@ Reveal only where the motion carries meaning: a group entering together, an imag
 
 ## Hero entrance
 
-The hero text entrance is done by about 1.5s. Default order: nav, H1, sub line, button, secondary strip (no eyebrow: a label above the H1 appears only when it carries information, with the reason in `DESIGN.md`). An effect ladder from `charles-hero-effects` may keep going behind readable text, plays once per session (a `sessionStorage` flag) and jumps to its final state on revisits and under reduced motion. A loader that becomes the hero follows [techniques.md](techniques.md#loader-becomes-the-hero) and always has a skip.
+The hero text entrance is done by about 1.5s. Default order: nav, H1, sub line, button, secondary strip (no eyebrow: a label above the H1 appears only when it carries information, with the reason in `DESIGN.md`). An effect ladder from `charles-hero-effects` may keep going behind readable text, plays on every page load and jumps to its final state under reduced motion. A loader that becomes the hero follows [techniques.md](techniques.md#loader-becomes-the-hero) and always has a skip.
 
 ## Patterns that work
 

@@ -44,7 +44,7 @@ Rules:
 | Resend (or the client's mail provider) | Lead notification email (free: 3,000 a month, 100 a day) |
 | Cloudflare Turnstile | Spam protection without puzzles (free, unlimited) |
 
-**Forms are short and tapped, never long.** Never put a wall of empty fields in front of a visitor.
+**Forms are short and tapped, never long.** Never put a wall of empty fields in front of a visitor. Full pattern: [interactive-forms.md](interactive-forms.md).
 - Build every lead or question form as a step form: one question per screen, 3 to 5 steps, a progress bar and a step count.
 - Answers are selectable chips or cards wherever the options are known (what it's about, where, budget, timing, how to reply). A tap moves on by itself; Back and the answered chips go back to any step.
 - Ask only for what the business needs to reply. Ask for one way to reply: the visitor picks call, text or email. Only that one field appears. The name comes last.

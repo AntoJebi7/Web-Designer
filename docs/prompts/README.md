@@ -15,7 +15,7 @@ Reusable briefs for signature heroes, written in our own words from studied tech
 ## Rules for every prompt here
 
 - **Adapt, never copy.** Change the counts, timings, world, card faces and copy to the business. The result must pass the "Seen it before" gate in [quality-standard.md](../quality-standard.md#seen-it-before-gate).
-- **Opening rules from [CLAUDE.md](../../CLAUDE.md) rule 20:** about 3 to 4.5 seconds, once per session, Escape, Tab and a skip button end it, reduced motion shows the final state.
+- **Opening rules from [CLAUDE.md](../../CLAUDE.md) rule 20:** about 3 to 4.5 seconds, on every page load, Escape, Tab and a skip button end it, reduced motion shows the final state.
 - **Real progress only.** Any counter reads assets that really loaded.
 - **Phones:** fewer cards, smaller radius, posters until the visitor interacts, a static fallback on low-power devices.
 - **Media:** the business's own photos and clips first; drafts are `DRAFT-REPLACE` in `media/CREDITS.md`.

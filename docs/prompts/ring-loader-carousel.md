@@ -19,5 +19,5 @@ Hero content over the carousel: {headline}, {sub line}, the main action {cta} wi
 
 Performance: recycle DOM cards at the hidden back; only cards facing the camera play video; write a style only when it changed; shared ring values as CSS variables on the ring; hover hit-test every third frame.
 
-Escapes: Escape, Tab and a visible skip button end the entrance; reduced motion shows the finished carousel with no loader; every card is a real link with a text label; scroll is locked only during the entrance; once per session. Phones: fewer cards, smaller radius, posters until a tap.
+Escapes: Escape, Tab and a visible skip button end the entrance; reduced motion shows the finished carousel with no loader; every card is a real link with a text label; scroll is locked only during the entrance; plays on every page load. Phones: fewer cards, smaller radius, posters until a tap.
 ```

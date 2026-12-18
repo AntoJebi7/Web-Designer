@@ -19,5 +19,5 @@ Hero content: {headline}, {sub line}, {cta} with data-primary-cta, {one hard fac
 
 Video: cover plus muted, looping, inline video with preload none; after lift 0.6 only cards within 40 degrees of the top play; each video fades in on its playing event. Interaction: drag, wheel and swipe move a target angle followed by 1 - exp(-dt * 9); a flick keeps its velocity, decaying by exp(-dt * 3.2), ignored after an 80ms pause; the cursor never tilts cards; a drag never opens a link.
 
-Performance: one rAF loop, cached style writes, img.decode() on every cover before the deal, scene sized to the hero frame. Escapes: Escape, Tab and a skip button end the entrance; reduced motion jumps both values to 1; every card is a real link with a text label; once per session. Phones: fewer cards, smaller radius, posters until a tap.
+Performance: one rAF loop, cached style writes, img.decode() on every cover before the deal, scene sized to the hero frame. Escapes: Escape, Tab and a skip button end the entrance; reduced motion jumps both values to 1; every card is a real link with a text label; plays on every page load. Phones: fewer cards, smaller radius, posters until a tap.
 ```
