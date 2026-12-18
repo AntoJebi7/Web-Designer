@@ -10,6 +10,7 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 |---|---|
 | The quality bar every site must pass | [docs/quality-standard.md](docs/quality-standard.md) |
 | The stack and which library does what | [docs/stack.md](docs/stack.md) |
+| The agent team and how it works together | [docs/agents.md](docs/agents.md) |
 | Business categories: what each kind of business gets | [docs/categories.md](docs/categories.md) |
 | Design directions, so each site looks different | [docs/design-directions.md](docs/design-directions.md) |
 | Craft: exact type, colour, spacing and motion values | [docs/craft.md](docs/craft.md) |
@@ -30,6 +31,8 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | `/build-site <business name>` | Fully automatic: researches the business, picks category, direction and a reference design, builds, screenshots and fixes, then runs the quality gate |
 | `/geo-audit <url>` | Audits how search and AI engines see a site, scores it and writes the fixes |
 | `/intent-pages` | Finds comparison and pricing searches in Search Console and adds the sections those searchers want |
+
+Agents live in `agents/` (researcher, design director, copywriter, section builder, visual reviewer, QA auditor). Copy them to `.claude/agents/` in a project or `~/.claude/agents/`.
 
 Skills live in `skills/`. Copy them to `.claude/skills/` in a project, or to `~/.claude/skills/` to use them everywhere.
 

@@ -1,97 +1,73 @@
 ---
 name: build-site
-description: Fully automatic website builder. Give it a business name (plus any details, a current URL or assets) and it researches the business, picks the category and design, builds a stunning modern site with motion, tracking and SEO, screenshots it, fixes it and stops only at the quality gate. Use for a new site, a rebuild, or when a site looks dated or generic.
+description: Fully automatic website builder. Give it a business name (plus any details, a current URL or assets) and it runs a studio team of agents to research the business, set an original design direction, write the copy, build a stunning modern site with motion, tracking and SEO, review it independently and fix it until it passes the quality gate. Use for a new site, a rebuild, or when a site looks dated or generic.
 ---
 
 # Build site (automatic)
 
-Input: a business name, plus anything else the user gives (city, services, URL, logo, photos, brand colours). Output: a finished site that passes [docs/quality-standard.md](../../docs/quality-standard.md).
+Input: a business name, plus anything else the user gives (city, services, URL, logo, photos, brand colours). Output: a finished, original site that passes [docs/quality-standard.md](../../docs/quality-standard.md).
 
 **Run every step without stopping to ask.** Decide, write the decision in one line and keep going. Stop to ask only when the work cannot continue at all (for example, two different businesses share the name and nothing tells them apart). A missing fact becomes a `TODO(client):` item, never a question and never an invented fact.
 
-## 1. Research the business
+You are the lead. You run the team in [docs/agents.md](../../docs/agents.md) and follow its rules. If sub-agents are not available, do each agent's job yourself in the same order, reading its file in `agents/` as the instructions.
 
-- Search the web for the name (plus the city if given). Read the business's own site, map listing and social profiles.
-- Collect real facts only: what it sells, services and prices, city and areas served, hours, contact, the story, real public reviews (quote word for word and link the source).
-- For a rebuild: list the current URLs (keep the ones that rank), the content worth keeping and what makes the current site look dated.
-- Save the user's assets in the project. Note which images are real and which are missing.
+## 1. Research
 
-Write a `DESIGN.md` with a **Brief** section: business, audience, offer, main action, facts found, sources, `TODO(client):` gaps.
+Spawn `business-researcher` with the business name and everything the user gave. It writes `research/brief.md`.
 
-## 2. Choose category, direction and reference
+While it runs: create the project (step 4 setup can start now) and save the user's assets.
 
-1. Pick the category from [docs/categories.md](../../docs/categories.md). This gives the direction, signature ideas, section list and main action.
-2. Check the log of earlier sites (a `sites.md` in the workspace if there is one). Do not reuse the direction and signature of the last two sites. Change at least palette, type pairing and hero signature from any site in the same category.
-3. **Start from a real reference design, never from a blank page.** In order:
-   - If the MotionSites MCP is connected (`find_designs`, `get_prompt`): search with the category's reference words, read the best one or two.
-   - Else if the `motionsites-web-builder` skill is installed: pick the closest design from its `examples/INDEX.md` and read it.
-   - Else: pick a current award site in the same category (Awwwards, Godly, Land-book) and describe its structure in `DESIGN.md`.
+Read the brief. If the business could not be identified, stop and ask the user which one.
 
-   Keep the reference's structure, motion and level of detail. Replace everything that makes it someone else's: copy, names, palette, media.
-4. Choose and record: palette (with AA contrast), type pairing and sizes from [docs/craft.md](../../docs/craft.md), one signature technique, two to four quiet supporting techniques (at most one heavy one), 6 to 10 sections.
+## 2. Direction
 
-Write all of this to `DESIGN.md` under **Direction**. Do not wait for approval; show it in the final summary.
+Spawn `design-director`. It reads the brief, the category map, the craft values and the site log, finds a real reference, passes the originality test and writes `DESIGN.md` Direction.
+
+Read `DESIGN.md`. Check: one idea that comes from this business, nothing from the "overused now" list as the main idea, a different direction and signature from the last two sites. If any check fails, send it back with the reason.
 
 ## 3. Media
 
-In order of preference:
+Following the media plan in `DESIGN.md`, in order:
 
 1. The business's own photos and video.
-2. Generated images or video, if an image or video tool is available (follow the `image-generation` skill if installed). Never generate people presented as staff or customers.
-3. Licensed stock or the MotionSites background library (paid plan), art directed: cropped, graded and layered, never dropped in as a plain rectangle.
-4. None: a type-, gradient- and motion-led design. No empty image boxes.
+2. Generated images or video, if a generation tool is available. Never generate people presented as staff or customers.
+3. Licensed stock or the MotionSites background library, art directed: cropped, graded and layered.
+4. None: a type-, colour- and motion-led design. No empty image boxes.
 
 Never invent media URLs. Skip anything showing other brands, logos or famous people.
 
-## 4. Setup
+## 4. Copy and foundation, at the same time
 
-- Next.js (App Router, TypeScript), Tailwind, shadcn/ui, Lenis, GSAP + ScrollTrigger + `@gsap/react`, Motion, React Hook Form + Zod, Lucide. Add three, R3F and drei only if the signature uses 3D.
-- Tokens in CSS variables: colours (HSL triplets), fonts, spacing scale, radius, easing, durations.
-- Root layout: `next/font`, background colour as the first CSS rule, Lenis synced with ScrollTrigger, Clarity script and `track()` helper ([docs/analytics.md](../../docs/analytics.md)).
-- `app/sitemap.ts`, `app/robots.ts`, `public/llms.txt`, metadata, Open Graph image, JSON-LD for the business type.
-- `.env.example` with variable names only.
+Spawn `copywriter`. In the same turn, start the foundation yourself:
 
-## 5. Build section by section
+- Next.js (App Router, TypeScript), Tailwind, shadcn/ui, Lenis, GSAP + ScrollTrigger + `@gsap/react`, Motion, React Hook Form + Zod, Lucide. Three, R3F and drei only if the signature uses 3D.
+- Tokens in CSS variables from `DESIGN.md`: colours (HSL triplets), fonts, spacing, radius, easing, durations.
+- Root layout: `next/font`, background colour as the first CSS rule, Lenis synced with ScrollTrigger, Clarity and `track()` ([docs/analytics.md](../../docs/analytics.md)), nav and footer.
+- The hero, with its signature technique, to full quality. It sets the language every section follows. Use the `motionsites-web-builder` techniques and the GSAP skills if installed.
+- `app/sitemap.ts`, `app/robots.ts`, `public/llms.txt`, metadata, Open Graph image, JSON-LD for the business type. `.env.example` with names only.
 
-Hero first, then each section in order:
+When the copywriter returns, put its headline into the hero and check the hero at 390px and 1440px.
 
-1. Copy first, following [docs/content.md](../../docs/content.md) and the copy shape in [docs/craft.md](../../docs/craft.md).
-2. Layout following [docs/ui-ux.md](../../docs/ui-ux.md): one container, one grid, one left edge.
-3. Motion following [docs/motion.md](../../docs/motion.md) and the values in [docs/craft.md](../../docs/craft.md). The hero signature gets the most care.
-4. `track()` on every button and link that matters.
-5. Look at it at 375px and 1280px before moving on.
+## 5. Sections, in parallel
 
-Then the multi-step form ([docs/interactive-forms.md](../../docs/interactive-forms.md)) and service or location pages if the business has several services or areas ([docs/seo-geo.md](../../docs/seo-geo.md)).
+Spawn one `section-builder` per section (usually 3 to 6 at once, grouped if there are many small sections), all in the same turn. Brief each with: section name, its job, its technique, its copy key, the file to create and the event names.
 
-Use these skills when installed, at these points: `motionsites-web-builder` techniques for the signature effect; `gsap-scrolltrigger`, `gsap-react` and `animate` for motion; `design-taste-frontend`, `frontend-design` or `impeccable` to push the visuals; `web-design-guidelines` and `accessibility` to review.
+When they return: assemble the page, fix anything that does not match the hero, then build the multi-step form ([docs/interactive-forms.md](../../docs/interactive-forms.md)) and service or location pages if needed ([docs/seo-geo.md](../../docs/seo-geo.md)).
 
-## 6. Look and fix
+## 6. Review, in parallel
 
-Screenshot desktop (1440px) and mobile (390px), plus an early frame of the load. Look at the images. Then:
+Spawn `visual-reviewer` and `qa-auditor` in the same turn. Give them the project path and the round number only, not your opinion of the site.
 
-1. Fix every blocking problem in the [visual review](../../docs/quality-standard.md#visual-review).
-2. Score the ten points. Fix the two weakest with concrete values ("H1 from 64px to clamp(56px, 8vw, 128px)"), not adjectives.
-3. Screenshot again. Repeat until the average is 8 or more and nothing is under 7.
+Read both reports. Fix every blocking item and every QA failure, then the visual reviewer's top fixes. Small fixes: do them yourself. A section that needs a rebuild: send it back to a `section-builder` with the review notes.
 
-If no screenshot tool is available, say so plainly. Never claim a page was checked visually when it was not.
+Repeat the review round until:
+- visual average is 8 or more with no score under 7, and Signature is 8 or more;
+- QA has zero failures.
 
-## 7. Quality gate
+Stop after three rounds if it still fails, and report plainly what is blocking and what would fix it (usually media or a missing fact).
 
-All must pass:
+## 7. Handover
 
-- `bash scripts/check-copy.sh` (house style and AI slop)
-- Nothing from [the dated patterns list](../../docs/quality-standard.md#not-this-dated-patterns)
-- Lighthouse mobile: Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+
-- Widths 375, 768, 1024, 1280, 1920: no overflow, aligned edges
-- Reduced motion on: nothing large moves, nothing breaks
-- Every Clarity event fires
-- Form: validation, errors, success, server validation, email sent
-- Rich Results Test passes for the schema
-
-Report [docs/quality-standard.md](../../docs/quality-standard.md) line by line as pass or fail.
-
-## 8. Handover
-
-- Finish `DESIGN.md`: direction, reference used, tokens, event list, scores.
-- Add a line to the workspace `sites.md` log: business, category, direction, signature, date.
-- Summarise for the user: what was built, the choices made and why, the scores, the desktop screenshot and every `TODO(client):` item.
+- Finish `DESIGN.md`: direction, reference, originality answers, tokens, event list, final scores.
+- Add a line to the workspace `sites.md` log: business, category, direction, signature idea, date.
+- Tell the user: what was built, the choices and why, the scores, the desktop and mobile screenshots, and every `TODO(client):` item.

@@ -89,7 +89,7 @@ Any of these fails the site. Replace with the current version on the right.
 |---|---|
 | Full-width image slider or carousel as the hero | One strong hero moment: kinetic type, a 3D or WebGL scene, video or a scroll-driven reveal |
 | Stock photos of handshakes, headsets and people pointing at laptops | Real photography, custom 3D, product UI or art-directed imagery |
-| Three equal feature cards with round icons | Bento grid, sticky scroll story or a pinned sequence with varied sizes |
+| Three equal feature cards with round icons | A sticky scroll story, a pinned sequence or a layout built around this business's own content |
 | Generic sans at small sizes, everything centred | Expressive display type at large sizes, editorial layouts, deliberate asymmetry |
 | Flat drop shadows, bevels, heavy borders, rounded-everything buttons | Soft depth, glass or grain used sparingly, crisp borders, considered radius |
 | Fade-in-up on every element | Choreographed motion: one signature moment plus small purposeful reveals |
@@ -97,3 +97,31 @@ Any of these fails the site. Replace with the current version on the right.
 | Footer packed with every link, social icon strip at the top | Clean footer with one closing call to action |
 | Parallax that jitters, autoplay music, popups on load | Smooth scroll (Lenis), sound off by default, no interruptions |
 | Hamburger menu on desktop | Visible navigation on desktop, a well-animated menu on mobile |
+
+## Not this either: overused now
+
+Not old, but everywhere. These are the AI-template look of 2024 to 2026. Using one as the main idea fails the originality test. One can appear as a minor supporting detail only if it is restyled to the direction.
+
+| Overused | Why it fails |
+|---|---|
+| Bento grid as the features section | Every AI SaaS page has one |
+| Aurora, mesh-gradient or beam background behind a centred headline | The default "modern" hero of every template |
+| Glass cards everywhere | Glass is a material for one or two surfaces, not a theme |
+| Gradient text on the headline | Reads as a template the moment it loads |
+| "Trusted by" grey logo strip under the hero (with no real logos) | Filler that every generator adds |
+| Spotlight, meteor, sparkles or beam components dropped in unchanged from a library | Visitors have seen the exact same effect on a hundred sites |
+| Infinite marquee of testimonials with avatars | Overused and often fake |
+| Three-tier pricing cards with the middle one glowing | Only when the business really sells three tiers, and restyled |
+| Emoji or generic line icons as section decoration | Cheap and interchangeable |
+| Dark mode with one neon accent for a business that is not tech | Wrong audience, copied look |
+
+## Originality test
+
+Before building, the design director answers in `DESIGN.md`:
+
+1. **The one idea.** What is the single idea this site will be remembered for? It must come from this business (its product, place, process, story or customers), not from a component library.
+2. **The swap test.** If the logo and copy were swapped for a competitor's, would the site still make sense? If yes, the idea is not specific enough.
+3. **The gallery test.** Would this hero look at home on the first page of a template gallery? If yes, push further.
+4. **The share test.** What exactly would a visitor screenshot and send to a friend?
+
+The visual reviewer scores originality as part of "Signature". Copying a library effect unchanged caps that score at 5.

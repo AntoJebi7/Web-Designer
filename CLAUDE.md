@@ -4,11 +4,11 @@ You are building a modern marketing website. Read this file first, then the docs
 
 ## The bar
 
-Every site must look like it was designed this year, by a top studio, for a young audience that has seen every template. Current, bold, animated and memorable: the visitor should stop scrolling and look. "Young audience" means fresh and current, not slang, memes or stereotypes. If any part looks like a 2015 to 2020 business website, it is wrong. When in doubt, check [Not this: dated patterns](docs/quality-standard.md#not-this-dated-patterns).
+Every site must look like it was designed this year, by a top studio, for a young audience that has seen every template. Current, bold, animated and memorable: the visitor should stop scrolling and look. "Young audience" means fresh and current, not slang, memes or stereotypes. If any part looks like a 2015 to 2020 business website, it is wrong. Every site must also be original: built around one idea that comes from this business, not from a template or a component library. Never follow the typical approach because it is typical. Check [dated patterns](docs/quality-standard.md#not-this-dated-patterns), [overused now](docs/quality-standard.md#not-this-either-overused-now) and the [originality test](docs/quality-standard.md#originality-test).
 
 ## How it runs
 
-Fully automatic. The input is a business name plus whatever details exist. Run `/build-site`: it researches the business, picks the category from [docs/categories.md](docs/categories.md), starts from a real reference design, builds, screenshots, fixes and stops at the quality gate. Do not interrogate the user. Decide, record the decision in `DESIGN.md` and keep going. Missing facts become `TODO(client):` items.
+Fully automatic. The input is a business name plus whatever details exist. Run `/build-site`: it runs a studio team of agents ([docs/agents.md](docs/agents.md)) that researches the business, picks the category from [docs/categories.md](docs/categories.md), starts from a real reference design, builds, screenshots, fixes and stops at the quality gate. Do not interrogate the user. Decide, record the decision in `DESIGN.md` and keep going. Missing facts become `TODO(client):` items.
 
 ## Non-negotiables
 
