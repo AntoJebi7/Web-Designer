@@ -72,3 +72,5 @@ Use the `/build-site` skill for a new site or a rebuild. It follows the steps in
 - [ ] sitemap.xml, robots.txt, llms.txt, schema and Open Graph present
 - [ ] `review/growth.md` written: consent, tracking, lead delivery and search setup wired; owner items listed for [docs/onboarding.md](docs/onboarding.md)
 - [ ] No `TODO`, `console.log` or placeholder text left, except `TODO(client):` items listed in the handover
+- [ ] Production check of the 6 client points ([docs/onboarding.md](docs/onboarding.md#the-6-point-first-message)): real business details on every page; client photos, logo and approved testimonials in place; development and production domains connected; CMS set up if the client asked for one; a test form submission arrives where the client chose; the chosen analytics (Clarity, Google Analytics or none) record a visit
+- [ ] Previews stay out of search (noindex and a blocking robots.txt); indexing turned on only for the production domain
