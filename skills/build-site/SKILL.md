@@ -7,7 +7,7 @@ description: Fully automatic website builder. Give it a business name (plus any 
 
 Input: a business name, plus anything else the user gives (city, services, URL, logo, photos, brand colours). Output: a finished, original site that passes [docs/quality-standard.md](../../docs/quality-standard.md).
 
-**Run every step without stopping to ask.** Decide, write the decision in one line and keep going. Stop to ask only when the work cannot continue at all (for example, two different businesses share the name and nothing tells them apart). A missing fact becomes a `TODO(client):` item, never a question and never an invented fact.
+**Never ask the user anything. Never stop until the site is finished top to bottom.** Find the data, design references and media yourself from the best current sources. Decide, write the decision in one line in `DESIGN.md` and keep going. When something is uncertain, choose the most likely option, note the alternative and continue. A missing fact becomes a `TODO(client):` item, never a question and never an invented fact. The user reviews the finished site and decides what to change.
 
 You are the lead. You run the team in [docs/agents.md](../../docs/agents.md) and follow its rules. If sub-agents are not available, do each agent's job yourself in the same order, reading its file in `agents/` as the instructions.
 
@@ -17,7 +17,7 @@ Spawn `business-researcher` with the business name and everything the user gave.
 
 While it runs: create the project (step 4 setup can start now) and save the user's assets.
 
-Read the brief. If the business could not be identified, stop and ask the user which one.
+Read the brief. If more than one business matches the name, the researcher has picked the most likely one (city, notes, most prominent listing) and recorded the others: continue with it.
 
 ## 2. Direction
 

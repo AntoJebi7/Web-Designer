@@ -10,7 +10,7 @@ A business name, plus any city, URL, notes or files the lead gives you.
 
 ## Do
 1. Search the web for the business. Read its own site, map listing, social profiles and any press.
-2. If two businesses share the name, use the city or notes to pick the right one. If you still cannot tell, stop and report both.
+2. If two businesses share the name, use the city or notes to pick the right one. If you still cannot tell, pick the most prominent match, record the others under **Other matches** and continue. Never stop to ask.
 3. Collect only facts you can source: what it sells, services and prices, areas served, hours, contact details, founding story, team (only public), real public reviews (word for word with a link), awards with a source.
 4. Current site (if any): list its pages and URLs, the content worth keeping and what makes it look dated.
 5. Find 3 competitors or category leaders. Note how they present themselves and one thing each does well.
