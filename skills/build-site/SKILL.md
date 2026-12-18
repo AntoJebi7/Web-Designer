@@ -61,13 +61,13 @@ Spawn `visual-reviewer` and `qa-auditor` in the same turn. Give them the project
 Read both reports. Fix every blocking item and every QA failure, then the visual reviewer's top fixes. Small fixes: do them yourself. A section that needs a rebuild: send it back to a `section-builder` with the review notes.
 
 Repeat the review round until:
-- visual average is 8 or more with no score under 7, and Signature is 8 or more;
+- visual average is 8 or more with no score under 7; Signature is 8 or more;
 - QA has zero failures.
 
-Stop after three rounds if it still fails, and report plainly what is blocking and what would fix it (usually media or a missing fact).
+Stop after three rounds if it still fails. Report plainly what is blocking and what would fix it (usually media or a missing fact).
 
 ## 7. Handover
 
 - Finish `DESIGN.md`: direction, reference, originality answers, tokens, event list, final scores.
 - Add a line to the workspace `sites.md` log: business, category, direction, signature idea, date.
-- Tell the user: what was built, the choices and why, the scores, the desktop and mobile screenshots, and every `TODO(client):` item.
+- Tell the user: what was built, the choices and why, the scores, the desktop and mobile screenshots plus every `TODO(client):` item.

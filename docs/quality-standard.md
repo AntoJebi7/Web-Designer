@@ -111,7 +111,7 @@ Not old, but everywhere. These are the AI-template look of 2024 to 2026. Using o
 | "Trusted by" grey logo strip under the hero (with no real logos) | Filler that every generator adds |
 | Spotlight, meteor, sparkles or beam components dropped in unchanged from a library | Visitors have seen the exact same effect on a hundred sites |
 | Infinite marquee of testimonials with avatars | Overused and often fake |
-| Three-tier pricing cards with the middle one glowing | Only when the business really sells three tiers, and restyled |
+| Three-tier pricing cards with the middle one glowing | Only when the business really sells three tiers; restyle it |
 | Emoji or generic line icons as section decoration | Cheap and interchangeable |
 | Dark mode with one neon accent for a business that is not tech | Wrong audience, copied look |
 
