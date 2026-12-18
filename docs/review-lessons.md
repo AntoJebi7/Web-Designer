@@ -35,7 +35,7 @@ Corrections an owner made while watching a full build live (December 2026). Each
 - **A scene's last frame is a designed frame.** Plain text on an empty screen after a big scene felt unfinished. Resolve it into a picture (for example the three clips as a triptych under the line and the button).
 - **Frames that grow to full bleed lose their corners.** Animate the radius to 0 as the scale reaches 1, or the page colour shows at the corners.
 - **Say each thing once.** Every fact (address, hours, prices, "one hour") has one home on the page. Adding a section means removing the older copy it replaces; a short pointer elsewhere is fine, the same sentences are not.
-- **No dead stretches.** A pinned scene must never show a blank screen while waiting for its title, and a sideways track must end with its last card fully in view.
+- **No dead stretches.** A pinned scene must never show a blank screen while waiting for its title. A sideways track must end with its last card fully in view.
 - **No orphans.** Paragraphs use `text-wrap: balance` (short) or `pretty`; keep compound words like "one-on-one" together.
 ## Forms
 
