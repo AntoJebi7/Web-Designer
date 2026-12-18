@@ -2,6 +2,10 @@
 
 You are building a modern marketing website. Read this file first, then the docs it points to, before writing code.
 
+## The bar
+
+Every site must look like it was designed this year, by a top studio, for a young audience that has seen every template. Current, bold, animated and memorable: the visitor should stop scrolling and look. "Young audience" means fresh and current, not slang, memes or stereotypes. If any part looks like a 2015 to 2020 business website, it is wrong. When in doubt, check [Not this: dated patterns](docs/quality-standard.md#not-this-dated-patterns).
+
 ## Non-negotiables
 
 1. **Pass the quality standard.** Every site meets [docs/quality-standard.md](docs/quality-standard.md). If a check fails, fix it before calling the work done.

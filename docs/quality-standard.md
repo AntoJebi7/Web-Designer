@@ -57,3 +57,20 @@ Clarity installed and the events in [analytics.md](analytics.md) firing.
 - `DESIGN.md` in the project: direction, colours, fonts, spacing, motion notes.
 - A list of every `TODO(client):` item.
 - Environment variables documented in `.env.example` with no real values.
+
+## Not this: dated patterns
+
+Any of these fails the site. Replace with the current version on the right.
+
+| Dated | Current |
+|---|---|
+| Full-width image slider or carousel as the hero | One strong hero moment: kinetic type, a 3D or WebGL scene, video or a scroll-driven reveal |
+| Stock photos of handshakes, headsets and people pointing at laptops | Real photography, custom 3D, product UI or art-directed imagery |
+| Three equal feature cards with round icons | Bento grid, sticky scroll story or a pinned sequence with varied sizes |
+| Generic sans at small sizes, everything centred | Expressive display type at large sizes, editorial layouts, deliberate asymmetry |
+| Flat drop shadows, bevels, heavy borders, rounded-everything buttons | Soft depth, glass or grain used sparingly, crisp borders, considered radius |
+| Fade-in-up on every element | Choreographed motion: one signature moment plus small purposeful reveals |
+| Long contact form on one page | Multi-step interactive form with progress and instant feedback |
+| Footer packed with every link, social icon strip at the top | Clean footer with one closing call to action |
+| Parallax that jitters, autoplay music, popups on load | Smooth scroll (Lenis), sound off by default, no interruptions |
+| Hamburger menu on desktop | Visible navigation on desktop, a well-animated menu on mobile |
