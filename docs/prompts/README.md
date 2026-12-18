@@ -8,6 +8,7 @@ Reusable briefs for signature heroes, written in our own words from studied tech
 | [deck-wheel.md](deck-wheel.md) | A deck flies up face down, flips into a fan, then lifts into a slowly turning wheel rising out of a front band | Collections with a playful or premium feel: menus, collections, programmes, venues |
 | [subject-giant-word.md](subject-giant-word.md) | A video subject passes in front of a giant word by blend mode, then the page reveals itself around it | One hero subject on a calm backdrop: a product, a dish, a vehicle, an athlete, a place at dawn |
 | [video-ribbon-grid.md](video-ribbon-grid.md) | A scroll-scrubbed ribbon of live video cards sweeps around the viewer on a 3D rail, then each card lands in a calm grid | Showing several pieces of work or moments in one pinned scene: portfolios, treatments, programmes, rooms, menus |
+| [scroll-objects-docking.md](scroll-objects-docking.md) | Real 3D products fly by scroll into a container that docks on the call to action, then load into a giant brand letter; a cursor-scattered text field behind | Physical products or kits: perfume, coffee, records, watches, gadgets, recovery kits, packaged food |
 
 ## Rules for every prompt here
 
