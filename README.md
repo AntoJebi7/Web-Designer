@@ -60,6 +60,10 @@ Type `/build-site` and the business name. Everything else is automatic:
 
 Missing facts are listed as `TODO(client):` items instead of being invented.
 
+## Run it unattended
+
+Start it with `/goal` so Claude keeps working until `review/PASS` exists. See [docs/autonomy.md](docs/autonomy.md).
+
 ## Works best with
 
 - The MotionSites skill and MCP (see [docs/resources.md](docs/resources.md#motionsites-setup))

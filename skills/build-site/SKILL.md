@@ -9,6 +9,8 @@ Input: a business name, plus anything else the user gives (city, services, URL, 
 
 **Never ask the user anything. Never stop until the site is finished top to bottom.** Find the data, design references and media yourself from the best current sources. Decide, write the decision in one line in `DESIGN.md` and keep going. When something is uncertain, choose the most likely option, note the alternative and continue. A missing fact becomes a `TODO(client):` item, never a question and never an invented fact. The user reviews the finished site and decides what to change.
 
+For a fully unattended run, start it under `/goal` as in [docs/autonomy.md](../../docs/autonomy.md).
+
 You are the lead. You run the team in [docs/agents.md](../../docs/agents.md) and follow its rules. If sub-agents are not available, do each agent's job yourself in the same order, reading its file in `agents/` as the instructions.
 
 ## 1. Research
@@ -66,6 +68,8 @@ Read both reports. Fix every blocking item and every QA failure, then the visual
 - `node scripts/check-layout.mjs` zero problems at all 11 sizes ([docs/responsive.md](../../docs/responsive.md)).
 
 The only reason to stop before that is something no agent can produce (a fact only the client knows). Then finish everything else, use the best stand-in and report exactly what is left.
+
+When all gates pass in the same round (and it is round three or later), write `review/PASS` containing the round number, the ten visual scores, the QA result and the layout result. Never write it otherwise. At the end of every round print one line: `Round N: visual X.X (lowest Y, signature Z, mobile W), QA F failures, layout L problems, PASS yes/no`. A `/goal` checker reads that line.
 
 ## 7. Handover
 
