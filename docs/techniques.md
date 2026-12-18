@@ -4,6 +4,20 @@ Proven hero and section ideas with working code. Each one is a starting point: r
 
 More recipes: the `references/techniques/` folder of the MotionSites Web Builder skill (58 recipes) and [craft.md](craft.md) for the values.
 
+## Living hero patterns
+
+A hero that reacts to the visitor is remembered. The subject is always this business's own product, mascot, tool or place, never an abstract blob. Pick one, build it to the motion values in [craft.md](craft.md) and give it a calm phone version ([responsive.md](responsive.md)).
+
+- **It watches you.** The product or mascot turns its head, eyes or label toward the cursor with a soft lag; on phones it follows device tilt or a slow idle loop.
+- **It tilts with scroll.** The object leans and turns a few degrees as the page moves, then settles when scrolling stops.
+- **Pick it up.** The visitor can drag the object and throw it; it springs back to its place with a light bounce. Keyboard users get a button that does the same.
+- **It lands on the headline.** On load the object drops or flies in and comes to rest on a word of the headline, which dips a little under its weight.
+- **The camera walks round it.** As you scroll, the camera orbits the product (a real 3D model or a turntable photo sequence), stopping on the side that matters for each section.
+- **A parade.** The business's items (loaves, shoes, bottles, tools) cross the hero in a slow line and slow down under the cursor so one can be picked.
+- **A liquid reveal.** The product starts as a grey or outline version; a liquid edge follows the cursor or the scroll and reveals the full-colour product underneath.
+
+Build with `charles-hero-effects`, `charles-liquid-glass`, the GSAP skills or the `threejs-*` skills ([skills-map.md](skills-map.md)). Keep it within the performance budget, pause it off screen and show the finished still under reduced motion.
+
 ## Product wheel
 
 **What:** products sit on the rim of one giant invisible circle whose centre is below the hero. Turning the wheel by one step swings the next product in on a curve while the last one swings out. Feels 3D, costs almost nothing: plain CSS transforms, no WebGL.

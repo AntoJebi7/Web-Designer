@@ -8,6 +8,7 @@ The lead (the main Claude session) owns the plan, the shared code (layout, token
 
 | Agent | Role | Writes | Runs |
 |---|---|---|---|
+| lead | Intake message, `NEEDS.md`, plan, shared code, decisions | `NEEDS.md`, layout, tokens, hero | Throughout |
 | `business-researcher` | Content researcher | `research/brief.md` | First |
 | `design-director` | Design director, brand, UX | `DESIGN.md` Direction and tokens, `palette.json` ([brand.md](brand.md)) | After research |
 | `copywriter` | Content strategist and copywriter | `content/site.ts` | In parallel with the foundation build |
@@ -23,6 +24,8 @@ Definitions are in [`agents/`](../agents). Copy them to `.claude/agents/` in a p
 ```
 business name
      |
+lead: one intake message, NEEDS.md, start at once (no waiting)
+     |
 business-researcher ............ facts with sources
      |
 design-director ................ direction, reference, tokens, originality answers
@@ -34,14 +37,19 @@ section-builder x N ............ one per section, at the same time
      |
 lead assembles, wires form, SEO files, tracking
      |
+lead runs charles-unslop then charles-polish (before every round)
+     |
      +--> visual-reviewer ....... scores and fixes        } at the same time
      +--> qa-auditor ............ pass or fail             }
      +--> growth-strategist ..... tracking, consent, leads } (first round)
      |
 lead fixes, then reviewers again until both pass
      |
-handover + owner onboarding list (docs/onboarding.md)
+handover: open NEEDS.md items, DRAFT-REPLACE images, 15-step phone check,
+owner onboarding list (docs/onboarding.md)
 ```
+
+The user may answer the intake at any time. The lead puts each answer into the build when it arrives and updates `NEEDS.md`; no agent ever waits for it.
 
 The growth strategist never asks the user. It wires what needs no account, marks the rest `TODO(client):` and lists it in `review/growth.md`. After handover the lead sends the owner the open items from [onboarding.md](onboarding.md) in one message. Its method is [strategy.md](strategy.md).
 
@@ -56,4 +64,6 @@ The growth strategist never asks the user. It wires what needs no account, marks
 7. **Section builders start after the hero.** The hero sets tokens, type and motion language. Building sections first makes them drift.
 8. **Keep the team small.** Usually 6 to 10 agents for a whole site: one researcher, one director, one copywriter, 3 to 6 section builders, one growth strategist, two reviewers per round. More agents mean more cost and more drift, not more quality.
 9. **No agent invents facts.** The researcher's sourced brief is the only source of truth. Every gap stays `TODO(client):`.
-10. **Deep, not wide.** When a step needs more depth (a competitor's site, a technique the reference lacks, a performance problem), send one focused agent with a narrow question rather than many with vague ones.
+10. **Skills in full.** Each agent loads the skills [skills-map.md](skills-map.md) gives its step and uses all of each that fits: the whole `SKILL.md`, its references, its scripts and checkers, its data. A name in a report is not use; a run with its output is. A skill that stops to ask about design is used for its knowledge only.
+11. **Never blocked.** A missing fact, asset or account becomes a `TODO(client):` marker and a `NEEDS.md` row; the agent finishes everything else.
+12. **Deep, not wide.** When a step needs more depth (a competitor's site, a technique the reference lacks, a performance problem), send one focused agent with a narrow question rather than many with vague ones.

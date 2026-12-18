@@ -2,6 +2,8 @@
 
 Most visitors arrive on a phone. A site is only stunning if it is stunning there. Mobile is not the desktop squeezed: each signature effect gets its own phone version, designed on purpose.
 
+Two companion docs: [browsers.md](browsers.md) for the phone and browser fixes every site gets from the first commit (address bar heights, fixed and sticky traps, hover on touch, video, WebGL) and [viewport-fit.md](viewport-fit.md) for how each section sits on the screen (first screen, headings at the fold, pins, sticky bars, focal points).
+
 ## Desktop effect, mobile version
 
 | Desktop | Mobile version |
@@ -67,6 +69,6 @@ npm run build && npm start &
 node scripts/check-layout.mjs http://localhost:3000 / /services /contact
 ```
 
-It checks 11 sizes (320 to 1920 wide plus phone landscape), scrolls each page so scroll animations run, then reports: sideways scrolling, anything sticking out of the screen, text cut off in its box, text touching the edge, text under 12px and tap targets under 44px. It saves a full-page screenshot per size in `review/layout/`.
+It checks 13 sizes (320 to 1920 wide, a 344px foldable, phone landscape and a 1366x657 short laptop), scrolls each page so scroll animations run, then reports: sideways scrolling, anything sticking out of the screen, text cut off in its box, text touching the edge, text under 12px and tap targets under 44px, plus the section fit checks from [viewport-fit.md](viewport-fit.md) and the phone checks from [browsers.md](browsers.md). It also runs a reduced-motion pass and a no-JavaScript pass. It saves a full-page screenshot per size in `review/layout/` and one screenshot per section at 390, 1440 and the short laptop in `review/layout/sections/`.
 
-Zero problems is the pass mark. Then the visual reviewer looks at the 390px and 1440px screenshots: the script finds bugs, a person (or reviewer agent) judges whether the phone version is still stunning.
+Zero problems is the pass mark. Then the visual reviewer looks at the 390px and 1440px screenshots and every section screenshot: the script finds bugs, a person (or reviewer agent) judges whether the phone version is still stunning.

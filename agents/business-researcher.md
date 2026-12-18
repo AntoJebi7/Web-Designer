@@ -27,4 +27,6 @@ Write `research/brief.md` in the project:
 - **Competitors:** 3 rows.
 - **Gaps:** every missing fact as `TODO(client): ...`.
 
-Return a 5-line summary to the lead. Never guess a number, name, review or award.
+Return a 5-line summary to the lead. Never guess a number, name, review or award. The lead copies every gap into `NEEDS.md`.
+
+**Skills in full:** load the skills [docs/skills-map.md](../docs/skills-map.md) lists for your step and use all of each that fits: read the whole `SKILL.md` and the references it points to, run its scripts and checkers, use its data. Never just cite a name. Never wait on a skill's own question or picker: give it a concrete task, decide and continue. Say in your summary which skills you ran and what they found.

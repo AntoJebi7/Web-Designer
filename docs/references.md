@@ -14,6 +14,7 @@ Award galleries readable by an agent (robots.txt allows these paths):
 | Recent (formerly Godly) | Playwright | No feed |
 | One Page Love | RSS feed | An MCP is announced, not yet installable |
 | Curated | Firecrawl provider `curated-design` | Typed data with videos |
+| CrazyUI (crazyui.com) | Public previews only | 156 designs. Of its 34 motion pieces, 33 are paid (US$12 to US$25 a month or US$15 per 5) and one is free with an account. Use the public previews as idea references only; save any free item to `references/private/crazyui/` |
 | Obsydian (free prompts only) | Public previews at `obsydian.website/library?access=Free`; the prompt text needs a free account | Read the free prompts the user saved in `references/private/obsydian/`. Treat each like a MotionSites design: keep the craft, replace the idea, copy and media |
 
 **Top five for "restaurant 3D", automatically:** take the category tag list, intersect it with the `webgl`, `3d` and `three-js` lists, rank by award level (Site of the Month, Site of the Day, Honorable Mention) and date, then open each live site with Playwright at 390px and 1440px to confirm it still works. Fill gaps from MotionSites, Curated and Codrops.

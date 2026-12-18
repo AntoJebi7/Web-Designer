@@ -39,4 +39,6 @@ Then write the steps that need access as exact instructions: the DNS records to 
 3. **Launch-day checks**: Search generative AI setting, sitemap submitted, URL Inspection on key pages, Clarity consent state in the console, bot access for OAI-SearchBot, PerplexityBot and Claude-SearchBot, cookie list with consent granted and denied.
 4. **Shared-file edits**: every line you changed outside your own files.
 
+**Skills in full:** load the skills [docs/skills-map.md](../docs/skills-map.md) lists for your step and use all of each that fits: read the whole `SKILL.md` and the references it points to, run its scripts and checkers, use its data. Never just cite a name. Never wait on a skill's own question or picker: give it a concrete task, decide and continue. Say in your summary which skills you ran and what they found.
+
 Run `bash scripts/check-copy.sh` on your copy. Return a 3-line summary to the lead: what is wired, how many owner items are open, anything that blocks launch.

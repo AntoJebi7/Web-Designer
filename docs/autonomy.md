@@ -4,7 +4,9 @@ The goal: type a business name, walk away, come back to a finished site. Three l
 
 ## 1. `/build-site` itself
 
-It never asks the user anything and runs at least three review rounds. When every gate passes in the same round it writes `review/PASS` with the final scores. Nothing else writes that file.
+It sends the user one intake message at the start (facts and assets that may exist, the Clarity code, domain and account access; never design, never paid tools), then starts at once without waiting for the answer. It keeps `NEEDS.md` (item, why, status, where it plugs in), fills items in whenever the user replies and never stops or idles because something is missing: it builds everything else and leaves `TODO(client):` markers. It runs at least three review rounds. When every gate passes in the same round it writes `review/PASS` with the final scores. Nothing else writes that file. Whatever is still missing goes into the handover as "not done because not provided".
+
+Skills never stall the run: each one gets a concrete task and is told to decide. Any skill flow that waits for a person (a picker, a direction to approve, "select findings") is used for its knowledge and scripts only ([skills-map.md](skills-map.md)).
 
 ## 2. `/goal` (built into Claude Code)
 

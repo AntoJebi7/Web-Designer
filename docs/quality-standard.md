@@ -40,7 +40,7 @@ Heavy scenes (Three.js, Spline, video) load after the first paint and pause when
 
 ## 5. Conversion
 
-- A primary action is visible within the first screen on mobile.
+- A primary action is fully visible within the first screen at every size, including the short laptop and the landscape phone ([viewport-fit.md](viewport-fit.md#first-screen)).
 - Forms are interactive and short ([interactive-forms.md](interactive-forms.md)).
 - Contact details, location and trust signals (real reviews, credentials, case studies) are easy to find.
 
@@ -55,7 +55,9 @@ Clarity installed and the events in [analytics.md](analytics.md) firing.
 ## 8. Handover
 
 - `DESIGN.md` in the project: direction, colours, fonts, spacing, motion notes.
-- A list of every `TODO(client):` item.
+- A list of every `TODO(client):` item and every open `NEEDS.md` row, marked "not done because not provided".
+- Every `DRAFT-REPLACE` image listed with its source URL. None may remain when the site goes live.
+- The 15-step real phone check from [browsers.md](browsers.md#handover-item-the-15-step-real-device-check).
 - Environment variables documented in `.env.example` with no real values.
 
 ## Visual review
@@ -76,6 +78,8 @@ You cannot judge a page you have not seen. Screenshot desktop (1440px), mobile (
 8. **Mobile.** Type rescaled, media re-cropped, tap targets 44px or more, signature still there.
 9. **Copy.** Specific, short, believable, a headline with a point of view, buttons with verbs.
 10. **Polish.** Hover and focus states, consistent radii, favicon and title, no layout shift.
+
+Then every section on its own, from the screenshots in `review/layout/sections/`, by the ten-item rubric in [viewport-fit.md](viewport-fit.md#vision-rubric-per-section), plus the [final polish pass](craft.md#final-polish-pass).
 
 **Pass: average 8 or more and no score under 7.** Fix the two weakest scores with concrete values, screenshot again, repeat.
 
@@ -126,6 +130,17 @@ Before building, the design director answers in `DESIGN.md`:
 
 The visual reviewer scores originality as part of "Signature". Copying a library effect unchanged caps that score at 5.
 
+## Seen it before gate
+
+Nobody who visits the site should have seen any part of it before. The bar is a site where every piece looks designed one by one for this business.
+
+1. **Compare every section** with the galleries we study: MotionSites, GetLayers, Obsydian, CrazyUI, Aceternity, Magic UI, award sites (Awwwards, Recent, Codrops demos) and the Hallmark looks. A layout, effect or template a visitor could recognise fails the section. The section is redesigned, not tweaked.
+2. **Trace every idea to the business:** its product, place, process, story or customers. An idea that would fit a competitor just as well fails.
+3. **Change library effects until unrecognisable:** shape, timing, colour and trigger all change. If someone could still name the source component, it is not changed enough.
+4. **Per-element detail pass:** buttons, cards, icons, image frames, inputs, nav, loaders, cursor, hover and focus states, empty and error states and the 404 page are each designed for this site. One element at a library default fails the pass.
+
+The design director runs the gate on the plan, section builders on their section, the visual reviewer on the built site. A section that fails it fails the round.
+
 ## Zero defects
 
 The finish line. Every item must hold at every size, in every browser, before `review/PASS` is written.
@@ -134,13 +149,17 @@ The finish line. Every item must hold at every size, in every browser, before `r
 |---|---|---|
 | Console | Zero errors and zero React hydration warnings on every page | `scripts/check-layout.mjs` (collects console and page errors) |
 | Network | Zero failed requests (4xx or 5xx) and no mixed content | `scripts/check-layout.mjs` |
-| Layout | Zero overflow, cut-off text, edge-touching text, tiny text or small tap targets at 11 sizes | `scripts/check-layout.mjs` |
+| Layout | Zero overflow, cut-off text, edge-touching text, tiny text or small tap targets at 13 sizes | `scripts/check-layout.mjs` |
+| Section fit | Main action on the first screen, no pinned or sticky content taller than the screen, sticky bars at most 22%, no cropped `data-safe` area, no heading stranded at the fold; every section PASS on the vision rubric | `scripts/check-layout.mjs`, visual reviewer ([viewport-fit.md](viewport-fit.md)) |
+| Phones | Scaffold defaults present; no fixed element in a transformed parent, no sticky element in an overflow parent, form fields 16px or more, autoplay video `muted` and `playsinline`; the 15-step real phone check handed over | `scripts/check-layout.mjs`, QA auditor ([browsers.md](browsers.md)) |
+| Share preview | Every page has a title, a meta description, `og:image` 1200x630 and a Twitter card | QA auditor |
+| Launch | No `DRAFT-REPLACE` image in `media/CREDITS.md` | QA auditor launch gate |
 | Layout shift | CLS under 0.05 while loading and scrolling (stricter than Google's 0.1) | `scripts/check-layout.mjs` |
 | Smoothness | No frame over 100ms while scrolling the whole page; animations hold 60fps on desktop | `scripts/check-layout.mjs` (long animation frames) and a Chrome DevTools MCP performance trace |
 | Slow phone | Lighthouse mobile 90+ with 4x CPU slowdown; INP under 200ms; LCP under 2.5s | Unlighthouse or Chrome DevTools MCP `lighthouse_audit` |
 | Browsers | Same look and behaviour in Chromium, Firefox and WebKit (Safari) | `scripts/check-layout.mjs --all-browsers` |
 | Navigation | No leaked animations or WebGL contexts after moving between pages; back and forward work | Manual check by the QA auditor with Chrome DevTools MCP memory snapshot |
-| Fallbacks | Reduced motion, no JavaScript and failed media all leave a complete, readable page | QA auditor |
+| Fallbacks | Reduced motion, no JavaScript and failed media all leave a complete, readable page | `scripts/check-layout.mjs` (reduced-motion and no-JavaScript passes), QA auditor |
 | Forms | Every path: valid, invalid, server error, success, double submit | QA auditor |
 
 ## The AI slop gate

@@ -9,6 +9,7 @@ Outside tools that help. Read any third-party skill's files before installing it
 | MotionSites (motionsites.ai) | 1,000+ award-level website design prompts by category, animated hero backgrounds, sections, 3D sites. An MCP that lets the agent search and read designs directly. A free Claude skill with 16 free designs, 58 technique recipes and a screenshot review loop | Free skill and free MCP connection; the full library needs a paid plan (3 months, yearly, lifetime or one-off prompt packs; check the site for current prices). Paid plans allow personal and client work. Prompts and media are not to be resold or redistributed, so never commit them to a public repo |
 | Obsydian (obsydian.website/library) | 65 website and component prompts by category (SaaS, e-commerce, food, real estate, 3D, fantasy, hospitality) plus components (cursors, buttons, navigation, cards). Previews are public | **Free prompts only** (28 of 65; no paid plan). Free prompts need a free account and are licensed for own and client commercial projects. Prompt files may not be redistributed: keep them in `references/private/obsydian/` (git-ignored), never in the public repo |
 | GetLayers (getlayers.ai) | Prompt library of cinematic templates, 3D WebGL scenes, sections, video backgrounds and gradients, up to 20 new a week. A free curated set includes the full prompt, no card. Free Next.js 16 starter. Paid: Unlimited US$99 a year or US$139 lifetime; Plus US$149 a year or US$199 lifetime (4K backgrounds, gradients, live tuning, Figma); Full Stack US$249 lifetime adds source code and the GetLayers MCP (search, pull and build layers from Claude Code; generation by credits) | Every layer, free ones included, has a commercial licence with no attribution and no site limit (checked December 2026). **We use the free set only.** Save free prompts to `references/private/getlayers/`, pass them through the quality filter in [references.md](references.md#quality-filter) and reshape each one (subject, palette, type, timing) for the business, never ship one untouched |
+| CrazyUI (crazyui.com) | 156 designs with copyable prompts; scroll-driven motion pieces | 33 of 34 motion pieces are paid (US$12 to US$25 a month or US$15 per 5); one is free with an account. **We use public previews as idea references only** and free items through `references/private/crazyui/`. Everything seen there goes through the [Seen it before gate](quality-standard.md#seen-it-before-gate) |
 | Aceternity UI, Magic UI | Copy-paste animated React components | Restyle to the site's direction |
 | Spline | No-code 3D scenes to embed | Watch file size |
 | Awwwards, Recent (recent.design, formerly Godly), Land-book, Lapa Ninja | Reference sites to show the agent what "current" looks like | Use 2 or 3 references per brief |
@@ -60,6 +61,29 @@ Install with the skills CLI: `npx skills add <owner/repo> --skill <name>`. Brows
 | `design-taste-frontend`, `impeccable` | skills.sh | Pushing visuals past generic output, design critique |
 | `gsap-*` skills | GreenSock (official) | Correct GSAP, ScrollTrigger and React patterns |
 | GEO audits | zubair-trabzada/geo-seo-claude, Cognitic-Labs/geoskills | AI search visibility audits (this repo has its own `/geo-audit` too) |
+
+### Installed for the build
+
+The step that uses each one and the exact scripts to run are in [skills-map.md](skills-map.md). Every one is used in full, never by name only.
+
+| Skill | Install | Use for |
+|---|---|---|
+| `charles-unreasonable-craft`, `charles-design-principles` | `npx skills add LemonFace0309/charles-skills --skill charles-unreasonable-craft --skill charles-design-principles` (MIT) | Design direction and the award bar |
+| `charles-ux-animation`, `charles-hero-effects`, `charles-liquid-glass` | `npx skills add LemonFace0309/charles-skills --skill charles-ux-animation --skill charles-hero-effects --skill charles-liquid-glass` | Motion and living heroes |
+| `charles-unslop`, `charles-polish` | `npx skills add LemonFace0309/charles-skills --skill charles-unslop --skill charles-polish` | Run in this order before every review round |
+| `charles-color-analysis`, `charles-design-tips`, `charles-design-laws` | `npx skills add LemonFace0309/charles-skills --skill charles-color-analysis --skill charles-design-tips --skill charles-design-laws` | Review |
+| `charles-extract-aesthetic` | `npx skills add LemonFace0309/charles-skills --skill charles-extract-aesthetic` | Studying one reference |
+| `charles-app-audit` | `npx skills add LemonFace0309/charles-skills --skill charles-app-audit` | Security and launch checks |
+| `hallmark` | `npx skills add nutlope/hallmark` (MIT) | Its 50 looks and macrostructures as input only. Never its "show three looks and wait" flow |
+| genjutsu `cast`, `paint` | `npx skills add AThevon/genjutsu` (MIT); install the whole package, since both load its modules | `cast` for single motion moments, `paint` for art-direction checks. Never `bunshin`, which asks twice and runs its own full pipeline: `/build-site` is our pipeline |
+| `threejs-*` | `npx skills add CloudAI-X/threejs-skills` (MIT) | Any 3D |
+| `unslop-anything` | `npx skills add erkamyaman/unslop-anything` (MIT) | QA gate `npx unslop-anything detect --json src/` (exit 2 means findings) and its `review` command |
+
+Some `charles-*` skills need `npm install --prefix <skill>/scripts` once before their scripts run.
+
+**General rule:** any skill that stops to ask the user about design is used for its knowledge and scripts only. Our build never waits on a design question.
+
+**Skipped:** Superdesign, because it needs an account on its hosted service.
 
 ## Brand, colour and type tools
 

@@ -100,3 +100,17 @@ Checked against our rules and kept because they hold for every site:
 - **Every state designed:** hover, focus, active, disabled, loading, empty, error and success.
 - **Real content:** real names, prices, times and photos of this business, never lorem or generic stock UI.
 
+## Final polish pass
+
+Run on every page before each review round, after `charles-unslop` and with `charles-polish`. The visual reviewer checks each line.
+
+- **One grey temperature.** Every grey, border, shadow and muted text tint leans the same way (all warm or all cool, toward the brand hue). A neutral grey next to a tinted one reads as a mistake.
+- **Button text never wraps.** `white-space: nowrap` on button labels; check at 320px. If a label does not fit, shorten it or let the button go full width.
+- **Overlapping items fade as one group.** When stacked elements fade (a card and its badge, an image and its caption), fade their shared parent, not each child, or the overlap shows through as a darker patch.
+- **No thin weights on small text.** Nothing under weight 400 on text under 18px.
+- **Urgency in words, not colour alone.** "Only 3 tables left tonight", not just a red number. Colour supports the words for people who cannot see it.
+- **Tinted shadows on colour.** On a coloured background, shadows use a darker shade of that surface colour (`color-mix(in oklch, var(--surface) 70%, black)`), never neutral grey or black.
+- **Image swaps never flash.** Call `await img.decode()` (or wait for `load`) on the new image before swapping. Keep the old one on screen until the new one is ready. The background never shows between them.
+- **Slashed zero in codes.** `font-variant-numeric: slashed-zero` on booking codes, order numbers, reference codes and anything a person types back.
+- **Share and search basics.** Every page has a `<title>`, a meta description and a share preview: `og:image` at 1200x630 plus `og:title`, `og:description` and `twitter:card` set to `summary_large_image`. The QA auditor reads them on every page.
+

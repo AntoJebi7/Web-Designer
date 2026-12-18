@@ -16,6 +16,8 @@ The evidence behind the playbook. Each note lists its sources and what could not
 | [notes/brand_colour.md](notes/brand_colour.md) | Colour from the business: competitor mapping in OKLCH, ramps, muddy colours, WCAG 2.2 and APCA, colour meaning facts and myths, the tested palette validator and a reviewer rubric |
 | [notes/brand_typography.md](notes/brand_typography.md) | Fonts from the business: the type brief, overused defaults, script font limits, readability settings, loading without layout shift, licences per source, checker thresholds |
 | [notes/brand_tools_density.md](notes/brand_tools_density.md) | Brand, colour, type and logo tools to install or skip, the DESIGN.md token format, plus content density and spacing rules for an automated checker |
+| [notes/cross_browser_devices.md](notes/cross_browser_devices.md) | Phones and browsers in December 2026: support status of the features we use, iPhone and Android pitfalls with exact fixes, browserslist and linters, what Playwright WebKit cannot reproduce, real-device testing and the 15-step manual check. Basis of [browsers.md](../docs/browsers.md) |
+| [notes/section_viewport_fit.md](notes/section_viewport_fit.md) | How each section should sit on the screen: fold and attention data, hero height, headings at the fold, pins, sticky bars, focal crops, density, a three-level check table and a vision rubric. Basis of [viewport-fit.md](../docs/viewport-fit.md) |
 | [notes/growth_integrations_operations.md](notes/growth_integrations_operations.md) | Lead delivery, WhatsApp, booking, payments, newsletters, reviews, legal pages, operations, CMS, multilingual (optional) |
 
 Notes are dated December 2026. Tools, prices and licences change: recheck before relying on a number.

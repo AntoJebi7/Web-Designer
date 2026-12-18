@@ -14,7 +14,11 @@ There is also no tolerance at the finish. The delivered site has zero console er
 
 ## How it runs
 
-Fully automatic. The input is a business name plus whatever details exist. Run `/build-site`: it runs a studio team of agents ([docs/agents.md](docs/agents.md)) that researches the business, picks the category from [docs/categories.md](docs/categories.md), starts from a real reference design, builds, screenshots, fixes and stops at the quality gate. Do not interrogate the user. Decide, record the decision in `DESIGN.md` and keep going. Missing facts become `TODO(client):` items.
+Fully automatic. The input is a business name plus whatever details exist. Run `/build-site`: it runs a studio team of agents ([docs/agents.md](docs/agents.md)) that researches the business, picks the category from [docs/categories.md](docs/categories.md), starts from a real reference design, builds, screenshots, fixes and stops at the quality gate. It runs until `review/PASS` exists.
+
+**Intake and needs, never blocking.** At the start the lead sends the user one short intake message asking only for facts and assets that may already exist: business details, existing photos, logo, videos, brand files, the Clarity project code, domain and account access (from [docs/onboarding.md](docs/onboarding.md)). Never a design question, never a question about paid tools. Then it starts work at once without waiting. It keeps `NEEDS.md` (item, why, status, where it plugs in), fills items in when the user answers and never stops or idles because something is missing: it builds everything else and leaves `TODO(client):` markers. Whatever is still missing at the end goes into the handover as "not done because not provided". Design is researched and decided, never asked: record each decision in `DESIGN.md` and keep going.
+
+**Skills in full.** When an installed skill applies to a step, load it and use all of it that fits: read its whole `SKILL.md` and the references it points to, run its scripts and checkers, use its data. Never just cite its name. Any skill that stops to ask the user about design is used for its knowledge and scripts only. The map of which skill runs where is [docs/skills-map.md](docs/skills-map.md).
 
 ## Non-negotiables
 
@@ -33,6 +37,10 @@ Fully automatic. The input is a business name plus whatever details exist. Run `
 13. **3D only with purpose** and within the budget in [docs/3d.md](docs/3d.md).
 14. **Latest and tailored.** Every package at its latest stable version, checked against current docs before use. Nothing left at its default look: icons, components and library effects are chosen and restyled for this business. See [docs/stack.md](docs/stack.md#latest-and-tailored).
 15. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
+16. **Phones and browsers.** Apply the scaffold defaults in [docs/browsers.md](docs/browsers.md) from the first commit: `100svh`, `ignoreMobileResize`, fixed UI through portals, `overflow: clip`, `viewport-fit=cover`, `color-scheme`, hover only inside `(hover: hover)`, 16px form fields, gated new features.
+17. **Every section fits its screen.** Main action on the first screen, no heading stranded at the fold, pins that fit or switch off, sticky UI at most about a fifth of the screen, focal points never cropped: [docs/viewport-fit.md](docs/viewport-fit.md).
+18. **Never seen before.** Every section passes the "Seen it before" gate in [docs/quality-standard.md](docs/quality-standard.md#seen-it-before-gate): no layout, effect or template a visitor would recognise, every idea traced to this business.
+19. **Draft images never go live.** Without client images the build may use the best-matching images found anywhere as preview drafts, each listed in `media/CREDITS.md` as `DRAFT-REPLACE` with its source URL. Launch is blocked until every one is replaced by the client's own or licensed images ([docs/media.md](docs/media.md)).
 
 ## Default stack
 
@@ -48,7 +56,11 @@ Use the `/build-site` skill for a new site or a rebuild. It follows the steps in
 
 - [ ] Visual review passed: average 8+, nothing under 7 ([docs/quality-standard.md](docs/quality-standard.md#visual-review))
 - [ ] Lighthouse mobile: Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+
-- [ ] Checked at 375, 768, 1280 and 1920 px wide
+- [ ] `scripts/check-layout.mjs` zero problems at all 13 sizes, including the section fit, reduced-motion and phone checks
+- [ ] Every page has a title, a meta description and a share preview (`og:image` 1200x630, Twitter card)
+- [ ] No `DRAFT-REPLACE` image left in `media/CREDITS.md` before launch
+- [ ] The 15-step real phone check from [docs/browsers.md](docs/browsers.md#handover-item-the-15-step-real-device-check) is in the handover for the owner or team
+- [ ] `NEEDS.md` items still open are listed in the handover as "not done because not provided"
 - [ ] Reduced motion tested
 - [ ] All Clarity events fire (check in the browser console)
 - [ ] Forms submit, validate and show success and error states

@@ -19,6 +19,9 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | Density: words per section, line length, gaps and text over images | [docs/density.md](docs/density.md) |
 | Signature techniques with code (product wheel and more) | [docs/techniques.md](docs/techniques.md) |
 | Responsive: mobile versions of effects, no overflow | [docs/responsive.md](docs/responsive.md) |
+| Phones and browsers: support rules, iPhone and Android pitfalls with fixes, scaffold defaults, testing on a real phone | [docs/browsers.md](docs/browsers.md) |
+| Section fit: first screen, headings at the fold, pins, sticky bars, focal points, density per screen | [docs/viewport-fit.md](docs/viewport-fit.md) |
+| Skills map: every installed skill, the step and agent that uses it and the scripts to run | [docs/skills-map.md](docs/skills-map.md) |
 | Media: finding, checking and crediting assets | [docs/media.md](docs/media.md) |
 | References, reverse engineering and scraping the business's own data | [docs/references.md](docs/references.md) |
 | Motion rules (scroll, hover, page transitions) | [docs/motion.md](docs/motion.md) |
@@ -49,7 +52,7 @@ Skills live in `skills/`. Copy them to `.claude/skills/` in a project, or to `~/
 
 ## Layout check
 
-`node scripts/check-layout.mjs http://localhost:3000 / /contact` checks 11 screen sizes for sideways scroll, cut-off text, edge problems, tiny text and small tap targets, with screenshots. It also checks type and spacing: body line length and line height, body size on phones, too many font families, script fonts used where they cannot be read, overlapping text and heading spacing.
+`node scripts/check-layout.mjs http://localhost:3000 / /contact` checks 13 screen sizes (including a foldable and a short laptop) for sideways scroll, cut-off text, edge problems, tiny text and small tap targets, with screenshots. It also checks type and spacing: body line length and line height, body size on phones, too many font families, script fonts used where they cannot be read, overlapping text and heading spacing. Section fit: the main action on the first screen, headings stranded at the fold, pinned or sticky content taller than the screen, sticky bars over 22% of the screen and cropped focal areas, with one screenshot per section. Phones and browsers: fixed or sticky elements that break inside their parents, form fields that make iOS zoom, autoplay video rules, extra WebGL contexts, a CSS scan for `100vh`, sticky hover and fixed backgrounds, a reduced-motion pass and a no-JavaScript pass.
 
 ## Palette check
 
@@ -63,15 +66,16 @@ Skills live in `skills/`. Copy them to `.claude/skills/` in a project, or to `~/
 
 Type `/build-site` and the business name. Everything else is automatic:
 
-1. **Research**: the agent reads the business's site, map listing and socials for real facts.
-2. **Category**: it picks the category and gets a direction, hero idea and section list.
-3. **Reference**: it starts from a real award-level design (MotionSites if connected), then makes it the business's own.
-4. **Build**: section by section, with motion, Clarity events, the multi-step form, schema, sitemap, robots and llms.txt.
-5. **Look and fix**: screenshots, a ten-point visual score, fixes until it scores 8 or more.
-6. **Gate**: the quality standard. Nothing ships below it. In the same round the growth strategist wires consent, tracking, lead delivery and search setup.
-7. **Handover**: the site, the scores and one onboarding list for the owner: the accounts and facts still needed, in three tiers.
+1. **Intake, never blocking**: one short message asks for what may already exist (business details, photos, logo, videos, brand files, the Clarity code, domain and account access). Work starts at once without waiting. `NEEDS.md` tracks each item (why, status, where it plugs in) and answers are put in whenever they arrive. Never a design question, never a question about paid tools.
+2. **Research**: the agent reads the business's site, map listing and socials for real facts.
+3. **Category**: it picks the category and gets a direction, hero idea and section list.
+4. **Reference**: it starts from a real award-level design (MotionSites if connected), then makes it the business's own until nobody could have seen it before.
+5. **Build**: phone and browser defaults first, then section by section, with motion, Clarity events, the multi-step form, schema, sitemap, robots and llms.txt. With no client images it uses draft preview images marked `DRAFT-REPLACE`.
+6. **Look and fix**: `charles-unslop` and `charles-polish`, then screenshots, a ten-point visual score, a section-by-section fit review, fixes until it scores 8 or more.
+7. **Gate**: the quality standard. Nothing ships below it. In the same round the growth strategist wires consent, tracking, lead delivery and search setup. It runs until `review/PASS` exists.
+8. **Handover**: the site, the scores, what was not done because it was not provided, the draft images to replace before launch, the 15-step real phone check and one onboarding list for the owner in three tiers.
 
-Missing facts are listed as `TODO(client):` items instead of being invented.
+Missing facts are listed as `TODO(client):` items instead of being invented. A missing item never stops the build.
 
 ## Run it unattended
 
@@ -80,7 +84,7 @@ Start it with `/goal` so Claude keeps working until `review/PASS` exists. See [d
 ## Works best with
 
 - The MotionSites skill and MCP (see [docs/resources.md](docs/resources.md#motionsites-setup))
-- GSAP official skills, `frontend-design` or `design-taste-frontend`, `web-design-guidelines`
+- The skills in [docs/skills-map.md](docs/skills-map.md), each used in full: GSAP official skills, the `charles-*` skills, `hallmark` looks, genjutsu `cast`, `threejs-*`, `unslop-anything`, `frontend-design`, `design-taste-frontend`, `web-design-guidelines`
 - A screenshot tool (Playwright) so the agent can see what it built
 
 ## Rule for this repo
