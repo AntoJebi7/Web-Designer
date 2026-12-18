@@ -51,6 +51,10 @@ Write what you learn as a **technique brief in our own words**: the idea, the st
 
 Record every source in `research/brief.md` and every asset in `media/CREDITS.md`.
 
+## Quality filter
+
+A reference or prompt is used only if it would itself pass our [visual review](quality-standard.md#visual-review) and avoids the [dated](quality-standard.md#not-this-dated-patterns) and [overused](quality-standard.md#not-this-either-overused-now) lists. Free prompts in particular vary a lot. Anything below the bar is dropped; the agent designs from its own knowledge instead. The goal is always to beat the best reference, not to match it.
+
 ## Private references folder
 
 `references/private/` is git-ignored. It holds licensed material that may be used but not published: free Obsydian prompts, MotionSites prompts copied from an account, purchased assets. One file per item, named after it (`references/private/obsydian/span.md`), with the source URL on the first line. The design director reads this folder before choosing a reference.

@@ -26,10 +26,10 @@ Correction for the existing notes: `performance_seo_qa.md` lists "FAQ JSON-LD fo
 ## 1. Google Search Console in depth
 
 ### 1.1 What it gives and cost
-Free. The only first-party source for Google queries, indexing, rich result validity, Core Web Vitals field data, AI Overviews and AI Mode visibility, and the Search generative AI control.
+Free. The only first-party source for Google queries, indexing, rich result validity, Core Web Vitals field data, AI Overviews and AI Mode visibility plus the Search generative AI control.
 
 ### 1.2 Setup for a new Next.js site
-**Use a Domain property verified by DNS TXT.** It covers http, https, www and every subdomain, it is the "top-level property" that the branded filter and the AI control inheritance need, and it survives redesigns because nothing lives in the HTML.
+**Use a Domain property verified by DNS TXT.** It covers http, https, www and every subdomain. It is the "top-level property" that the branded filter and the AI control inheritance need. It survives redesigns because nothing lives in the HTML.
 
 Steps:
 1. Owner signs in at search.google.com/search-console with the business Google account (not a personal one of the developer).
@@ -99,7 +99,7 @@ const res = await sc.searchanalytics.query({
 // AI features: requestBody.scope = "generativeAi"; dimensions limited to page, country, device, date
 ```
 
-MCP servers: as of November 2026 Google has **no official Search Console MCP** (secondary: Orkas). Google does publish an official Google Analytics MCP. Community GSC MCP servers exist (for example `mcp-server-gsc` on npm, `mcp-gsc` in Python, plus hosted ones from Ekamoira, Anaella and Statio). Trade-off: a hosted MCP means handing a third party read access to the client's data. **Recommendation:** ship a small first-party script (`scripts/gsc-pull.ts`) using the official API and a service account, and optionally wrap it as a local MCP tool. It is auditable, free and has no third-party data exposure.
+MCP servers: as of November 2026 Google has **no official Search Console MCP** (secondary: Orkas). Google does publish an official Google Analytics MCP. Community GSC MCP servers exist (for example `mcp-server-gsc` on npm, `mcp-gsc` in Python, plus hosted ones from Ekamoira, Anaella and Statio). Trade-off: a hosted MCP means handing a third party read access to the client's data. **Recommendation:** ship a small first-party script (`scripts/gsc-pull.ts`) using the official API and a service account; optionally wrap it as a local MCP tool. It is auditable, free and has no third-party data exposure.
 
 ### 1.5 Regex filters that work (Performance > Query > Custom (regex))
 Search Console uses RE2. Queries are stored in lower case, so `(?i)` is optional. Test each in the UI before automating.
@@ -131,7 +131,7 @@ Search Console uses RE2. Queries are stored in lower case, so `(?i)` is optional
 
 ## 2. Bing Webmaster Tools
 
-What it gives: Bing index control, IndexNow, keyword and backlink data, Site Scan, and the **only first-party AI citation report for Copilot and Bing AI answers** (AI Performance). Bing results also ground Copilot and third-party assistants through Microsoft's grounding services (Web IQ, Foundry), so Bing indexation is AI visibility. Free.
+What it gives: Bing index control, IndexNow, keyword and backlink data, Site Scan plus the **only first-party AI citation report for Copilot and Bing AI answers** (AI Performance). Bing results also ground Copilot and third-party assistants through Microsoft's grounding services (Web IQ, Foundry), so Bing indexation is AI visibility. Free.
 
 Setup:
 1. Owner signs in at bing.com/webmasters with a Microsoft, Google or Facebook account.
@@ -148,7 +148,7 @@ AI Performance (UI only, daily refresh, CSV/Excel export):
 Bing Webmaster API (JSON over HTTPS with the API key, for example `https://ssl.bing.com/webmaster/api.svc/json/GetQueryStats?siteUrl=...&apikey=...`): query stats, page stats, crawl issues, URL submission. AI Performance data is not documented in the API, so the monthly routine either asks the owner for a CSV export or uses a logged-in browser session.
 
 New Microsoft AI preferences (effective as Bing crawls from **1 February 2027**):
-- Training: robots.txt `User-Agent: __usage_ai-training` with `Disallow: /` or a path, or per page `<meta name="Bingbot" content="ai-training:disallow">`.
+- Training: robots.txt `User-Agent: __usage_ai-training` with `Disallow: /` or a path; per page use `<meta name="Bingbot" content="ai-training:disallow">`.
 - Grounding (page level only): `<meta name="Bingbot" content="ai-grounding:disallow">` or `ai-grounding:disallowextended` (Microsoft products only, not third-party grounding). Both default to Allow.
 - `NoArchive` and `NoCache` stop counting as AI preferences after 1 March 2027.
 - For a business that wants AI visibility: publish nothing (default Allow) or explicitly allow. Never add `ai-grounding:disallow` to service pages.
@@ -197,7 +197,7 @@ The agent can prepare a citation sheet (exact NAP, description, categories, phot
 ### 3.4 Google Business Profile APIs
 - Business Information API, Performance API (daily views, calls, direction requests, website clicks, monthly search keywords), v4 Posts (`localPosts`), v4 Reviews (list and reply) and a new **Reviews API v1alpha** (late 2026), Verifications API, Notifications via Pub/Sub. (official)
 - Access is **not automatic**: create a Cloud project, then apply through the GBP API contact form ("Application for Basic API Access"). Google asks that the profile be complete and linked to the official website. Approval takes days to weeks; quota starts at 0 until approved.
-- Realistic plan: for a single small business, skip the API. The owner adds the operator as Manager, and the agent drafts monthly posts, replies and photo captions for the owner or operator to paste. Apply for API access only when managing many locations.
+- Realistic plan: for a single small business, skip the API. The owner adds the operator as Manager; the agent drafts monthly posts, replies and photo captions for the owner or operator to paste. Apply for API access only when managing many locations.
 
 ### 3.5 LocalBusiness schema linking
 - One `LocalBusiness` subtype node with a stable `@id` (`https://www.example.com/#business`), referenced from every page's `WebPage.about` or `publisher`.
@@ -225,7 +225,7 @@ What studies say (secondary, directional):
 - Only 7 of the 50 most-cited domains overlap across AI Overviews, ChatGPT and Perplexity (Ahrefs). Each engine needs its own check.
 - ChatGPT's most-cited domains in November 2026: Wikipedia about 10%, Reddit about 6% (Ahrefs ranking). YouTube overtook Reddit as the most-cited domain across LLM answers in Q1 2026 (Tinuiti). Perplexity leans on Reddit, LinkedIn and vertical directories.
 - For local questions, business listings and directories dominate ChatGPT citations.
-- Google's own guidance (December 2026): unique first-hand content, images and video for multimodal search, authentic participation on platforms and forums, and "seeking inauthentic mentions isn't as helpful as it might seem".
+- Google's own guidance (December 2026): unique first-hand content, images and video for multimodal search, authentic participation on platforms and forums; "seeking inauthentic mentions isn't as helpful as it might seem".
 
 ### 4.2 Signals the agent should build or ask for
 Content on the site:
@@ -315,7 +315,7 @@ The CDN can silently override robots.txt:
 | Google Alerts, Talkwalker Alerts | Free | Web brand mentions |
 | Clarity and analytics referrers | Free | Sessions from chatgpt.com, perplexity.ai, copilot.microsoft.com, gemini.google.com |
 
-DIY tracker the agent can run (cheap, no subscription): a fixed panel of 20 to 40 prompts (category, comparison, local "best X in Y", brand questions), sent monthly through APIs with web search on (OpenAI Responses API web search tool, Perplexity Sonar, Gemini with Google Search grounding, Claude web search). Log: brand mentioned (yes or no), position in the answer, cited URLs, competitors named. Caveats: API answers differ from consumer apps, answers vary run to run (run each prompt 3 times), and it costs a few dollars a month in API usage, which the owner must approve.
+DIY tracker the agent can run (cheap, no subscription): a fixed panel of 20 to 40 prompts (category, comparison, local "best X in Y", brand questions), sent monthly through APIs with web search on (OpenAI Responses API web search tool, Perplexity Sonar, Gemini with Google Search grounding, Claude web search). Log: brand mentioned (yes or no), position in the answer, cited URLs, competitors named. Caveats: API answers differ from consumer apps, answers vary run to run (run each prompt 3 times) and it costs a few dollars a month in API usage, which the owner must approve.
 
 ---
 
@@ -323,7 +323,7 @@ DIY tracker the agent can run (cheap, no subscription): a fixed panel of 20 to 4
 
 Current Google gallery: Article, Breadcrumb, Carousel, Course list, Dataset, Discussion forum, Education Q&A, Employer aggregate rating, Event, Image metadata, Job posting, Local business, Math solver, Movie, Organization, Product (snippets and merchant listings), Profile page, Q&A, Recipe, Review snippet, Software app, Speakable, Subscription and paywalled content, Vacation rental, Video.
 
-Retired: FAQ (May 2026), HowTo (2023), and in the June 2025 simplification Book actions, Course info, Claim review, Estimated salary, Learning video, Special announcement and Vehicle listing. Leftover markup does no harm but earns nothing.
+Retired: FAQ (May 2026), HowTo (2023) plus, in the June 2025 simplification, Book actions, Course info, Claim review, Estimated salary, Learning video, Special announcement and Vehicle listing. Leftover markup does no harm but earns nothing.
 
 Google's AI guide is explicit that structured data is not required for AI features and there is no special AI schema. Use it for rich results and entity clarity.
 
@@ -363,13 +363,13 @@ Validation pipeline:
 
 ### 6.2 Service plus location pages without doorway penalties
 Google's spam policy treats near-identical city pages that funnel to one place as doorways. Rules:
-- Create a location page only where the business has a real presence or regularly works, and can say something specific.
+- Create a location page only where the business has a real presence or regularly works and can say something specific.
 - Each page needs unique substance: jobs done in that area with photos, local team or visiting schedule, travel time and call-out fee, area-specific issues (hard water in X, coastal corrosion in Y), local testimonials, map and directions, local landmarks served.
 - Fewer stronger pages beat many thin ones. For service-area businesses, a single "Areas we serve" page plus 3 to 6 real area pages is typical.
 - Each location page links to its GBP (if a separate verified location) and carries its own LocalBusiness node only if it is a real address.
 
 ### 6.3 Comparison and pricing pages (the reel trick, done properly)
-- Build them from GSC comparison-regex queries with impressions and few clicks, and from Bing "Commercial" intent grounding queries.
+- Build them from GSC comparison-regex queries with impressions and few clicks plus Bing "Commercial" intent grounding queries.
 - Comparison page: honest table (features, price, best for), when the competitor is the better choice, sources, last updated date. AI answers cite balanced tables far more readily than one-sided pages.
 - Pricing page: real numbers or "from" ranges in INR, what changes the price, examples ("2BHK deep clean: from ₹X"), what is included, payment terms. Price is among the most asked fan-out questions and AI answers prefer pages that state it.
 - Mark Product or Service offers only where prices are real and visible.
@@ -406,7 +406,7 @@ Update `dateModified` only for substantive changes. Ping IndexNow on every chang
 
 ### 7.2 Core Web Vitals (p75 field data)
 - LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less.
-- **Do not fade in the LCP element from opacity 0.** Chrome only records LCP when the element is painted visibly, so a 1 s hero fade adds about 1 s to LCP. Animate a secondary element, or start the headline visible and animate transform only.
+- **Do not fade in the LCP element from opacity 0.** Chrome only records LCP when the element is painted visibly, so a 1 s hero fade adds about 1 s to LCP. Animate a secondary element or start the headline visible and animate transform only.
 - Lazy-load 3D canvases (dynamic import, `ssr: false`) behind a static poster image that is the LCP candidate.
 - Reserve space for animated and late-loading elements (CLS). Keep scroll handlers passive; run one rAF loop (GSAP ticker driving Lenis).
 - Field data: Search Console CWV report, CrUX via PageSpeed Insights API, web-vitals attribution build into Clarity (already in `performance_seo_qa.md`).
@@ -462,7 +462,7 @@ Quarterly extras: Links report, competitor comparison refresh, citation audit (N
 
 | Item | Why | How the owner grants it | Can the agent work without it? |
 |---|---|---|---|
-| DNS access or a person who can add a TXT record | Search Console Domain property, Bing CNAME option | Registrar or Cloudflare login, or the owner adds the record the agent supplies | Fallback: HTML tag (URL-prefix only) |
+| DNS access or a person who can add a TXT record | Search Console Domain property, Bing CNAME option | Registrar or Cloudflare login; otherwise the owner adds the record the agent supplies | Fallback: HTML tag (URL-prefix only) |
 | Google Search Console | All Google data and the AI control | Owner creates property, adds the agent's service account email as Restricted or Full user | No real data without it |
 | Google Cloud project with Search Console API (agent can create) | API pulls | Agent creates; owner adds service account to GSC | n/a |
 | Bing Webmaster Tools | Bing and Copilot data | Owner signs in and imports from GSC; shares API key; exports AI Performance CSV monthly | Partly (IndexNow works without it) |
