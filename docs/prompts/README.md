@@ -10,6 +10,7 @@ Reusable briefs for signature heroes, written in our own words from studied tech
 | [video-ribbon-grid.md](video-ribbon-grid.md) | A scroll-scrubbed ribbon of live video cards sweeps around the viewer on a 3D rail, then each card lands in a calm grid | Showing several pieces of work or moments in one pinned scene: portfolios, treatments, programmes, rooms, menus |
 | [scroll-objects-docking.md](scroll-objects-docking.md) | Real 3D products fly by scroll into a container that docks on the call to action, then load into a giant brand letter; a cursor-scattered text field behind | Physical products or kits: perfume, coffee, records, watches, gadgets, recovery kits, packaged food |
 | [studio-editorial-motion-kit.md](studio-editorial-motion-kit.md) | A photo stack collapses into a framed card while a giant wordmark rises; scroll word fades, difference-blend titles, sticky image swap, roll buttons | Photo-led businesses: studios, agencies, salons, fashion, gyms, architects |
+| [photo-deck-marquee.md](photo-deck-marquee.md) | A tilted stack of photo cards shuffles in front of a giant word that slides sideways and reacts to scroll speed | Photo-led businesses, as a hero or a bold mid-page section |
 
 ## Rules for every prompt here
 
