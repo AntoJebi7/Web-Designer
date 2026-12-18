@@ -289,7 +289,7 @@ Default Resend Marketing (free to 1,000 contacts, same domain setup as form mail
 | Email DNS | Send from a subdomain (`send.example.com`). Resend's MX and SPF on that subdomain, DKIM at `resend._domainkey`, DMARC at `_dmarc` starting `p=none` with reports, moving to `p=quarantine` after 2 to 4 clean weeks. One SPF record per hostname: never overwrite the root's Workspace or Zoho SPF. Test with mail-tester and Google Postmaster Tools |
 | Domain | In the owner's name, auto-renew, registrar lock, 2FA. TTL 300 s during launch. Export the DNS zone into the handover pack |
 | Backups | Git with the owner as a second admin; leads in the store plus the owner's inbox; weekly dataset export if Sanity |
-| CMS | Keystatic (content as files in the repo, best for agents; needs a server route, so not with static export; check recent releases). Sanity free when several editors or a polished image workflow are needed. TinaCMS when the owner insists on click-to-edit. Owners edit text, prices, team, FAQs, testimonials, hours and posts; layout stays in code |
+| CMS | Keystatic (content as files in the repo, best for agents; needs a server route, so not with static export; check recent releases). Sanity free when several editors or a polished image workflow are needed. TinaCMS when the owner insists on click-to-edit. Payload when the agency already runs it for other clients. Owners edit text, prices, team, FAQs, testimonials, hours and posts; layout stays in code |
 
 ## 7. Language
 
