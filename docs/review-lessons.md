@@ -38,8 +38,8 @@ Corrections an owner made while watching a full build live (December 2026). Each
 - **Say each thing once.** Every fact (address, hours, prices, "one hour") has one home on the page. Adding a section means removing the older copy it replaces; a short pointer elsewhere is fine, the same sentences are not.
 - **No dead stretches.** A pinned scene must never show a blank screen while waiting for its title. A sideways track must end with its last card fully in view.
 - **Phones get no pinned clip scenes.** A pinned, scrubbed sequence felt broken on a phone. Phones get the cards stacked, each revealing once as it scrolls in.
-- **The phone menu is a full screen, not a dropdown.** A small panel over the hero looked cramped. Use a full-screen brand-colour sheet with large links, the main button and the contact details, and stop the page behind it from scrolling.
-- **Hand-offs must not repaint.** A giant shape redrawn every frame stuttered during the dive into the hero. Draw it once and scale the layer, and decode every image before it appears.
+- **The phone menu is a full screen, not a dropdown.** A small panel over the hero looked cramped. Use a full-screen brand-colour sheet with large links, the main button and the contact details. Stop the page behind it from scrolling.
+- **Hand-offs must not repaint.** A giant shape redrawn every frame stuttered during the dive into the hero. Draw it once and scale the layer. Decode every image before it appears.
 - **No orphans.** Paragraphs use `text-wrap: balance` (short) or `pretty`; keep compound words like "one-on-one" together.
 ## Forms
 
