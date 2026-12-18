@@ -28,6 +28,13 @@ Corrections an owner made while watching a full build live (December 2026). Each
 - **Prices are structured, never one long string in the display face.** Each card has a number, a duration chip, a one-line description, a big price with a small qualifier ("$75" over "1 or 2 areas · $100 for 3+") and a clear button.
 - **Credentials and long lists are not gimmicks.** A pinned deck of flipping ID cards was rejected. Use an editorial list that fills in as it scrolls past.
 
+- **Full-screen video needs full-screen files.** Small card clips (432x768) stretched to a full-screen scene looked blurry. Any clip shown at full width gets its own cut at 1600x900 or larger, from the HD source, landscape framed (never a vertical clip cropped to landscape).
+- **Slow down the hero moments.** A scroll scene that races past loses its effect. Give the middle of a long scene a slow-motion stretch (eased progress, slowed clip playback) and keep the ends brisk.
+- **No meaningless gimmicks.** A film "FR 000" frame counter meant nothing to a patient and was removed. Every on-screen element must mean something to the visitor.
+- **No decorative dots on buttons.** Use the site's standard button (label plus arrow). One button style per site.
+- **A scene's last frame is a designed frame.** Plain text on an empty screen after a big scene felt unfinished. Resolve it into a picture (for example the three clips as a triptych under the line and the button).
+- **Frames that grow to full bleed lose their corners.** Animate the radius to 0 as the scale reaches 1, or the page colour shows at the corners.
+- **No orphans.** Paragraphs use `text-wrap: balance` (short) or `pretty`; keep compound words like "one-on-one" together.
 ## Forms
 
 - **Never a wall of fields.** Follow [interactive-forms.md](interactive-forms.md) every time: steps, tap answers, one contact field and the name last. A long form was built even though that guide existed. Check it before building any form.

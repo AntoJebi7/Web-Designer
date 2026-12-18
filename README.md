@@ -69,6 +69,7 @@ Beyond motion:
 | Growth strategy: measurement, consent, Search Console, AI visibility, leads, legal, monthly routine | [docs/strategy.md](docs/strategy.md) |
 | Owner onboarding checklist: what to ask for after handover, in three tiers | [docs/onboarding.md](docs/onboarding.md) |
 | SEO and GEO (being cited by AI answers) | [docs/seo-geo.md](docs/seo-geo.md) |
+| Deploy: Docker image, IP preview on a shared server, safety rules, domain day | [docs/deploy.md](docs/deploy.md) |
 | Security basics for public sites | [docs/security.md](docs/security.md) |
 | Outside resources worth using | [docs/resources.md](docs/resources.md) |
 | Running unattended until done | [docs/autonomy.md](docs/autonomy.md) |
