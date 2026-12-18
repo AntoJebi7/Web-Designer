@@ -58,6 +58,29 @@ Clarity installed and the events in [analytics.md](analytics.md) firing.
 - A list of every `TODO(client):` item.
 - Environment variables documented in `.env.example` with no real values.
 
+## Visual review
+
+You cannot judge a page you have not seen. Screenshot desktop (1440px), mobile (390px) and an early frame of the load, then look at them.
+
+**Blocking (fix first):** console errors or broken media; horizontal overflow on mobile; a white flash on a dark design; text you cannot read (busy background, contrast under 4.5:1, clipped); the display font not loaded; overlapping elements, a nav on two lines or a desktop hero that hides its button; placeholder copy.
+
+**Score 1 to 10 on each:**
+
+1. **First glance.** One focal point; you know what it is in three seconds; it looks like a studio made it.
+2. **Signature.** One thing someone would screenshot and share.
+3. **Typography.** Big, confident, tightly tracked display type; calm body; two families at most.
+4. **Composition and space.** Generous space, aligned edges, the eye goes hero, message, button.
+5. **Colour and light.** Small palette, one accent with intent, text protected over media.
+6. **Media.** Cropped, positioned and layered on purpose, not a rectangle dropped in.
+7. **Motion.** Choreographed entrance, physical interactions, nothing loops distractingly, reduced motion respected.
+8. **Mobile.** Type rescaled, media re-cropped, tap targets 44px or more, signature still there.
+9. **Copy.** Specific, short, believable, a headline with a point of view, buttons with verbs.
+10. **Polish.** Hover and focus states, consistent radii, favicon and title, no layout shift.
+
+**Pass: average 8 or more and no score under 7.** Fix the two weakest scores with concrete values, screenshot again, repeat.
+
+Quick fixes: looks generic, make the type bigger, cut words, strengthen the signature. Looks busy, remove decoration, unify radii, add space. Looks flat, add a media layer, scrim, grain or glass. Text fights the video, move it to the calm area or add a scrim.
+
 ## Not this: dated patterns
 
 Any of these fails the site. Replace with the current version on the right.

@@ -27,6 +27,8 @@ Motion is what makes a site feel current. Too much makes it feel cheap and slow.
 | Marquee | CSS transform loop, pauses on hover |
 | Page transition | Motion `AnimatePresence` on route change, short (under 0.5 s) |
 
+Exact durations, easings, staggers and the entrance order are in [craft.md](craft.md#motion-values).
+
 ## Setup notes
 
 - Register GSAP plugins once in a client-only module.

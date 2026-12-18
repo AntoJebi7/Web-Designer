@@ -1,0 +1,88 @@
+# Craft: taste rules with numbers
+
+Vague taste ("make it modern") gives average output. These are the concrete values that gallery-grade sites keep landing on. They are defaults: break one only on purpose and write why in `DESIGN.md`.
+
+Adapted from the MIT-licensed references in the MotionSites Web Builder skill (Copyright (c) 2026 MotionSites), rewritten for this playbook.
+
+## Composition
+
+- **One idea per first screen.** Logo, nav, one headline, one sub line, one or two buttons, one media plane, plus at most one quiet strip (logos, stats or socials). No cards, stat grids or icon rows in the first viewport unless they are the concept.
+- **The media carries the design, the UI stays quiet.** 3 to 5 nav links at 12 to 15px, pill buttons, sparse text.
+- **Anchor the hero on purpose.** Pick one: centred stack, bottom-anchored (headline bottom left, secondary element bottom right), left column, or editorial four corners. Centred is the safe default, not the best one.
+- **Text and subject never collide.** Move the media (`object-position`, oversize 110 to 120%) before shrinking the text.
+- **Negative space:** sub line max 28 to 42rem; gutters 20 to 24px on mobile, 48 to 64px on desktop; section padding 128 to 176px vertical on desktop.
+- **Depth from layering, not decoration:** a giant ghost word behind a cut-out subject, a cut-out in front of the headline, a frame over video, a spotlight mask revealing a second image.
+- **Inset-frame hero:** 16 to 24px padding around a 24 to 40px radius media container. Calm and expensive.
+- **Sheet transitions:** the next section overlaps by 40 to 56px with a 40 to 60px top radius, alternating near-black and white.
+
+## Typography
+
+Pick one pairing archetype:
+
+1. **Editorial serif + neutral grotesk.** Italic serif for the headline or for 1 to 3 accent words inside a sans headline (accent words in a muted colour).
+2. **Single grotesk.** Headline at weight 400 to 500, never bold, tight tracking. Size and space do the work.
+3. **Heavy condensed display** for mega words: uppercase, 14 to 28vw, calm body face.
+4. **Mono micro-labels** for tech personality: 10 to 12px, uppercase, +0.15 to 0.3em tracking, 40 to 60% opacity (`01 / 05`, eyebrows, metadata).
+
+| | Display / H1 | Mega type | Body | Labels |
+|---|---|---|---|---|
+| Size | 72 to 96px desktop, 36 to 48px mobile (`clamp()`) | 14 to 28vw | 14 to 18px | 10 to 13px |
+| Line height | 0.9 to 1.05 (0.95 sweet spot) | 0.75 to 0.88 | 1.5 to 1.6 | 1 to 1.3 |
+| Tracking | -0.02 to -0.05em | -0.04 to -0.08em | 0 to -0.01em | +0.15 to +0.3em |
+| Weight | 400 to 500 (300 for big numerals) | 800 to 900 | 300 to 400 | 500 to 600 |
+
+- The H1 is 5 to 6 times the body size.
+- Break headlines by hand into 2 or 3 lines on desktop; let them flow on mobile.
+- Two families at most, plus an optional mono for labels. Load only the weights used.
+- Pairings that keep working: Instrument Serif italic + Inter; Geist alone; Manrope alone; Anton + Inter (poster); Kanit alone; Neue Haas or Helvetica Now (Swiss); a pixel or dot-matrix face + Inter.
+- `font-variant-numeric: tabular-nums` on changing numbers; `-webkit-font-smoothing: antialiased`.
+
+## Colour
+
+- **Palette:** one background, one foreground, one or two greys, at most one accent. The accent appears on no more than three element types (button fill, a dot, a glyph). Monochrome plus strong media wins most often.
+- **Hierarchy from opacity, not new colours:** text steps 100, 80, 60, 40%. Borders at 10 to 20% of the foreground.
+- **The page background matches the media's edge colour,** so heroes need no overlay and never flash.
+- **Near-blacks and off-whites:** `#050505`, `#0a0a0a`, `#0c0c0c`; `#f0f0ee`, `#f7f5f0`, `#fcfcfc`.
+- Define tokens as HSL triplets (`--fg: 0 0% 100%`) so `hsl(var(--fg) / .6)` works. Theme the text selection colour.
+- **Banned by default:** purple to indigo gradients, glow orbs, blobs, a radial gradient as "the visual", heavy drop shadows.
+
+## Surfaces and components
+
+- **One material reused everywhere** (liquid glass or frosted): nav, chips, cards, secondary buttons.
+- **Buttons are pills.** Primary solid and inverse (white on dark, black on light), 14px, weight 500, padding 10 to 12px by 20 to 32px. An arrow in a small contrasting circle that nudges 2px or turns -45deg on hover. Tech brands may use a crisp 6 to 7px radius instead.
+- **Consistent radii:** pills for actions, 20 to 40px for cards.
+- **Credibility micro-components:** announcement badge with an inner chip, three overlapping avatars with one line (only with real customers), 2 to 4 real stats, a logo strip at 40 to 50% opacity with edge fade.
+- **Grain:** an SVG noise layer at 0.04 to 0.15 opacity on top, `pointer-events: none`. It ties video and UI together and kills banding.
+
+## Motion values
+
+- **Entrance order:** nav, eyebrow, H1, sub, button, secondary strip. Steps 0.1 to 0.2s apart, all done by about 1.5s. Base move: opacity 0 to 1 and 20 to 30px rise, optional blur 10px to 0. Duration 0.6 to 1.1s.
+- **Easing:** entrances `cubic-bezier(0.22,1,0.36,1)`; state changes `cubic-bezier(0.4,0,0.2,1)`; spring pop `cubic-bezier(.34,1.56,.64,1)`; linear only for marquees.
+- **One headline treatment per page:** per-word blur-in (100ms stagger), masked line rise, per-character slide (30ms), typewriter or scramble.
+- **Scroll reveals:** once, at 10 to 25% in view, 20 to 40px rise, 0.6 to 0.9s, 0.1s stagger.
+- **Hovers stay small:** scale up to 1.05, 150 to 300ms, `:active` scale 0.97.
+- **Not animated:** backgrounds, decorative layers, pulsing blobs, shimmer on headlines. The media is the ambient motion.
+- **Fail safe:** the rest state is visible. If JavaScript fails, nothing stays at opacity 0.
+
+## Copy shape
+
+- **Headline:** 3 to 9 words over 2 or 3 lines. A two-beat statement, a contrast pair or a three-word staccato. Emphasis with italic serif or muted colour, never bold.
+- **Sub line:** 1 or 2 sentences, 15 to 30 words, a concrete benefit.
+- **Nav:** 3 to 5 links of one or two words. Warm labels beat defaults (Work, Studio, Menu, Visit).
+- **Buttons:** 2 or 3 words, verb first. Repeat the primary label in the nav.
+- **Brand texture in microcopy:** live local time, coordinates, "Open now" with a dot, index numbers.
+
+## Failure modes
+
+| Failure | Guard |
+|---|---|
+| White flash on load | `html, body { background }` is the first CSS rule; media fades in on `loadeddata` |
+| Visible video loop seam | Boomerang, crossfade or loopable footage |
+| Text unreadable over video | Footage with an empty zone, bottom fade to background, soft text shadow (never a flat 50% black wash) |
+| Mobile `100vh` clipping | `height: 100dvh`; safe-area insets |
+| Layout shift | Reserved media aspect ratios; fixed height for rotating text |
+| Desktop-only effects on touch | Turn off hover and cursor effects under 1024px or on `(hover: none)` |
+| Horizontal scroll | `overflow-x: clip` on the root |
+| Menu leaves page scrollable | Lock body scroll; close on link, Esc and resize |
+
+Working code for 58 of these effects: the `references/techniques/` folder of the MotionSites Web Builder skill (see [resources.md](resources.md)).

@@ -6,13 +6,17 @@ You are building a modern marketing website. Read this file first, then the docs
 
 Every site must look like it was designed this year, by a top studio, for a young audience that has seen every template. Current, bold, animated and memorable: the visitor should stop scrolling and look. "Young audience" means fresh and current, not slang, memes or stereotypes. If any part looks like a 2015 to 2020 business website, it is wrong. When in doubt, check [Not this: dated patterns](docs/quality-standard.md#not-this-dated-patterns).
 
+## How it runs
+
+Fully automatic. The input is a business name plus whatever details exist. Run `/build-site`: it researches the business, picks the category from [docs/categories.md](docs/categories.md), starts from a real reference design, builds, screenshots, fixes and stops at the quality gate. Do not interrogate the user. Decide, record the decision in `DESIGN.md` and keep going. Missing facts become `TODO(client):` items.
+
 ## Non-negotiables
 
 1. **Pass the quality standard.** Every site meets [docs/quality-standard.md](docs/quality-standard.md). If a check fails, fix it before calling the work done.
 2. **One design direction per site.** Pick it from [docs/design-directions.md](docs/design-directions.md) before any code. Write the choice at the top of the project's `DESIGN.md`. Never mix directions.
 3. **No generic output.** No centred hero with a gradient blob and three feature cards. No stock "Welcome to our website". No lorem ipsum. If a section could belong to any company, rewrite it.
 4. **Build section by section.** Plan the section list, build one, check it in the browser at mobile and desktop width, then move to the next.
-5. **Motion with purpose.** Follow [docs/motion.md](docs/motion.md). Respect `prefers-reduced-motion`. Animate `transform` and `opacity` only.
+5. **Motion with purpose.** Follow [docs/motion.md](docs/motion.md) and the exact values in [docs/craft.md](docs/craft.md). Respect `prefers-reduced-motion`. Animate `transform` and `opacity` only.
 6. **Real content only.** Use the client's real services, city, prices and questions. Never invent reviews, awards, stats, clients or team members. Mark missing facts as `TODO(client):`.
 7. **Track what matters.** Every primary button and form step fires a Clarity event as in [docs/analytics.md](docs/analytics.md).
 8. **Findable by search and AI.** Ship the SEO and GEO checklist in [docs/seo-geo.md](docs/seo-geo.md) with the first deploy, not later.
@@ -33,6 +37,7 @@ Use the `/build-site` skill for a new site or a rebuild. It follows the steps in
 
 ## Before you say "done"
 
+- [ ] Visual review passed: average 8+, nothing under 7 ([docs/quality-standard.md](docs/quality-standard.md#visual-review))
 - [ ] Lighthouse mobile: Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+
 - [ ] Checked at 375, 768, 1280 and 1920 px wide
 - [ ] Reduced motion tested

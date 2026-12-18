@@ -10,7 +10,9 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 |---|---|
 | The quality bar every site must pass | [docs/quality-standard.md](docs/quality-standard.md) |
 | The stack and which library does what | [docs/stack.md](docs/stack.md) |
+| Business categories: what each kind of business gets | [docs/categories.md](docs/categories.md) |
 | Design directions, so each site looks different | [docs/design-directions.md](docs/design-directions.md) |
+| Craft: exact type, colour, spacing and motion values | [docs/craft.md](docs/craft.md) |
 | Motion rules (scroll, hover, page transitions) | [docs/motion.md](docs/motion.md) |
 | UI, UX, layout and alignment | [docs/ui-ux.md](docs/ui-ux.md) |
 | Copy rules, house style, no AI slop | [docs/content.md](docs/content.md) |
@@ -25,7 +27,7 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 
 | Command | What it does |
 |---|---|
-| `/build-site` | Brief in, finished site out: picks a design direction, builds section by section, runs the quality checks |
+| `/build-site <business name>` | Fully automatic: researches the business, picks category, direction and a reference design, builds, screenshots and fixes, then runs the quality gate |
 | `/geo-audit <url>` | Audits how search and AI engines see a site, scores it and writes the fixes |
 | `/intent-pages` | Finds comparison and pricing searches in Search Console and adds the sections those searchers want |
 
@@ -37,11 +39,22 @@ Skills live in `skills/`. Copy them to `.claude/skills/` in a project, or to `~/
 
 ## How a site gets built
 
-1. **Brief**: business, audience, services, city, tone, reference sites.
-2. **Direction**: pick one design direction that this client has not used before.
-3. **Build**: section by section from the stack, never the whole site in one go.
-4. **Wire**: Clarity events, interactive forms, schema, sitemap, robots, llms.txt.
-5. **Check**: run the quality standard. Nothing ships below it.
+Type `/build-site` and the business name. Everything else is automatic:
+
+1. **Research**: the agent reads the business's site, map listing and socials for real facts.
+2. **Category**: it picks the category and gets a direction, hero idea and section list.
+3. **Reference**: it starts from a real award-level design (MotionSites if connected), then makes it the business's own.
+4. **Build**: section by section, with motion, Clarity events, the multi-step form, schema, sitemap, robots and llms.txt.
+5. **Look and fix**: screenshots, a ten-point visual score, fixes until it scores 8 or more.
+6. **Gate**: the quality standard. Nothing ships below it.
+
+Missing facts are listed as `TODO(client):` items instead of being invented.
+
+## Works best with
+
+- The MotionSites skill and MCP (see [docs/resources.md](docs/resources.md#motionsites-setup))
+- GSAP official skills, `frontend-design` or `design-taste-frontend`, `web-design-guidelines`
+- A screenshot tool (Playwright) so the agent can see what it built
 
 ## Rule for this repo
 
