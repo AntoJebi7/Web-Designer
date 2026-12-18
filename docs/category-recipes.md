@@ -8,22 +8,46 @@ Fonts and colours named in a recipe are candidates to test, never answers. Pick 
 
 ## Contents
 
+- [Skills and tools in every recipe](#skills-and-tools-in-every-recipe)
 - [Restaurant, cafe, bakery, bar](#restaurant-cafe-bakery-bar)
 - [Construction, engineering, manufacturing](#construction-engineering-manufacturing)
 - [Logistics, transport, automotive](#logistics-transport-automotive)
 - [SaaS, AI, software, developer tools](#saas-ai-software-developer-tools)
 - [Finance, fintech, crypto, insurance](#finance-fintech-crypto-insurance)
 - [Agency, studio, freelancer, portfolio](#agency-studio-freelancer-portfolio)
-- [Fashion, retail, streetwear, beauty products](#fashion-retail-streetwear-beauty-products)
-- [Health, clinic, dental, wellness, fitness](#health-clinic-dental-wellness-fitness)
+- [Fashion, retail, streetwear, beauty products](#fashion-retail-streetwear-beauty-products) (also perfume, cosmetics, opticians and jewellery)
+- [Health, clinic, dental, wellness, fitness](#health-clinic-dental-wellness-fitness) (also gyms, studios and spas)
+- [Physiotherapy, chiropractic, allied health](#physiotherapy-chiropractic-allied-health)
 - [Education, courses, coaching](#education-courses-coaching)
-- [Travel, hotel, tourism, events](#travel-hotel-tourism-events)
-- [Local services: salon, repair, cleaning, legal, accounting](#local-services-salon-repair-cleaning-legal-accounting)
+- [Travel, hotel, tourism, events](#travel-hotel-tourism-events) (also resorts)
+- [Weddings, event planners and venues](#weddings-event-planners-and-venues)
+- [Local services: salon, repair, cleaning, legal, accounting](#local-services-salon-repair-cleaning-legal-accounting) (also law firms)
+- [Trades and home services](#trades-and-home-services-plumbers-electricians-builders-landscapers)
 - [Non-profit, community, NGO](#non-profit-community-ngo)
 - [Personal brand, creator, influencer](#personal-brand-creator-influencer)
 - [Gaming, entertainment, music, nightlife](#gaming-entertainment-music-nightlife)
-- [Real estate, general: agencies, developers, rentals](#real-estate-general-agencies-developers-rentals)
+- [Real estate, general: agencies, developers, rentals](#real-estate-general-agencies-developers-rentals) and the [listings, MLS, maps, tours and plans deep section](#real-estate-listings-mls-maps-tours-and-plans)
 - [Luxury real estate, villas, premium interiors](#luxury-real-estate-villas-premium-interiors)
+- [Architecture and interior design studios](#architecture-and-interior-design-studios)
+
+## Skills and tools in every recipe
+
+Each recipe ends with a "Skills and tools" table: which skills and scripts to use at each build step for that category and exactly how, then its signature and supporting techniques, media sources and what to avoid. The table adds to the default plan below. Order of use, setup, the one owner per job and the words that stop a skill from waiting are in [skills-map.md](skills-map.md).
+
+| Step | Default for every category |
+|---|---|
+| Research | `python ~/.claude/skills/ui-ux-pro-max/scripts/search.py "<category>" --domain product --json` for conventions and the AVOID line only; hallmark `references/anatomy.md` for the visitor job; `design:research-synthesis` over public reviews into `research/voice-of-customer.md`; Firecrawl `branding` and hallmark `brand-truth.md` when a site exists; `research/brief.md` and `PRODUCT.md` written |
+| Direction | `charles-unslop` direction method and `frontend-design` two-pass plan in `DESIGN.md` with antislop's `Dial:` line; `charles-unreasonable-craft` renders three directions and a fresh critic picks; one signature from `motionsites-web-builder` examples and [techniques.md](techniques.md) |
+| Brand | `better-colors` by [brand.md](brand.md), `check-palette.mjs` and `color.py palette --route landing`; `better-typography`; `impeccable font-fetch`; `brand-identity-system` and `logo-design` (with its cliché bans) when there is no logo |
+| Media | The business's own media first, then the [media.md](media.md) order; `photos.mjs search` stand-ins marked `DRAFT-REPLACE`; `cad` only for hard-surface products |
+| Copy | `antislop-copywriting`; `design:ux-copy` for forms and states; `copy-lint.mjs` and `check-copy.sh`; hallmark section openings instead of eyebrows |
+| Hero | One WebGL engine and one loop ([motion.md](motion.md#one-smoother-one-loop-one-engine)); `impeccable first-viewport` proves the thesis and main action sit in the first screen |
+| Sections | hallmark anatomy section set plus the recipe's Sections row; `charles-design-principles` and `charles-design-tips`; `shadcn` for functional UI |
+| Motion | [motion.md](motion.md) tokens and Lenis bridge; `choreograph` table per hero and group; `charles-ux-animation` brand-feel multiplier; reveals only where they mean something |
+| 3D | Only where the recipe says so, by [3d.md](3d.md) |
+| Review | `charles-unreasonable-craft` fresh critic; review-animations read as files; `web-frames.mjs` and `frame-diff.mjs`; unslop-anything `review` |
+| QA | unslop-anything `detect.js`, hallmark `sloplint.mjs`, `impeccable detect` at 390 and 1440, `break-ui + fix`, `accessibility`, `web-design-guidelines`, `check-layout.mjs`, `check-palette.mjs`; `record.js --check` after each polish pass |
+| Growth | [strategy.md](strategy.md), the recipe's Tracking row and the schema it names |
 
 ### Restaurant, cafe, bakery, bar
 
@@ -51,6 +75,25 @@ What the current winners do: giant expressive type with tiny body copy (one natu
 
 Sources: [research/notes/recipes_batch1.md](../research/notes/recipes_batch1.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "restaurant" --domain product --json` (keep its AVOID: low-quality imagery and outdated hours). hallmark anatomy for the `book` job. `design:research-synthesis` over public reviews: the dishes and words regulars repeat become headlines and menu notes. Firecrawl `branding` on the old site and the menu PDF |
+| Direction | `frontend-design` cluster 1 (cream, serif, terracotta) is the trap to avoid. `charles-extract-aesthetic` breakdown of the venue's own Instagram or signage. `charles-color-analysis` food chroma ceilings |
+| Brand | Palette sampled from the food and the room ([brand.md](brand.md)); `logo-design` only if there is no sign or mark |
+| Media | Real food photography only (food is organic: no `cad`, no generated dishes of a real menu). `video-studio` logo intro or short promo with every card field pre-answered. Hero loop made from the venue's own still with image-to-video when a generator is connected |
+| Copy | design-taste-frontend hours recipe with open-now logic for the status chip; menus as live HTML lists; `design:ux-copy` for the booking form |
+| Hero | `charles-hero-effects` dish cut-out with depth parallax and background text, or the [subject in front of a giant word](techniques.md#subject-in-front-of-a-giant-word) on a pour or plating clip |
+| Sections | `break-ui` on menu rows (long dish names, allergens, prices with pence) |
+| Motion | `gsap-scrolltrigger` for the plate reveal; Smoothie Slider idea for drinks with variants (single screen, Lenis stopped); `gestures` for the menu sheet on phones |
+| 3D | None by default. Playful cafés may use a recoloured Kenney food kit as a toy ([3d.md](3d.md#free-3d-for-playful-categories)) |
+| Review | Fresh critic checks appetite: would you want to eat here from the first screen? |
+| QA | `charles-design-tips` tip 17 (menu prices); `web-design-guidelines` for `Intl` times; `accessibility` on the booking flow |
+| Growth | `Restaurant` with `Menu`, `openingHoursSpecification` and `acceptsReservations`; Google Business Profile hours match the site |
+
+**Signature:** dish cut-out parallax with the venue name behind it, the service clock or the plate reveal. **Supporting:** status chip, menu row photo follower, image unmask on the room strip. **Media sources:** the venue's own photos and clips, then Pexels food video as `DRAFT-REPLACE`. **Avoid:** stock plating shots, generated food, a PDF-only menu, parallax on every photo.
+
 ### Construction, engineering, manufacturing
 
 The feeling: precision you can check. Heavy, exact and calm. Show the drawings before the renders and the proof before the promise.
@@ -76,6 +119,25 @@ What the current winners do: mono spec type beside an industrial grotesk, long p
 | Avoid in this category | Hard-hat stock photos and handshakes. Drone fly-over hero video with no message. The navy and orange template palette. "Building the future" or "Excellence in every project" headlines. Service icon grids. Counters rolling up from zero in every section. Generic render galleries with no project data |
 
 Sources: [research/notes/recipes_batch1.md](../research/notes/recipes_batch1.md)
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "construction" --domain product --json`; hallmark anatomy for the `hire` job; project data (value band, area, year) from the client's records only |
+| Direction | Orvante-style editorial restraint or a Swiss grid; `charles-design-principles` alignment lines for the project index |
+| Brand | One signal colour from the livery or site hoardings; `logo-design` bans the hard-hat and crane clichés |
+| Media | Their own site photos and drawings. `cad` for a manufacturer's hard-surface product or part (exploded view from `animation()` channels) |
+| Copy | Promises paired with measured figures; `antislop-copywriting` removes "excellence" lines |
+| Hero | Freight Scroll Hero (scrubbed aerial or timelapse) or a drawing that draws itself with `gsap-plugins` DrawSVG |
+| Sections | Project index as a real table (`charles-design-tips` right-aligned numbers); sticky stacking cards for services |
+| Motion | `gsap-scrolltrigger` pinned phase story with snap; no overshoot anywhere |
+| 3D | Exploded axonometric in R3F or the `cad` model of a product; `threejs-asset-pipeline` before it ships |
+| Review | Critic checks proof before promise: every claim has a figure or a project |
+| QA | `break-ui` on the project table (long names, missing values); `threejs-performance` when 3D ships |
+| Growth | `GeneralContractor` or `Organization` with `areaServed`; case studies as pages that can rank |
+
+**Signature:** blueprint to photo wipe, section cut or exploded view. **Supporting:** count-up on three real figures, 1px rules drawing in, crosshair over drawings. **Media sources:** client photos, drawings and BIM exports; `cad` for products. **Avoid:** hard-hat stock, navy and orange templates, render galleries without data.
 
 ### Logistics, transport, automotive
 
@@ -103,6 +165,25 @@ What the current winners do: huge type (a European haulier sets "Transport & Log
 
 Sources: [research/notes/recipes_batch1.md](../research/notes/recipes_batch1.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "logistics" --domain product --json`; real lanes, hubs and transit times from the client |
+| Direction | Signage logic; `charles-extract-aesthetic` on their fleet livery |
+| Brand | Livery colours measured with `color.py palette`; a car maker's paint becomes the one accent |
+| Media | Fleet and depot footage from the client. Automotive: full cars are too organic for `cad`; use the maker's licensed GLB or a licensed model, optimised with `threejs-asset-pipeline`. `cad` fits parts and accessories |
+| Copy | Lane names and times as data, not adjectives |
+| Hero | Network map in MapLibre GL with OpenFreeMap tiles (see [real estate maps](#real-estate-listings-mls-maps-tours-and-plans) for licences) or the automotive light sweep |
+| Sections | Horizontal journey with the [corrected recipe](motion.md#corrected-gsap-recipes); tracking demo as real UI |
+| Motion | `gsap-plugins` for the departure-board flip; Freight Scroll Hero for a depot or port |
+| 3D | Automotive 360 with `threejs-react-three-fiber`, `threejs-lighting` (HDRI from Poly Haven) and `threejs-performance` |
+| Review | Critic checks speed: tracking and quote reachable in one tap |
+| QA | `break-ui` on the quote form and the departure board (long city names) |
+| Growth | `Organization` with `areaServed`; `AutoDealer` for dealers with `Vehicle` offers |
+
+**Signature:** departure board of real lanes, tracking-first hero or the light-tunnel colour picker. **Supporting:** route lines drawing, velocity blur, container doors opening. **Media sources:** client fleet footage, maker media kits, Poly Haven HDRIs. **Avoid:** globes with arcs, highway sunsets, 40MB configurators.
+
 ### SaaS, AI, software, developer tools
 
 The feeling: watch it work. Specific, quick and honest. The product is the hero and the page proves it.
@@ -128,6 +209,25 @@ What the current winners do: they tell one task step by step (an AI orchestratio
 | Avoid in this category | Purple-to-blue mesh gradients. Glowing orb or sphere heroes. Bento grids of identical icon cards. "AI-powered" badges on everything. Fake dashboards full of lorem numbers. Floating 3D glass shapes. Logo walls of 40 logos. Typewriter headline effects. Dark mode with pure `#000` and grey text below 4.5:1 contrast |
 
 Sources: [research/notes/recipes_batch1.md](../research/notes/recipes_batch1.md)
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "saas" --domain product --json`; the product's real changelog, docs and pricing; `reverse-engineer-anything` on the live product UI for the demo |
+| Direction | `awesome-design-md` files for structure only; unslop-anything "new default" list and antislop-ui bento and fake-terminal rules as the slop gate |
+| Brand | Warm paper or tinted dark from [brand.md](brand.md); never the purple gradient |
+| Media | Real product UI built as live components; design-taste-frontend `icons.mjs` for real integration logos only |
+| Copy | Features as verbs; `design:ux-copy` for sign-up states |
+| Hero | Live product moment in DOM. Optional: Agent Wave or AXON particles from `motionsites-web-builder`, or a `threejs-shaders` field at low opacity (one engine) |
+| Sections | Pinned "one task" walkthrough; `gsap-plugins` Flip between feature states; code tabs highlighted on the server |
+| Motion | Speed brand: the low end of every range; `animate` for micro-interactions; `ask-sonner` for copy and form toasts |
+| 3D | Only for hardware products (`cad` and `render`) or an abstract shader hero |
+| Review | Critic checks "watch it work": the demo is real, not a screenshot |
+| QA | `web-design-guidelines` (hydration, `Link`, `Intl`); `perf.mjs`; INP under 200ms |
+| Growth | `SoftwareApplication` with `offers`; ToS and Privacy pages once the site takes sign-ups; comparison pages via the `intent-pages` skill later |
+
+**Signature:** live product demo, ship pulse or bring-your-own-input. **Supporting:** DrawSVG product diagrams, Flip feature switches, install command copy. **Media sources:** the product itself. **Avoid:** purple gradients, glowing orbs, identical icon bento grids, fake dashboards.
 
 ### Finance, fintech, crypto, insurance
 
@@ -155,6 +255,25 @@ What the current winners do: editorial serif headlines at large sizes (a persona
 
 Sources: [research/notes/recipes_batch1.md](../research/notes/recipes_batch1.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "fintech" --domain product --json`; regulator, licence and deposit protection facts with sources; current rates with an "as of" date |
+| Direction | Editorial calm; antislop R-36 (no invented figures) is a hard rule here |
+| Brand | Paper greys and one decisive colour; `color.py contrast` on every gain and loss pair, never colour alone |
+| Media | Real product UI; `cad` and `render` for a physical card; no stock phone people |
+| Copy | Plain outcomes; risk lines in the hero at readable size; `design:ux-copy` for calculators and errors |
+| Hero | DOM product action or an R3F card (one engine) |
+| Sections | Fee tables (`charles-design-tips` right-aligned numbers, `tabular-nums`); calculators with `charles-ux-animation` number rolls |
+| Motion | Critically damped springs, no overshoot near money; Motion `layoutId` for statement rows |
+| 3D | R3F card with `threejs-materials` clearcoat; `threejs-performance` |
+| Review | Critic checks trust: every number has a source and date |
+| QA | `charles-app-audit` before launch (keys, consent, payments); `accessibility` on calculators |
+| Growth | `FinancialService` or `InsuranceAgency`; risk warnings never hidden by animation |
+
+**Signature:** month in motion, fee receipt or claims clock. **Supporting:** odometer numbers, charts drawing once, calculator sliders. **Media sources:** product UI and a modelled card. **Avoid:** navy and gold, raining coins, neon crypto gradients.
+
 ### Agency, studio, freelancer, portfolio
 
 The feeling: a confident point of view you can play with. The work comes first and the personality lives in the details.
@@ -178,6 +297,25 @@ The feeling: a confident point of view you can play with. The work comes first a
 | Performance | Case study video as poster plus `preload="none"`, played by IntersectionObserver. Hover previews as 480px WebM under 600 KB. The hero is text so LCP depends on the display font: preload a subset WOFF2 with `font-display: swap`. Playground loads with `next/dynamic` (`ssr: false`) after `requestIdleCallback` |
 
 Sources: [research/notes/recipes_batch2.md](../research/notes/recipes_batch2.md)
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | The studio's real projects, roles and results; hallmark anatomy for the `hire` job |
+| Direction | `charles-unreasonable-craft` at full strength; `charles-unslop` Moment and Signature; hallmark studio themes as material; antislop dials 3/3/3 with the purpose written |
+| Brand | One ink, one paper, one accent; the studio's own type if it has one |
+| Media | Their case study media; `charles-extract-aesthetic` only to name their own look |
+| Copy | Outcomes per project; no "we craft" lines |
+| Hero | 3D Jack portrait, atelier sheet (hero-effects background text, bend and brush) or a `charles-liquid-glass` prism or crystal over the newest project. The [loader becomes the hero](techniques.md#loader-becomes-the-hero) fits a studio with many projects |
+| Sections | Work index with `gsap-plugins` Flip between list and grid; `gsap.quickTo` preview follower |
+| Motion | Expressive but rare; View Transitions for case study morphs; record motion waivers in `.unslop-anything/chart.md` before the reviewers run |
+| 3D | A playground toy in R3F loaded after idle |
+| Review | Critic weights Creativity 20; check the playground is the proof, not decoration |
+| QA | Marquee only with pause on hover and focus; `web-frames.mjs` on page morphs |
+| Growth | `ProfessionalService` and `Person`; case studies as pages |
+
+**Signature:** card-ring loader into the work, brief builder or the playground. **Supporting:** cursor label over media, masked line reveals, one magnetic button. **Media sources:** the studio's own work. **Avoid:** outlined manifestos, logo marquees, blend-mode cursor blobs everywhere.
 
 ### Fashion, retail, streetwear, beauty products
 
@@ -204,6 +342,25 @@ The feeling: flicking through a lookbook you can shop from. Editorial first, yet
 
 Sources: [research/notes/recipes_batch2.md](../research/notes/recipes_batch2.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "ecommerce" --domain product --json`; real products, prices, sizes and stockists from the client's shop export |
+| Direction | Vell Lookbook, Folio Books shelf or Facet Glass from `motionsites-web-builder`; design-taste-frontend product-page rules |
+| Brand | Seasonal accent sampled from the campaign; perfume and beauty: glass, metal and the liquid colour |
+| Media | Campaign photography from the client. **Perfume, cosmetics and packaging:** model the bottle, jar or compact with `cad` from measurements in the product photos, render stills and a turntable with `render`, then use the GLB in R3F with `MeshPhysicalMaterial` transmission ([3d.md](3d.md#product-models-with-text-to-cad)). Never `cad` for garments |
+| Copy | Product facts, sizes and materials; `design:ux-copy` for bag and checkout states |
+| Hero | Campaign loop, a `cad` product turning, the [subject in front of a giant word](techniques.md#subject-in-front-of-a-giant-word) for a fragrance pour or hero-effects Prism and liquid-glass crystal for opticians and jewellery |
+| Sections | Product grid and drawer bag; `gestures` for cart and filter sheets (Vaul); `break-ui` on long product names and sale prices |
+| Motion | Shop pages barely move; editorial chapters use image unmask; `--ease-sheet` on the bag |
+| 3D | `cad` product models, Poly Haven HDRI for reflections; scroll-scrubbed cap or box opening via `animation()` channels |
+| Review | Critic checks the product is one tap away from every editorial moment |
+| QA | INP on filters and add to bag; `perf.mjs`; `threejs-performance` on campaign pages |
+| Growth | `Product` and `Offer` on every product page; `merchant` feeds via the shop platform |
+
+**Signature:** archive as an object, material in the hand or a turning `cad` product. **Supporting:** hover image swap, density toggle with Flip, shoppable hotspots. **Media sources:** campaign shoots, `cad` renders, licensed stand-ins only as `DRAFT-REPLACE`. **Avoid:** WebGL on listing pages, fake scarcity timers, plastic generated models.
+
 ### Health, clinic, dental, wellness, fitness
 
 The feeling: calm, competent and human. You feel looked after before you book.
@@ -228,6 +385,76 @@ The feeling: calm, competent and human. You feel looked after before you book.
 
 Sources: [research/notes/recipes_batch2.md](../research/notes/recipes_batch2.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "clinic" --domain product --json`; registration numbers, prices and insurers from the clinic; `design:research-synthesis` on reviews for the worries patients name. Physiotherapy and allied health use [their own recipe](#physiotherapy-chiropractic-allied-health) |
+| Direction | Calm and human; `charles-color-analysis` clinical band; antislop honesty rules; brand-feel multiplier up to 1.5x |
+| Brand | `logo-design` bans the medical cross, caduceus and heartbeat line; `better-colors` at AA, 7:1 body for older audiences |
+| Media | Real practitioners and rooms with consent; no stock models in white coats; no generated people |
+| Copy | Conditions named the way patients search; `design:ux-copy` for booking and intake; no medical claims without a source |
+| Hero | Subtle hero-effects portrait parallax with background text; no bend or prism. Fitness: the club's own footage or the blend hero |
+| Sections | Before and after slider with `gestures` (consented results only); appointment and intake forms with `shadcn` and the async button recipe |
+| Motion | Calm reveals only where they mean something; no masks or scrambles on medical text |
+| 3D | Optional anatomy model only when it explains a treatment |
+| Review | Critic checks "looked after before you book" |
+| QA | `accessibility` first; `charles-app-audit` for health data and consent; no trackers on condition pages without consent |
+| Growth | `MedicalClinic`, `Dentist` or `HealthClub` with hours; `MedicalWebPage` with `lastReviewed` on treatment pages |
+
+**Signature:** inside the treatment, first visit minute by minute or live class capacity. **Supporting:** before and after slider, frost glass booking card, practitioner cards. **Media sources:** the clinic's own photos. **Avoid:** stock smiles, chatbot pop-ups, blue gradient blobs.
+
+### Physiotherapy, chiropractic, allied health
+
+Physiotherapy, sports injury, chiropractic, osteopathy, occupational therapy, podiatry, hand therapy and pelvic health clinics.
+
+The feeling: you will move better and you know exactly what happens next. Calm, capable and modern, never clinical or salesy. The visitor is often in pain, worried about cost and not sure they are allowed to book without a doctor.
+
+What the best clinic sites do now: they answer the three worries in the first screen (can I book directly, will my insurance pay, how soon can I be seen), name conditions the way patients search for them, show the real team and rooms and explain the first visit minute by minute. Motion stays quiet; one clear explanatory moment (a movement line, a body map) does the work of a showpiece.
+
+| Part | Recipe |
+|---|---|
+| Hero | Not full screen on phones: the H1, the access line and both actions sit above the fold on a 360 x 740 screen. H1 names the outcome and the place in plain words ("Physiotherapy for back, knee and sports injuries in Leith"). A short line under it answers the access question in the clinic's own verified wording, for example "No referral needed. Most insurers accepted". A live "Next appointment: Tue 10:40" chip from the booking system. Primary action "Book an assessment", secondary "Call" as a `tel:` link. One real photo of a clinician working with a patient (with written consent) or the treatment room, 4:5 on phones, 3:2 on desktop. Media settles from scale 1.03 to 1 over 1.6s on `--ease-entrance`; text done by 1.2s |
+| Scroll | Native scroll on phones; Lenis `lerp: 0.1` on desktop marketing pages only. Never pin anything inside booking or intake. `scroll-padding-top` set to the header height |
+| Conditions | A "What brings you in?" index: conditions named as patients search ("Lower back pain", "Knee pain when running", "Frozen shoulder", "Sciatica", "Whiplash", "Recovery after surgery"), grouped by body area. Each links to a condition page (below). An interactive body map (front and back SVG) is an optional way in, always next to the plain list |
+| Condition page | Same structure every time: what it is in plain words (two sentences); common causes; how the clinic assesses it; how it is treated here (exercise-led plans, hands-on work, education); how many sessions people usually need, taken from the clinic's own records and labelled as typical, never promised; warning signs that need a doctor or emergency care instead; the practitioners with this special interest; booking. A "Reviewed by" line with the clinician's name, registration and date |
+| Access and insurance | One clear page and a short block on the home page. Direct access: can patients book without a referral in this country or state; any limits (number of visits, insurer rules, government schemes). Write it from the clinic and its regulator, with the source and date, never from memory. Insurance: insurers the clinic is registered with (names only, `TODO(client)` until confirmed), what to check with your insurer, how payment works (pay and claim, or billed directly), self-pay prices for the first assessment and follow-ups, cancellation policy |
+| What to expect | "Your first visit" minute by minute: arrive and check in (5 minutes), talk about the problem (15), movement assessment (15), the plan and first exercises (15), book the next step. What to wear, how long it takes, forms sent ahead, what it costs. Photos of the real rooms. Building access: step-free entry, lift, parking, the nearest stop, a chair-height treatment table on request |
+| Booking | The clinic's booking system (for example Cliniko, Jane or WriteUpp) behind a facade that loads on the first tap, or a deep link per practitioner and appointment type. Appointment types named in plain words with duration and price. A short form for "not sure what to book": name, phone, body area, best time; nothing clinical in a web form |
+| Trust | Without fake reviews: registration numbers with a link to the regulator's register, qualifications and memberships, years in practice, each clinician's special interests, the live review rating with its source and a link (quotes only as the source's terms allow), consented patient stories in their own words with their first name, outcome figures only from the clinic's own measured data with the sample size and date, the sports clubs or employers they really work with. No stock athletes, no invented testimonials, no "studies show" |
+| Accessibility for older and injured patients | Body 18px at 1.6 line height; body text contrast 7:1; targets at least 48px; no drag-only controls (the body map and any slider have tap and list alternatives); no time limits; booking usable one-handed with a thumb (one arm may be in a sling); `autocomplete` on every field; visible focus; no hover-only content; captions and transcripts on every exercise video; plain words with technical terms explained once; nothing moves that the patient has to wait for |
+| Reveals | Only where they explain: the "how a visit works" steps enter as a group, the movement line draws, a stat band counts once. All other text simply appears. Hidden states set from JavaScript only ([motion.md](motion.md#hidden-states-never-in-static-css)) |
+| Type | A humanist or friendly grotesk with clear numerals for body and UI, 18px. Display in the same family at a heavier weight or a soft serif for warmth, `clamp(2.25rem, 5vw, 4.5rem)`. Tabular numerals for prices and times |
+| Colour | Warm off-white base, deep ink, one calm accent taken from the clinic (a green, a clay, a clear blue) used for actions only. Never the medical blue gradient. Status colours for availability keep text labels |
+| Hover and cursor | Native cursor. Buttons press to `scale(0.97)` in 120ms. Condition cards lift 2px. Everything works the same on touch |
+| Timing | Brand-feel multiplier 1.3 to 1.5x on marketing moments; UI responses under 200ms; no overshoot or bounce anywhere |
+| Sections | Hero with access line and booking; what brings you in (conditions index and body map); how a visit works; access and insurance; prices; the team; patient stories and rating with source; the rooms and getting here; FAQ (answer in the first sentence); booking. Sports clinics add return-to-sport programmes; pelvic health and paediatric services get their own pages with extra privacy care |
+| Tracking | `cta_book_assessment`, `booking_open`, `booking_complete`, `call_click`, `condition_view` (condition), `body_map_select` (area), `insurance_check_open`, `practitioner_profile_open`, `price_view`, `directions_click`, `callback_request` |
+| Reduced motion and performance | The movement line shows its end state, the body map has no transitions, the hero photo is still. No animation library above the fold. LCP under 2.0s on 4G. No third-party trackers on condition, booking or insurance pages without consent: health interest is sensitive data (special category under GDPR; HIPAA risks for US clinics using tracking pixels) |
+| Signature ideas | 1. Movement line: on each condition page a single SVG line traces the range of motion being restored (a shoulder lifting from 40 to 170 degrees, a knee bending) as the patient scrolls through the plan, with the real degrees in tabular numerals. 2. Body map: tap where it hurts on a calm front and back figure, get the matching conditions, the right appointment type and the next free slot, with a plain list beside it for anyone who prefers words. 3. Your first visit, minute by minute: real room photos on a short timeline that lowers anxiety before booking. 4. Home exercise cards: the clinic's own short exercise clips, captioned, that patients can save after a visit |
+| Avoid in this category | Skeletons and X-rays as decoration; spine and heartbeat icons; stock athletes in kinesiology tape; "pain-free for life" or cure claims; before and after posture photos without consent; chatbot pop-ups; hero sliders; heavy WebGL; hidden prices; insurer logos the clinic is not registered with |
+
+Schema: `Physiotherapy` (a `MedicalBusiness` type) for a physiotherapy clinic, or `MedicalClinic` with `medicalSpecialty` for chiropractic, osteopathy and mixed allied health; `address`, `geo`, `openingHoursSpecification`, `telephone`, `isAcceptingNewPatients`, `availableService` with each treatment; each clinician as a `Person` with `hasCredential`; condition pages as `MedicalWebPage` with `about`, `lastReviewed` and `reviewedBy`.
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "physiotherapy clinic" --domain product --json` (keep conventions and AVOID only). hallmark anatomy for the `book` job. Direct access, registration and insurer facts from the clinic and the regulator's own pages, each with source and date. `design:research-synthesis` on public reviews: the worries patients name (cost, waiting, "will it hurt") become FAQ answers and headlines. `charles-design-laws` step 1 on the booking job. Firecrawl local-businesses for the competitor map |
+| Direction | Calm modern; ENERGY 1 to 2, MOTION 2. `frontend-design` subject: the clinic's own room and hands-on care. `charles-unreasonable-craft` three directions, fresh critic picks |
+| Brand | `logo-design` bans the medical cross, caduceus, heartbeat line and spine silhouette. `better-colors` with 7:1 body text checked by `color.py contrast`; `better-typography` at an 18px base |
+| Media | The clinic's own photos with written consent; staff-filmed exercise clips, captioned. No generated people, no stock athletes. `video-studio` explainer only for a programme trailer |
+| Copy | Conditions in patients' words; access and insurance in the clinic's verified wording; `design:ux-copy` for booking, callback and error states; antislop R-36 (no invented outcomes) |
+| Hero | Real photo with subtle hero-effects depth parallax and the clinic name or "Move better" as background text at low strength; no bend, prism or glass. A frost booking card over the photo is the one allowed glass surface |
+| Sections | Body map as an accessible SVG (buttons per area plus a list); conditions index; `shadcn` forms with the async button recipe; `ask-sonner` confirmations |
+| Motion | Movement line with `gsap-plugins` DrawSVG scrubbed on the condition page; group reveal on the visit steps; brand-feel multiplier 1.3 to 1.5x; everything else static |
+| 3D | None by default. An anatomy model only if the clinic has a licensed one and it explains a treatment better than a drawing |
+| Review | Critic checks the three worries are answered in the first screen and the site feels calm at 1.5x timing; review-animations Block or Approve |
+| QA | `accessibility` with an older-patient pass (200% zoom, keyboard only, one-handed phone use, screen reader on the booking path); `break-ui` on long condition names and practitioner titles; `charles-app-audit` for health data, consent and tracking on sensitive pages |
+| Growth | Schema above; Google Business Profile categories and hours match the site; condition pages linked from the practitioner pages; `generate_lead` on booking with no condition data sent to analytics |
+
+**Signature:** movement line or body map. **Supporting:** next-slot chip, first-visit timeline, subtle portrait parallax, count-up only on measured outcomes. **Media sources:** the clinic's own photos and clips. **Avoid:** stock tape-and-athlete images, fake reviews, cure claims, tracking pixels on condition pages.
+
 ### Education, courses, coaching
 
 The feeling: curiosity, then clarity. The site teaches you something in the first 30 seconds.
@@ -251,6 +478,25 @@ The feeling: curiosity, then clarity. The site teaches you something in the firs
 | Performance and access | WCAG 2.2 AA as a minimum (public schools and universities are often legally bound to it). Captions and transcripts on every video. Video embeds behind a lightweight facade. `Course`, `CourseInstance` and `Event` schema with start dates and price |
 
 Sources: [research/notes/recipes_batch2.md](../research/notes/recipes_batch2.md)
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "education" --domain product --json`; real syllabus, dates, prices, refund terms and outcomes with dates |
+| Direction | Curiosity first; hallmark anatomy for the `sign up` job |
+| Brand | Subject hues at matched OKLCH lightness checked with `color.py palette`; Kenney or Quaternius low-poly only for young learners |
+| Media | Unedited clips of the instructor teaching; `video-studio` explainer modes for a 30s course trailer |
+| Copy | Outcomes in the learner's words; "who it is not for" |
+| Hero | A micro lesson that teaches in the first screen; `impeccable first-viewport` proves it fits |
+| Sections | Syllabus accordion with the `0fr` grid expander from `charles-ux-animation`; path map with DrawSVG |
+| Motion | Diagrams draw once; marker swipes on key terms |
+| 3D | Low-poly world for children's courses, recoloured to the palette |
+| Review | Critic checks the visitor learned something in 30 seconds |
+| QA | `accessibility` (often a legal duty); captions and transcripts on every video |
+| Growth | `Course` and `CourseInstance` with dates and price; `Event` for open days |
+
+**Signature:** teach in the hero, learning path map. **Supporting:** syllabus progress line, flip cards, self-assessment. **Media sources:** the instructor's own footage. **Avoid:** graduation caps, fake enrolment timers, income screenshots.
 
 ### Travel, hotel, tourism, events
 
@@ -277,6 +523,69 @@ The feeling: you can already sense the place (its light, sound and temperature) 
 
 Sources: [research/notes/recipes_batch2.md](../research/notes/recipes_batch2.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "hotel" --domain product --json` (keep its AVOID: poor photos and complex booking); room facts, rates and the booking engine from the client; `design:research-synthesis` on guest reviews |
+| Direction | ui-ux-pro-max picks Liquid Glass and Playfair for hotels: ignore both. `charles-extract-aesthetic` on the property's own photos |
+| Brand | Palette sampled from the place and its light |
+| Media | The property's own footage at golden or blue hour; `video-studio` promo with every card field pre-answered; `motionsites-web-builder` MEDIA shelf only as `DRAFT-REPLACE` stand-ins |
+| Copy | Rooms with real area, bed and view; travel times from the airport |
+| Hero | Wild Pill wordmark window, hero-effects clouds and god rays on the building or a Moss Island style pinned fly-in. One frost glass booking bar over the photo |
+| Sections | Room gallery sheets with `gestures`; `shadcn` date picker for the booking bar; route map in MapLibre GL ([maps](#real-estate-listings-mls-maps-tours-and-plans)) |
+| Motion | Calm, up to 1.5x; one pinned day at the property |
+| 3D | Atmosphere only (`threejs-postprocessing` haze); 360 room photos with Pannellum or Photo Sphere Viewer as an extra |
+| Review | Critic checks you can sense the place and book without effort |
+| QA | `break-ui` on the booking bar (long names, zero availability); `web-design-guidelines` for date handling |
+| Growth | `Hotel` or `LodgingBusiness` with `amenityFeature`; `Event` for events; `hreflang` for languages |
+
+**Signature:** day at the property, plan your stay or the wordmark window. **Supporting:** scene switcher, frost booking bar, route drawing. **Media sources:** the property's own media. **Avoid:** drone over the pool, iframe booking that looks like another site.
+
+### Weddings, event planners and venues
+
+Wedding and event planners, venues, florists, caterers and photographers who sell a day.
+
+The feeling: "they have done this beautifully many times and they will look after us". Romantic but organised, with real weddings as the proof.
+
+| Part | Recipe |
+|---|---|
+| Hero | One real wedding or event photo (couple's written consent) or a short graded clip from a real day. H1 says what they do and where ("Weddings planned in the Lake District since 2012"). A "Check your date" field (month and year) that answers from the real calendar, then "Enquire". Media settles from scale 1.05 to 1 over 1.8s |
+| Scroll | Lenis `lerp: 0.08 to 0.1` on story pages; native on the enquiry form |
+| Real weddings | Each real wedding as a story page: the couple's names (with consent), venue, season, guest count, what was planned, the suppliers credited and 12 to 20 photos. The index shows them as cards filtered by venue, season and size |
+| Image expansion | Inset photos open to full bleed on scroll (`clip-path: inset(12% 16% round 20px)` to `inset(0)`, `scrub: 1`) on two or three images per page |
+| Reveals | Masked line rise on headings; galleries enter as one group; nothing else moves |
+| Type | A refined serif or script accent used once, with a calm sans for everything practical (prices, dates, the form) |
+| Colour | Taken from their real work: the florals, linens and venues they use most; one accent for actions |
+| Hover and cursor | Gallery cards crossfade to a second photo; "View" cursor label on fine pointers only |
+| Timing | Slow and gentle on story moments (1 to 1.4s), quick on the form |
+| Sections | Hero with date check; what they do (full planning, partial, on the day) with "from" prices; real weddings; how planning works month by month; venues they know; the team; kind words with sources; FAQ; enquiry |
+| Tracking | `date_check`, `date_available` (true or false), `enquiry_start`, `enquiry_complete`, `real_wedding_open`, `package_view`, `brochure_download`, `call_click` |
+| Reduced motion and performance | Galleries are the weight: AVIF, accurate `sizes`, lazy loading, the first photo only with `priority`. Under reduced motion the inset opens are static and the loader is skipped |
+| Signature ideas | 1. The [loader becomes the hero](techniques.md#loader-becomes-the-hero): their real weddings dealt as cards into a ring that opens into the gallery. 2. Planning timeline: twelve months to the day, scrubbed on scroll, with what the planner handles at each step. 3. Date check with season light: the hero photo grades toward the chosen month's light and the answer shows open dates nearby |
+| Avoid in this category | Stock couples, sparkle particles, script fonts everywhere, "your dream day" lines, PDF-only price lists, galleries that load 80 full-size photos |
+
+Schema: `LocalBusiness` or `ProfessionalService` for planners, `EventVenue` for venues, `Event` for open days and wedding fairs.
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | hallmark anatomy for the `book` job; real weddings, consent and supplier credits from the client; `design:research-synthesis` on reviews |
+| Direction | Editorial romance without cliché; `charles-extract-aesthetic` on their own portfolio |
+| Brand | Palette measured from their photos with `color.py palette` |
+| Media | Their photographers' work with credits; `video-studio` promo for a venue |
+| Copy | Practical and warm; `design:ux-copy` for the enquiry and date check |
+| Hero | Loader that becomes the hero for a planner with many weddings; a calm photo hero for a venue |
+| Sections | Real weddings index with filters (`shadcn`); enquiry form with date, guest count, budget band and venue |
+| Motion | Calm, up to 1.5x; gallery sheets with `gestures` |
+| 3D | None; 360 photos of a venue's rooms with Pannellum as an extra |
+| Review | Critic checks proof: real weddings lead, not adjectives |
+| QA | Image speed on galleries; `break-ui` on long couple and venue names |
+| Growth | Schema above; real wedding pages rank for "wedding at <venue>" searches |
+
+**Signature:** card ring into the gallery, planning timeline. **Supporting:** inset photo opens, date check. **Media sources:** the client's photographers, credited. **Avoid:** stock couples and sparkle.
+
 ### Local services: salon, repair, cleaning, legal, accounting
 
 The feeling: a tidy shopfront you can walk into from your phone. Clear, warm and quick, with one or two crafted details that prove someone cares.
@@ -301,6 +610,69 @@ The feeling: a tidy shopfront you can walk into from your phone. Clear, warm and
 **What the best local sites do now:** they look like a small, confident brand rather than a template. ALICE Hair & Art keeps a two-colour palette (`#F5F5F5` and `#121212`), a centred menu and an art gallery that makes the salon feel like a studio. Una runs a horizontal lookbook and one lilac brand colour. The strong law firm sites lead with people and plain language and push area-specific landing pages for search.
 
 Sources: [research/notes/recipes_batch3.md](../research/notes/recipes_batch3.md)
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "<service>" --domain product --json`; licence or regulator numbers; real prices and durations; reviews from the real source within its terms. Trades have [their own recipe](#trades-and-home-services-plumbers-electricians-builders-landscapers) |
+| Direction | Warm craft; law and accounting: Orvante editorial manifesto fill or a SplitText masked headline, ENERGY 1 to 2 |
+| Brand | Colour from the van, the salon interior or the stationery; `logo-design` bans scales of justice, gavels and pillars for law |
+| Media | The team and the work, shot on a phone if needed and graded to the palette |
+| Copy | design-taste-frontend hours recipe for the living header; `design:ux-copy` for the three-tap quote; law: plain language, no "experts agree" |
+| Hero | Real photo in an inset frame with the live availability chip; salons can use subtle portrait parallax with background text |
+| Sections | Before and after slider with `gestures`; area checker; mobile action bar on `--ease-sheet` |
+| Motion | CSS scroll-driven reveals only; nothing that delays the phone number |
+| 3D | None |
+| Review | Critic checks the phone number and booking are one tap away on a 360px phone |
+| QA | `break-ui` on service lists and the quote; `accessibility`; LCP under 2.0s |
+| Growth | `LocalBusiness` subtype (`HairSalon`, `BeautySalon`, `DaySpa`, `LegalService`, `AccountingService`) with `areaServed` and hours |
+
+**Signature:** living header, area checker or the three-tap quote. **Supporting:** availability chip, before and after, count-up on real figures. **Media sources:** the business's own photos. **Avoid:** hero sliders, chat widgets on load, ten-field forms.
+
+### Trades and home services: plumbers, electricians, builders, landscapers
+
+Plumbers, electricians, heating engineers, roofers, builders, painters, landscapers, locksmiths and pest control.
+
+The feeling: a reliable tradesperson already on the way. Direct, local, licensed and easy to call, with the work shown honestly.
+
+| Part | Recipe |
+|---|---|
+| Hero | Not full screen. H1 names the trade and the area ("Emergency plumber in south Bristol, 7 days"). The phone number large in tabular numerals as a `tel:` link, "Get a quote" beside it, an availability line ("Taking jobs today") and a licence or registration line. One real photo of the team, the van or finished work |
+| Scroll | Native scroll everywhere |
+| Proof | Before and after slider on real jobs (`gestures`, keyboard steps), a job gallery with place and date, licence and insurance numbers linked to the register, review rating with source |
+| Quote | Three taps by trade (job type, property type, urgency), an optional photo upload and a postcode check, then name and phone. The estimate range comes from the client's own price list |
+| Reveals | None needed; a stat band (jobs done, years, response time) counts once if the figures are real |
+| Type | A sturdy grotesk with big numerals; 17 to 18px body |
+| Colour | From the van livery; one action colour |
+| Hover and cursor | Native cursor; buttons press to 0.97 |
+| Timing | UI under 200ms; hero done by 600ms |
+| Sections | Hero; services with "from" prices; emergency call-out terms; areas covered with a checker; before and after; how a job works in three steps; reviews; certifications; FAQ; quote form; footer with name, address, phone and hours |
+| Tracking | `cta_call_click`, `quote_start`, `quote_complete`, `photo_upload`, `area_check_result`, `emergency_click`, `whatsapp_click`, `review_source_click` |
+| Reduced motion and performance | No animation library above the fold; LCP under 2.0s on 4G; `LocalBusiness` subtype schema |
+| Signature ideas | 1. Freight Scroll Hero made from their own drone or timelapse of a job (roofers, landscapers, builders). 2. Sticky stacking cards walking through a real job from call to finish. 3. Live area map of jobs done this year (postcode districts only, never addresses) |
+| Avoid in this category | Hidden contact details, missing certifications, stock hard hats, ten-field quote forms, chat widgets covering the call button |
+
+Schema: the matching `HomeAndConstructionBusiness` subtype (`Plumber`, `Electrician`, `HVACBusiness`, `RoofingContractor`, `GeneralContractor`, `HousePainter`, `Locksmith`) with `areaServed`, hours and `hasCredential` for licences.
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | `search.py "<trade>" --domain product --json` (keep its AVOID: hidden contact info and no certifications); licence and insurance numbers; real price list; areas covered |
+| Direction | Direct and local; taste "refusal" register for honest copy |
+| Brand | From the van livery measured with `color.py palette`; `logo-design` with no trade clichés (spanners, lightning bolts, roof outlines) unless they are already the brand |
+| Media | Their own job photos (phone photos graded to the palette), drone or timelapse for the hero |
+| Copy | `design:ux-copy` for the three-tap quote; prices and call-out terms plain |
+| Hero | Freight Scroll Hero or a still photo; nothing that delays the phone number |
+| Sections | Sticky stacking cards for services; before and after with `gestures`; `antislop-layoutmobile` tap-to-call checks |
+| Motion | Standard and direct; the only scrub is the hero |
+| 3D | None |
+| Review | Critic checks call and quote are one tap away on a 360px phone |
+| QA | `break-ui` on the quote form; `accessibility`; `charles-app-audit` on photo upload |
+| Growth | Schema above; one page per service and area with real jobs |
+
+**Signature:** Freight Scroll Hero of a real job, sticky stacking job story. **Supporting:** before and after, area checker. **Media sources:** their own photos and drone footage. **Avoid:** stock hard hats, hidden numbers.
 
 ### Non-profit, community, NGO
 
@@ -328,6 +700,25 @@ The feeling: one person, then the scale, then your part. Honest, warm and urgent
 
 Sources: [research/notes/recipes_batch3.md](../research/notes/recipes_batch3.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | Audited spend, charity number and outcome data with dates; consented stories in people's own words |
+| Direction | Restraint; antislop R-36 (no invented impact figures) |
+| Brand | One action colour used only on Donate |
+| Media | Documentary photos with place, date and photographer; `video-studio` promo for an appeal |
+| Copy | One person, then the scale, then your part; no guilt lines |
+| Hero | Documentary photo with the live outcome counter |
+| Sections | Donate flow with `charles-ux-animation` toggle springs; spend bar |
+| Motion | Scale reveal in canvas 2D or R3F instancing; hand-drawn SVG marks |
+| 3D | `instancedMesh` only for the scale reveal |
+| Review | Critic checks honesty: every number sourced |
+| QA | `charles-app-audit` on payments and consent; JS budget for older phones |
+| Growth | `NGO` with `nonprofitStatus`; `DonateAction` |
+
+**Signature:** one becomes many, impact receipt or field log. **Supporting:** caption reveals, press-and-hold audio. **Media sources:** the organisation's own documentary work. **Avoid:** guilt imagery, stock volunteers, pre-ticked monthly giving.
+
 ### Personal brand, creator, influencer
 
 The feeling: meeting the person, not reading a CV. Voice first, then proof, then one clear next step.
@@ -352,6 +743,25 @@ The feeling: meeting the person, not reading a CV. Voice first, then proof, then
 **What the best creator sites do now:** they serve the visitor's next step first. Strong examples put the latest book or video at the top of the hierarchy, give each role its own page, scatter testimonials through a long-form home page and repeat the subscribe action with a clear time promise ("5 minutes a week"). Newsletter-led creators preview real issues in phone mockups and show subscriber counts and sponsor metrics openly.
 
 Sources: [research/notes/recipes_batch3.md](../research/notes/recipes_batch3.md)
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | Platform APIs for the latest drops and real audience numbers; Firecrawl `video-transcripts` to mine their own videos for voice |
+| Direction | 3D Jack or Reelmark arched video cards from `motionsites-web-builder` |
+| Brand | Palette from their set, thumbnails and covers |
+| Media | Their own footage in 9:16; no generated headshots |
+| Copy | Their voice, lifted from transcripts, never invented |
+| Hero | Face plus POV line plus latest drop; the [loader becomes the hero](techniques.md#loader-becomes-the-hero) for a creator with a big back catalogue |
+| Sections | Start-here router with Motion `AnimatePresence`; live media kit |
+| Motion | Snappy; cursor label over content cards only |
+| 3D | Optional magnetic portrait or a recoloured low-poly mascot |
+| Review | Critic checks the next step is clear in 10 seconds |
+| QA | `break-ui` on long titles and huge counts |
+| Growth | `Person` with `sameAs`; newsletter signup events by location |
+
+**Signature:** start-here router, live media kit or issue preview. **Supporting:** hover previews, highlighter sweeps. **Media sources:** their own content. **Avoid:** link-in-bio clones, follower counts as the message.
 
 ### Gaming, entertainment, music, nightlife
 
@@ -379,6 +789,25 @@ The feeling: the doors open and the bass hits. Loud, physical and playable.
 
 Sources: [research/notes/recipes_batch3.md](../research/notes/recipes_batch3.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | Line-ups, dates, ticket tiers and platform links from the client |
+| Direction | Playable world; Vasari shelf for archives and record labels |
+| Brand | Night base with one or two hot accents from the art or lighting |
+| Media | Key art and trailers; Quaternius characters and Kenney kits recoloured for indie games and playful venues |
+| Copy | Set times and prices as data |
+| Hero | R3F scene or graded video with a short title sequence; the blend hero for a performer |
+| Sections | Line-up filters with `shadcn`; persistent player dock |
+| Motion | Fast with long held moments; `gsap-plugins` ScrambleText on act names only |
+| 3D | `threejs-postprocessing` bloom; `detect-gpu` tiers |
+| Review | Critic checks it feels like a show, not a ticket marketplace |
+| QA | Photosensitivity: no element flashes more than three times a second; `threejs-performance` |
+| Growth | `MusicEvent`, `Event`, `VideoGame` with offers |
+
+**Signature:** live timetable, persistent player or the ticket you keep. **Supporting:** velocity skew, branded page wipes, stickers. **Media sources:** the client's art; CC0 kits recoloured. **Avoid:** synthwave grids, glitch on everything, autoplay sound.
+
 ### Real estate, general: agencies, developers, rentals
 
 The feeling: a clever local guide holding the keys. Bright, clear and useful first, good-looking while it helps.
@@ -405,6 +834,88 @@ The feeling: a clever local guide holding the keys. Bright, clear and useful fir
 
 Sources: [research/notes/recipes_batch3.md](../research/notes/recipes_batch3.md)
 
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | Day one: the broker applies for MLS data access (`mls-bridge-integration`), because approval is the long pole. `search.py "real estate" --domain product --json` (ignore its glassmorphism style, keep its AVOID: poor photos and no virtual tours). hallmark anatomy for book a viewing (book plus hire). `design:research-synthesis` on agent reviews. Firecrawl property-listings and local-businesses for market research only, never displayed as listings |
+| Direction | No real estate trade in design-taste-frontend or theme in hallmark: this recipe and the deep section below are the source. design-taste-frontend photo-chapters and pinned-chapters moments for room tours |
+| Brand | Daylight palette with fixed status colours; `logo-design` has no real estate category, so ban the roof-and-key and house-outline marks yourself |
+| Media | The agency's listing photography (from the feed or the client), never staged stock interiors. `video-studio` Brightline promo for a development or an area (stock people never shown as the agents). `cad` for a development's massing model or a stylised floor; never photoreal architecture |
+| Copy | Places, not dreams; `design:ux-copy` for viewing and valuation forms; prices and areas formatted with `Intl.NumberFormat` |
+| Hero | Search is the hero with a frost glass search pill over a daylight photo. Developments: hero-effects depth parallax with clouds and god rays on a cut-out building, the Lumen Roof day-to-night swap or a Moss Island style pinned fly-in. One engine only |
+| Sections | Listing grid and property pages from the feed; map search; floor plans; neighbourhood pages; lead forms. All detailed in the deep section below |
+| Motion | Calm, up to 1.5x on story pages; listing, map and search UI at normal UI speed; `gestures` for gallery sheets, floor plan drag and before-and-after renovation sliders; Motion `layoutId` card-to-page morph |
+| 3D | Development massing or unit stack in R3F; Gaussian splats or 360 tours as an advanced extra (below) |
+| Review | Critic checks it is useful first: search answers in under a second, every listing has price, beds, area and status |
+| QA | `break-ui` on cards and filters (long addresses, prices in millions, zero results, missing photos); `web-design-guidelines` for URL state and `Intl`; `accessibility` on filters and maps; `charles-app-audit` (server token, lead forms); MLS compliance pass |
+| Growth | `RealEstateAgent` for the agency, `RealEstateListing` per listing; neighbourhood pages for local search; `generate_lead` on viewing and valuation |
+
+**Signature:** budget lens, commute rings or a living building of units. **Supporting:** frost glass search bar, image unmask on neighbourhood photos, count-up on real market figures, card-to-page morph. **Media sources:** feed photography, the agency's own area photos, `cad` massing for new builds. **Avoid:** autoplaying tours, key-handover stock, carousels with arrows, scraped listings shown as IDX.
+
+#### Real estate listings, MLS, maps, tours and plans
+
+The features that make a property site work. Every real estate build reads this, the luxury recipe too.
+
+**Listings and property pages**
+
+- Listing grid: server-rendered pages with filters in the URL (`?type=house&beds=3&max=650000`), so results can be shared and indexed. Card: lead photo (4:3), price in tabular numerals, beds, baths, floor area, status chip, address line, save button. Three photos cycle on pointer x on desktop; swipe on touch.
+- Property page: gallery first (full screen on tap with swipe, pinch and a counter), then price and key facts, description, features, floor plan, map and nearby places, virtual tour if one exists, energy rating, the listing agent with a direct call and WhatsApp, viewing request form, similar homes. Sticky "Book a viewing" bar on phones.
+- Status changes (under offer, sold, let) come from the feed and never from a manual edit that drifts.
+
+**MLS data with `mls-bridge-integration` (North America)**
+
+- Feed: Bridge Interactive's RESO Web API. The token (`BRIDGE_SERVER_TOKEN`, `BRIDGE_DATASET_ID`) lives on the server only, never in the browser.
+- Sync: seed the database once from `/Property/replication`, then pull changes every 1 to 6 hours by `BridgeModificationTimestamp`. Reconcile removals so withdrawn listings disappear. Honour `Burst-RateLimit-Remaining` and back off on 429. NAR IDX policy expects a refresh at least every 12 hours.
+- Our own database (Postgres) serves every page, so search is fast and the site never waits on the feed. Copy photos into our own storage or an image CDN during sync, because feed URLs can expire.
+- Scope from config: `ListingScope` set to all listings, the office or one agent.
+- Compliance: respect `InternetEntireListingDisplayYN` and `InternetAddressDisplayYN`; show the listing broker attribution, the MLS disclaimer and logo and the last-updated time on every listing; Equal Housing Opportunity statement where required.
+- While approval is pending, build against the Bridge test dataset and list the MLS name and broker application as `TODO(client)` rows in `NEEDS.md`. Bridge docs are rendered by JavaScript, so read them with Firecrawl or a browser.
+- Outside North America: listings come from the agency's CRM or portal export feed. Same pattern: server-side sync into our own database, never a client-side widget.
+
+**Maps (free)**
+
+- MapLibre GL JS (BSD-3 licence) as the map library. Tiles from OpenFreeMap (free, no key, OpenStreetMap data) or a Protomaps PMTiles file hosted with the site (self-host for commercial sites; Protomaps' hosted API is for non-commercial use).
+- Licences: OpenStreetMap data is ODbL, so keep the visible "© OpenStreetMap contributors" attribution (plus "OpenMapTiles" with OpenFreeMap tiles). Never hide the attribution control.
+- Style the basemap to the palette (muted land, one accent for price markers). Price markers with clustering; card and marker highlight each other; "Search this area" button after a move, with a 300ms debounce.
+- Load the map when its section is near or on first interaction, with a static image first. Add `data-lenis-prevent` on the map. Every map result is also in the list, so keyboard and screen reader users never need the map.
+- Nearby places from OpenStreetMap (Overpass API) or the client's own guide; commute isochrones from OpenRouteService.
+
+**Virtual tours**
+
+- 360 photos: Pannellum (MIT, small) or Photo Sphere Viewer (MIT, with markers and a virtual tour plugin for linked rooms). Equirectangular JPEGs from the client's 360 camera, resized to 4096 or 6144 px wide, loaded on tap.
+- Matterport: when the client already has one, embed the showcase iframe behind a facade (poster image and a "Start the 3D tour" button), so it never loads with the page. Never autoplay.
+- Gaussian splats (advanced): a walkable photoreal capture shown with an open-source viewer (Spark or GaussianSplats3D for three.js, or drei `Splat`). Compress the file, cap the splat count for phones, show a poster and a still gallery as the fallback. Only for a flagship listing or a development show home.
+- Tours open in a full-screen sheet with a clear close button and keyboard controls.
+
+**Floor plans as interactive SVG**
+
+- Trace the client's plan (PDF or image) into SVG with one path per room, each with an `id`, a visible label and its area. Never invent dimensions: they come from the plan or the listing.
+- Hover or focus a room to highlight it and show its size; tap to open that room's photos. Rooms are buttons in reading order with names, so it works by keyboard and screen reader.
+- Optional: a sun path across the plan through the day with SunCalc, or a unit selector for developments where each unit is coloured by status.
+- Under reduced motion, highlights change without transitions. A downloadable PDF of the original plan stays available.
+
+**Neighbourhood pages**
+
+- One page per area the agency really works: real local photography, what living there is like in the agency's own words, schools, transport and amenities with sources, market figures computed from our own feed data (median price, days on market, listings this month) with the date, live listings in the area, a map with the places named and an FAQ.
+- No thin pages: every page has local facts nobody else has. These are the pages that win local search ([seo-geo.md](seo-geo.md)).
+
+**Lead forms**
+
+- Viewing request on every property page (property prefilled, preferred times, name, phone or email), valuation request (address, property type, bedrooms, timeline), area alerts (saved search by email).
+- React Hook Form and Zod, a server action, a honeypot and Turnstile, delivery to the agency's CRM or inbox with the listing reference ([interactive-forms.md](interactive-forms.md)). Four fields at most on the first step.
+
+**Schema**
+
+- `RealEstateListing` per listing page, with the home as a `Residence` subtype (`House`, `Apartment`, `SingleFamilyResidence`) carrying `address`, `geo`, `floorSize`, `numberOfRooms`, `numberOfBedrooms` and `numberOfBathroomsTotal`; an `Offer` with `price`, `priceCurrency` and `availability`; `datePosted`.
+- `RealEstateAgent` for the agency and each agent. There is no Google rich result for listings, but the markup helps search and AI engines read the page.
+
+**Speed with many images**
+
+- `next/image` with accurate `sizes`, AVIF then WebP, widths from 320 to 2400. Only the property page's first photo gets `priority`; every other image lazy loads with a tiny blurred preview.
+- Cards load 400 to 800px images; the gallery loads the next two photos ahead of the swipe. Long result lists virtualised with TanStack Virtual; pagination or "load more" with real URLs.
+- Images resized once during sync, cached at the edge. Budget: LCP under 2.0s on 4G on a listing page with 40 photos.
+
 ### Luxury real estate, villas, premium interiors
 
 The feeling: a slow walk through the property. Calm, expensive, cinematic.
@@ -424,3 +935,71 @@ The feeling: a slow walk through the property. Calm, expensive, cinematic.
 | Tracking | `cta_book_viewing`, `property_card_open`, `gallery_open`, `brochure_download`, form step events |
 
 Keep: `prefers-reduced-motion` turns off parallax, pinning and Lenis smoothing; images stay sharp (AVIF, correct sizes); the hero video is under 4 MB with a poster image.
+
+#### Skills and tools
+
+Everything in [the real estate deep section](#real-estate-listings-mls-maps-tours-and-plans) applies (feed, maps, tours, plans, schema, image speed). What changes:
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | Same day-one MLS application when listings are shown. Private sales: the agency's own listing data, never the feed |
+| Direction | Cinematic calm; Vell depth table as a property carousel; hallmark `refract` theme as material only |
+| Brand | One light serif or refined grotesk; muted accent from the stone, timber or metal of the homes |
+| Media | Professional photography and a dusk video per signature property; `video-studio` Brightline promo for a development; Gaussian splat of the show home as the flagship extra |
+| Copy | Few words, exact facts: plot size, orientation, year, materials |
+| Hero | hero-effects depth parallax with clouds and god rays on a cut-out villa, the Lumen Roof day-to-night swap or the [subject in front of a giant word](techniques.md#subject-in-front-of-a-giant-word) on a dawn clip. `charles-liquid-glass` frost on the enquiry card only |
+| Sections | Stacking cards or a horizontal pinned gallery with the [corrected recipe](motion.md#corrected-gsap-recipes); floor plans as interactive SVG |
+| Motion | Brand-feel multiplier 1.5x; no overshoot; Lenis on story pages only |
+| 3D | Splat walk-through or a `cad` massing model for a development |
+| Review | Critic checks calm: nothing moves without a reason, photography leads |
+| QA | Image speed on 40-photo galleries; `break-ui` on prices in millions and long villa names |
+| Growth | `RealEstateListing`; `brochure_download` and viewing events |
+
+**Signature:** slow walk through the property (pinned fly-in or splat), day to night. **Supporting:** image unmask, depth parallax, one frost enquiry card. **Media sources:** commissioned photography and video. **Avoid:** gold on black, drone-only heroes, custom cursors on touch.
+
+### Architecture and interior design studios
+
+Architects, interior designers, landscape architects and design-and-build studios.
+
+The feeling: a calm, exact eye. The work is the argument; the site behaves like a well-made monograph.
+
+| Part | Recipe |
+|---|---|
+| Hero | One project photograph full bleed with its name, place and year in small type, or a plan that wipes into the finished photo. The studio name set quietly. "View projects" and "Start a project" |
+| Scroll | Lenis `lerp: 0.08 to 0.1`; one pinned project story per page at most |
+| Project index | A table and a grid with a Flip toggle: name, place, year, typology, area in m², status. Hover shows the lead image; filters by typology |
+| Project page | Lead photo, a short text of what the brief was and what they did, plan and section drawings, a materials list with samples, the full photo series with photographer credit, collaborators, awards with sources |
+| Image expansion | Plan to photo: the drawing is wiped away by `clip-path` to reveal the finished room beneath, scrubbed while pinned |
+| Reveals | Hairline rules draw; captions follow images; nothing bounces |
+| Type | One precise grotesk or a quiet serif; small caps labels for place and year |
+| Colour | Paper, ink and one material accent (brass, oak, terracotta) from their work |
+| Hover and cursor | Image crossfades in the index; native cursor |
+| Timing | Calm, up to 1.5x |
+| Sections | Hero project; selected projects; the index; approach in one screen; the studio and team; press and awards; journal; contact with the real address |
+| Tracking | `project_open`, `index_filter`, `view_toggle`, `cta_start_project`, `press_open`, `brochure_download` |
+| Reduced motion and performance | Drawings appear complete; the wipe becomes a side-by-side; images AVIF with accurate `sizes` |
+| Signature ideas | 1. Section cut through a project (drag a plane through the building). 2. Material library: the studio's real samples as photographed swatches that open the projects using them. 3. Light study: one room from morning to night on scroll (hero-effects day-to-night or a scrubbed clip) |
+| Avoid in this category | Render-only portfolios with no built work, grey minimalism with no voice, carousels, cursor blobs |
+
+Schema: `ProfessionalService` for the studio; each project as a `CreativeWork` with `locationCreated`, `dateCreated` and images.
+
+#### Skills and tools
+
+| Step | Skills, scripts and how |
+|---|---|
+| Research | The studio's project data (place, year, area, typology, photographer), press and awards with sources; hallmark anatomy for the `hire` job |
+| Direction | Orvante editorial restraint or Facet Glass for a premium studio; `awesome-design-md` for monograph structure only |
+| Brand | Material accent measured from their photographs |
+| Media | Commissioned photography credited; drawings from the studio; `cad` for furniture or objects they designed; a Gaussian splat of a finished interior as a flagship extra |
+| Copy | The brief and the response, plainly; no "timeless spaces" |
+| Hero | Plan-to-photo wipe or a single photo with hero-effects depth parallax at low strength |
+| Sections | Project index with `gsap-plugins` Flip; interactive SVG plans as in [the real estate deep section](#real-estate-listings-mls-maps-tours-and-plans) |
+| Motion | Calm, up to 1.5x; one pinned story |
+| 3D | Massing model in R3F or the splat; `threejs-performance` |
+| Review | Critic checks the work leads and every project has real data |
+| QA | Image speed on long project series; `break-ui` on the index |
+| Growth | Schema above; project pages rank for "<typology> architect <city>" |
+
+**Signature:** plan to photo, section cut or light study. **Supporting:** index Flip, hairline rules, material swatches. **Media sources:** the studio's photography and drawings. **Avoid:** render-only work, carousels.
+
+

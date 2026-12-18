@@ -6,7 +6,16 @@ Evidence and long code: [brand_colour.md](../research/notes/brand_colour.md), [b
 
 Scope: English sites. Tamil is optional and only on request (notes in [brand_typography.md](../research/notes/brand_typography.md#7-tamil-and-english-bilingual-optional-not-in-current-scope)).
 
-Skills to load: `better-colors` and `better-typography` (measure first, never report a value you did not measure), `impeccable` (`colorize`, `typeset`), `design-taste-frontend` (trade palettes and `gate.mjs`), `brand-studio` (strategy and logo methods), `logo-design`.
+Skills to load (owners and order in [skills-map.md](skills-map.md)): `better-colors` (ramps and role tokens) and `better-typography` (type settings), measuring first and never reporting a value they did not measure; `charles-color-analysis` (`python <skills>/charles-color-analysis/scripts/color.py palette ... --route landing` for the 60/30/10 split and mood band, `color.py contrast` for the smallest lightness fix); `impeccable` (`colorize`, `typeset`, its font blacklist and `font-fetch`); `hallmark` (`references/brand-truth.md` protocol for a business that already has a site; its saturated and banned font lists); `brand-studio` (`brand-strategy`, `brand-brief`, `brand-identity-system`: strategy and the five logo methods); `logo-design`.
+
+**`design-taste-frontend` palettes, safely.** Its `start.mjs deal` writes `.taste-skill/build.json` in the folder it runs from and arms a Stop hook gate whose house rules (one section per screen, no Lenis, no gradients) our sites fail. Run it only from a scratch folder, never the project and never through the Skill tool in a build session:
+
+```bash
+cd "$(mktemp -d)"   # a throwaway folder outside the project
+node ~/.claude/skills/design-taste-frontend/scripts/start.mjs deal --page <kind> --trade <trade>
+```
+
+Its palettes and pairings are seed ideas for step 2 below, never the palette.
 
 ## 1. Colour
 
@@ -14,7 +23,7 @@ Skills to load: `better-colors` and `better-typography` (measure first, never re
 
 Write down 6 to 12 candidate colours, each with its source in one line. Look in this order:
 
-1. **Existing brand:** logo, signage, shopfront, vehicles, packaging, uniforms, menus, social profile images. If a site exists, run Firecrawl scrape with `formats: ["branding"]`; check `success` and `metadata.statusCode` first, because a blocked fetch returns an error page's colours. For a logo or photo file, pull swatches with `node-vibrant` or `colorthief` and use the swatch population to tell brand colour from background.
+1. **Existing brand:** logo, signage, shopfront, vehicles, packaging, uniforms, menus, social profile images. If a site exists, run Firecrawl scrape with `formats: ["branding"]`; check `success` and `metadata.statusCode` first, because a blocked fetch returns an error page's colours. Then follow hallmark's `references/brand-truth.md`: fetch the homepage and its same-origin CSS, cluster the colour literals and record the result with its source. A hex from memory is a fail. For a logo or photo file, pull swatches with `node-vibrant` or `colorthief` and use the swatch population to tell brand colour from background.
 2. **Product and materials:** what the business handles. Sample real photographs, not stock ideas.
 3. **Place and light:** local stone, soil, water, foliage, evening light.
 4. **Story:** the name's meaning, the founder story, what the customers celebrate.
@@ -39,7 +48,7 @@ Convert every candidate to OKLCH. A real brand colour that is muddy or fails con
 - **Semantic colours** differ from the accent in hue. A red brand still needs an error state that reads as an error, with an icon and words. Never colour alone (WCAG 1.4.1).
 - **Dark mode** by role, not by inverting: backgrounds at lightness 0.14 to 0.20 with the brand tint, accents a little lighter and less chromatic. Check dark pairs separately.
 - **Wide gamut:** a P3 accent may be richer on phones and laptops, but every P3 token needs an sRGB twin under `@media (color-gamut: p3)`. Keep text colours in sRGB.
-- **Gradients:** always write `linear-gradient(in oklch, A, B)`. Hex-only gradients interpolate in sRGB and grey out in the middle. Hue pairs more than about 120 degrees apart get a mid stop. Large smooth gradients get 1 to 2% noise against banding.
+- **Gradients:** always write `linear-gradient(in oklch shorter hue, A, B)`; switch to `in oklab` only when the oklch path passes through an unwanted hue. Hex-only gradients interpolate in sRGB and grey out in the middle. Hue pairs more than about 120 degrees apart get a mid stop. Large smooth gradients get 1 to 2% noise against banding.
 
 ### Step 4. The dirty colour test (numbers)
 
@@ -125,7 +134,7 @@ Name one object from the business's world whose lettering the display face shoul
 
 ### Overused defaults need a written reason
 
-Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, DM Sans, Plus Jakarta Sans, Manrope, Outfit, Figtree, Space Grotesk, Geist, Syne, Instrument Serif, Instrument Sans, Playfair Display, Cormorant, Fraunces, Bricolage Grotesque. Also the formulas: Playfair with a light sans for "luxury", Cormorant with Montserrat for weddings, Montserrat or Poppins in wide-tracked capitals, a mono for "tech mood" on a business that is not tech. Any of these as the display face without a written reason in `DESIGN.md` fails the review. Font names in [category-recipes.md](category-recipes.md) are candidates to test, never answers.
+Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, DM Sans, Plus Jakarta Sans, Manrope, Outfit, Figtree, Space Grotesk, Geist, Syne, Instrument Serif, Instrument Sans, Playfair Display, Cormorant, Fraunces, Bricolage Grotesque. Also everything on impeccable's display blacklist (`reference/new-work.md`: Lora, Crimson, Newsreader, IBM Plex, DM Serif, Space Mono) and on hallmark's banned and saturated lists (`references/fonts.md`: Work Sans, Nunito, Raleway, Source Sans, DM Serif Display, Recoleta, Hubot Sans, Bebas Neue, Unbounded, Mona Sans). Also the formulas: Playfair with a light sans for "luxury", Cormorant with Montserrat for weddings, Montserrat or Poppins in wide-tracked capitals, a mono for "tech mood" on a business that is not tech. Any of these as the display face without a written reason in `DESIGN.md` fails the review. Font names in [category-recipes.md](category-recipes.md) are candidates to test, never answers.
 
 ### Pairing
 
@@ -160,7 +169,7 @@ Never on body text, prices or opening hours as the only source, headings over ab
 
 ### Font loading
 
-- Next.js: `next/font` (self-hosted, `display: swap`, preloaded, metric-matched fallback by default). Add `axes: ['opsz']` or `['wdth']` when the design uses them.
+- Next.js: `next/font` (self-hosted, `display: swap`, preloaded, metric-matched fallback by default). Add `axes: ['opsz']` or `['wdth']` when the design uses them. For a Google family loaded through `next/font/local`, `~/.claude/skills/impeccable/scripts/impeccable font-fetch "<Family>" --weights 400,700 --out fonts` downloads the WOFF2 files and prints the `@font-face` rules.
 - Other stacks: Fontsource (`@fontsource-variable/<family>`) plus fontaine or Capsize for metric-matched fallbacks.
 - `font-display: swap` for body and headings; `optional` for a decorative script accent.
 - Budget: 2 to 3 font files on first load, under about 100 KB of WOFF2 in total. Subset only fonts whose licence allows it.

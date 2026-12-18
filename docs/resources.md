@@ -75,11 +75,13 @@ The step that uses each one and the exact scripts to run are in [skills-map.md](
 | `charles-extract-aesthetic` | `npx skills add LemonFace0309/charles-skills --skill charles-extract-aesthetic` | Studying one reference |
 | `charles-app-audit` | `npx skills add LemonFace0309/charles-skills --skill charles-app-audit` | Security and launch checks |
 | `hallmark` | `npx skills add nutlope/hallmark` (MIT) | Its 50 looks and macrostructures as input only. Never its "show three looks and wait" flow |
-| genjutsu `cast`, `paint` | `npx skills add AThevon/genjutsu` (MIT); install the whole package, since both load its modules | `cast` for single motion moments, `paint` for art-direction checks. Never `bunshin`, which asks twice and runs its own full pipeline: `/build-site` is our pipeline |
+| genjutsu `cast`, `paint` | `npx skills add https://genjutsu.athevon.dev -g` (MIT); the whole package, so the `_jutsu` modules land in `~/.claude/skills/_jutsu` (both load them) | `cast` for single motion moments, `paint` for art-direction checks, each told "non-interactive, do not ask questions; thesis approved". Never `bunshin`: it asks twice, costs millions of tokens and runs its own pipeline; `/build-site` is ours |
 | `threejs-*` | `npx skills add CloudAI-X/threejs-skills` (MIT) | Any 3D |
-| `unslop-anything` | `npx skills add erkamyaman/unslop-anything` (MIT) | QA gate `npx unslop-anything detect --json src/` (exit 2 means findings) and its `review` command |
+| `unslop-anything` | `npx skills add erkamyaman/unslop-anything` (MIT) | QA gate `node ~/.claude/skills/unslop-anything/scripts/detect.js app components --json --platform web` (exit 2 means findings), `record.js` wiring guard, `dom-probe.js` and its `review` command |
+| `mls-bridge-integration` | already installed in `~/.claude/skills` | Real estate listings from an MLS through Bridge (RESO Web API), server sync and compliance ([category-recipes.md](category-recipes.md#real-estate-listings-mls-maps-tours-and-plans)) |
+| text-to-cad (`cad`, `render`) | Claude Code plugin; `cad` CLI at `~/.local/bin/cad`; run `cad telemetry off` | Hard-surface product models exported as GLB, Blender stills and turntables ([3d.md](3d.md#product-models-with-text-to-cad)). Skip `implicits` on Windows |
 
-Some `charles-*` skills need `npm install --prefix <skill>/scripts` once before their scripts run.
+One-time setup per machine (done on the reference machine): `npm install --prefix ~/.claude/skills/<skill>/scripts` for `charles-polish`, `charles-unreasonable-craft` and `charles-liquid-glass`; `npm i -g puppeteer-core` for hallmark's render tier; `npx antislop-ai --mode during`; `CHROME_PATH` set to Chrome; `python` (not `python3`) for every Python script; `TOGETHER_API_KEY` left unset. The full list is in [skills-map.md](skills-map.md#setup-once-per-machine).
 
 **General rule:** any skill that stops to ask the user about design is used for its knowledge and scripts only. Our build never waits on a design question.
 
@@ -94,8 +96,8 @@ The method is in [brand.md](brand.md). These are the tools it uses. Skills insta
 | `better-colors`, `better-typography` (MIT) | `npx skills add jakubkrehel/skills --skill better-colors --skill better-typography` | Measured colour systems and type settings; never reports a value it did not measure |
 | `logo-design` (MIT) | `npx skills add https://github.com/rampstackco/claude-skills --skill logo-design` | SVG wordmark and monogram variants when the business has no logo, marked as a proposal |
 | `brand-studio` (MIT plugin: brief, strategy, identity system, review) | `/plugin marketplace add Israelmusondaayliffe/plugins` then install `brand-studio` from it | Positioning, personality and the five logo methods before any colour or font |
-| `impeccable` (Apache-2.0) | `npx skills add pbakaus/impeccable` | `colorize`, `typeset`, `layout` and its overused-font detector |
-| `design-taste-frontend` (taste-skill) | `npx skills add leonxlnx/taste-skill` | Trade palettes (`start.mjs deal`) and `gate.mjs` density checks |
+| `impeccable` (Apache-2.0) | `npx skills add pbakaus/impeccable` | `colorize`, `typeset`, `layout`, its overused-font detector, `font-fetch`, `detect` and `first-viewport`. Needs `PRODUCT.md` in the project first |
+| `design-taste-frontend` (taste-skill) | `npx skills add leonxlnx/taste-skill` | Trade palettes as seed ideas (`start.mjs deal`, run only from a scratch folder because it arms a Stop hook gate), `copy-lint.mjs`, `photos.mjs`, `icons.mjs`, `perf.mjs`. Read its files; never invoke it through the Skill tool during a build |
 | `antislop` family (MIT) | `npx skills add miqdadbadjuber/anti-slop` | Default-font and stock-colour tells in review |
 | `ui-ux-pro-max` (MIT) | see the table above | Category convention and font lookups only |
 | DESIGN.md CLI (Apache-2.0, spec still alpha) | no install: `npx @google/design.md lint DESIGN.md`, `npx @google/design.md diff A.md B.md` | One token file the builder, checkers and people share; broken references and WCAG contrast in the lint |

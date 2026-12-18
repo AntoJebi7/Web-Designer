@@ -9,11 +9,20 @@ Input: a business name, plus anything else the user gives (city, services, URL, 
 
 **Ask once, never wait. Never stop until the site is finished top to bottom.** The only question is the intake message in step 0. The build never waits for its answer. Find the data, design references and media yourself from the best current sources. Never ask about design and never ask about paid tools. Decide, write the decision in one line in `DESIGN.md` and keep going. When something is uncertain, choose the most likely option, note the alternative and continue. A missing fact becomes a `TODO(client):` item and a row in `NEEDS.md`, never a blocker and never an invented fact. The user reviews the finished site and decides what to change.
 
-**Skills in full.** At each step, load the skills [docs/skills-map.md](../../docs/skills-map.md) lists for it and use all of each that fits: the full `SKILL.md`, its references, its scripts and checkers, its data. Give each skill a concrete task and tell it to decide; never wait on a skill's own question or picker.
+**Skills in full.** At each step, load the skills [docs/skills-map.md](../../docs/skills-map.md) lists for it and use all of each that fits: the full `SKILL.md`, its references, its scripts and checkers, its data. Give each skill a concrete task and tell it to decide; never wait on a skill's own question or picker. The order of use, the one owner per job, the per-machine setup (`python` not `python3`, `CHROME_PATH`, `TOGETHER_API_KEY` unset) and the exact bypass words for each skill are in [skills-map.md](../../docs/skills-map.md). The category's own skill plan is at the end of its recipe in [category-recipes.md](../../docs/category-recipes.md).
 
 For a fully unattended run, start it under `/goal` as in [docs/autonomy.md](../../docs/autonomy.md).
 
 You are the lead. You run the team in [docs/agents.md](../../docs/agents.md) and follow its rules. If sub-agents are not available, do each agent's job yourself in the same order, reading its file in `agents/` as the instructions.
+
+## Live preview and updates (from the first minute)
+
+Before anything else, scaffold the Next.js app, put a one-line "building" page in it and start `next dev -p 3000` in the background. Tell the user: "Watch the site live at http://localhost:3000. It refreshes by itself as each part lands." Then keep the user informed at every step with one or two plain lines: what is done, what is running, what is next and roughly how many minutes are left. Say where to look:
+- **http://localhost:3000** for the site itself, on a laptop and on a phone (see [docs/browsers.md](../../docs/browsers.md#open-the-dev-site-on-a-phone)).
+- **`NEEDS.md`** for what is still missing from the client.
+- **`DESIGN.md`** for the direction, colours, fonts and the signature idea.
+- **`review/`** for the screenshots and scores of every review round.
+Never go silent for long and never stop just to give an update.
 
 ## 0. Intake (one message, then keep going)
 
@@ -23,7 +32,7 @@ Create `NEEDS.md` in the project at once, one row per item: item, why it is need
 
 ## 1. Research
 
-Spawn `business-researcher` with the business name and everything the user gave. It writes `research/brief.md`.
+Spawn `business-researcher` with the business name and everything the user gave. It writes `research/brief.md`, `research/voice-of-customer.md` and `PRODUCT.md` (impeccable needs it before any direction or detection command). For real estate with listings it starts the MLS paperwork on day one.
 
 While it runs: create the project (step 4 setup can start now) and save the user's assets.
 
@@ -52,10 +61,10 @@ Spawn `copywriter`. In the same turn, start the foundation yourself:
 
 - Next.js (App Router, TypeScript), Tailwind, shadcn/ui, Lenis, GSAP + ScrollTrigger + `@gsap/react`, Motion, React Hook Form + Zod, Iconify, all installed `@latest`. Three, R3F and drei only if the signature uses 3D.
 - Tokens in CSS variables generated from the `DESIGN.md` front matter: colours in `oklch()`, fonts, spacing, radius, easing, durations. Fonts self-hosted and listed in `fonts/LICENCES.md` ([docs/brand.md](../../docs/brand.md#font-loading)).
-- Root layout: `next/font`, background colour as the first CSS rule, Lenis synced with ScrollTrigger, Clarity and `track()` ([docs/analytics.md](../../docs/analytics.md)), nav and footer.
+- Root layout: `next/font`, background colour as the first CSS rule, the Lenis to `gsap.ticker` bridge and the single GSAP plugin module from [docs/motion.md](../../docs/motion.md#the-lenis-bridge-app-router) (easing tokens named `--ease-entrance`, `--ease-ui`, `--ease-sheet`, `--ease-move`, never `--ease-out`), Clarity and `track()` ([docs/analytics.md](../../docs/analytics.md)), nav and footer.
 - Phone and browser defaults from [docs/browsers.md](../../docs/browsers.md#scaffold-defaults-every-site-from-the-first-commit), all of them, before the hero: `viewport` export with `viewportFit: "cover"` and `colorScheme`, `min-height: 100svh`, `ScrollTrigger.config({ ignoreMobileResize: true })`, Lenis with `syncTouch` off and no `normalizeScroll` by default, fixed UI through portals, `overflow: clip` (never on `html` or `body`), hover only inside `(hover: hover)`, 16px form fields, video `muted playsinline` with a poster, no transparent WebM, `@supports` gates for scroll-driven animations and View Transitions, `"browserslist": ["baseline widely available with downstream"]`, `@eslint/css` `use-baseline` and `eslint-plugin-compat`, `allowedDevOrigins` for phone testing.
 - Section markup for the checker: `data-section="name"` on every top-level section, `data-primary-cta` on the main action.
-- The hero, with its signature technique, to full quality, with its mobile version from [docs/responsive.md](../../docs/responsive.md) and the first-screen rules in [docs/viewport-fit.md](../../docs/viewport-fit.md#first-screen). It sets the language every section follows. Use the skills mapped to this step in [docs/skills-map.md](../../docs/skills-map.md): `motionsites-web-builder` techniques, the GSAP skills, `charles-ux-animation`, `charles-hero-effects` and `charles-liquid-glass` for living heroes ([docs/techniques.md](../../docs/techniques.md#living-hero-patterns)), the `threejs-*` skills for any 3D.
+- The hero, with its signature technique, to full quality, with its mobile version from [docs/responsive.md](../../docs/responsive.md) and the first-screen rules in [docs/viewport-fit.md](../../docs/viewport-fit.md#first-screen). It sets the language every section follows. Use the skills mapped to this step in [docs/skills-map.md](../../docs/skills-map.md): `motionsites-web-builder` techniques, the GSAP skills, `charles-ux-animation`, `charles-hero-effects` and `charles-liquid-glass` for living heroes ([docs/techniques.md](../../docs/techniques.md#living-hero-patterns)), the `threejs-*` skills for any 3D. One WebGL engine and one render loop per hero. Hero text done by about 1.5s; an effect ladder plays once per session. Check it with `impeccable first-viewport <url> --thesis "h1" --action "[data-primary-cta]"`.
 - `app/sitemap.ts`, `app/robots.ts`, `public/llms.txt`, metadata, Open Graph image, JSON-LD for the business type. `.env.example` with names only.
 
 When the copywriter returns, put its headline into the hero and check the hero at 390px and 1440px.
@@ -68,7 +77,7 @@ When they return: assemble the page, fix anything that does not match the hero, 
 
 ## 6. Review, in parallel
 
-Before every round, run `charles-unslop` then `charles-polish` on the whole site yourself and fix what they find (tell each to decide and continue). Then spawn `visual-reviewer` and `qa-auditor` in the same turn. Give them the project path and the round number only, not your opinion of the site.
+Before every round, run `node ~/.claude/skills/unslop-anything/scripts/record.js app components`, then `charles-unslop` ("just do it, no approval") if the site reads generic and `charles-polish` on the whole site, fixing what they find. Then `record.js --check`: exit 2 means a polish pass lost a link, field or handler, so restore it. Then spawn `visual-reviewer` and `qa-auditor` in the same turn. Give them the project path and the round number only, not your opinion of the site.
 
 In round one, spawn `growth-strategist` in the same turn too. Brief it with the project path, `research/brief.md`, `DESIGN.md` and whether the business runs ads or sells online. It follows [docs/strategy.md](../../docs/strategy.md): consent banner and bridge, Clarity with `consentv2`, `track()` fan-out, attribution on every lead, dual lead delivery, WhatsApp reference codes, `robots.ts` with the AI crawler policy, schema checks (no FAQ rich result promises, no self-serving review stars), legal pages from a data inventory. It never asks the user: missing access becomes `TODO(client):` and a row in `review/growth.md`. Read that file when it returns; QA checks its wiring in round two onward.
 

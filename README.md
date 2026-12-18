@@ -4,6 +4,9 @@ A working playbook for an AI coding agent (Claude Code, Cursor, Codex) to build 
 
 Open this repo (or copy its `skills/` and `docs/` into a project) and the agent reads the rules before it writes any code.
 
+
+**New here? Start with [GUIDE.md](GUIDE.md):** setup, starting a build, watching it live at localhost:3000, running it to the end with `/goal` and going live.
+
 ## What it gives you
 
 | Area | Where |
@@ -12,7 +15,7 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | The stack and which library does what | [docs/stack.md](docs/stack.md) |
 | The agent team and how it works together | [docs/agents.md](docs/agents.md) |
 | Business categories: what each kind of business gets | [docs/categories.md](docs/categories.md) |
-| Full design recipe for each of the 16 categories | [docs/category-recipes.md](docs/category-recipes.md) |
+| Full design recipe and skills plan for each of the 20 categories (real estate in depth: MLS, maps, tours, floor plans) | [docs/category-recipes.md](docs/category-recipes.md) |
 | Design directions, so each site looks different | [docs/design-directions.md](docs/design-directions.md) |
 | Craft: exact type, colour, spacing and motion values | [docs/craft.md](docs/craft.md) |
 | Brand: colour, fonts and logo drawn from the business, with a palette checker | [docs/brand.md](docs/brand.md) |
@@ -21,7 +24,7 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | Responsive: mobile versions of effects, no overflow | [docs/responsive.md](docs/responsive.md) |
 | Phones and browsers: support rules, iPhone and Android pitfalls with fixes, scaffold defaults, testing on a real phone | [docs/browsers.md](docs/browsers.md) |
 | Section fit: first screen, headings at the fold, pins, sticky bars, focal points, density per screen | [docs/viewport-fit.md](docs/viewport-fit.md) |
-| Skills map: every installed skill, the step and agent that uses it and the scripts to run | [docs/skills-map.md](docs/skills-map.md) |
+| Skills map: setup, order of use, one owner per job, the scripts to run and how to stop a skill from waiting | [docs/skills-map.md](docs/skills-map.md) |
 | Media: finding, checking and crediting assets | [docs/media.md](docs/media.md) |
 | References, reverse engineering and scraping the business's own data | [docs/references.md](docs/references.md) |
 | Motion rules (scroll, hover, page transitions) | [docs/motion.md](docs/motion.md) |
@@ -84,7 +87,7 @@ Start it with `/goal` so Claude keeps working until `review/PASS` exists. See [d
 ## Works best with
 
 - The MotionSites skill and MCP (see [docs/resources.md](docs/resources.md#motionsites-setup))
-- The skills in [docs/skills-map.md](docs/skills-map.md), each used in full: GSAP official skills, the `charles-*` skills, `hallmark` looks, genjutsu `cast`, `threejs-*`, `unslop-anything`, `frontend-design`, `design-taste-frontend`, `web-design-guidelines`
+- The skills in [docs/skills-map.md](docs/skills-map.md), each used in full: GSAP official skills, the `charles-*` skills, `hallmark` looks, genjutsu `cast` and `paint`, `threejs-*`, text-to-cad, `mls-bridge-integration`, `unslop-anything`, `impeccable`, `frontend-design`, `design-taste-frontend`, `web-design-guidelines`
 - A screenshot tool (Playwright) so the agent can see what it built
 
 ## Rule for this repo

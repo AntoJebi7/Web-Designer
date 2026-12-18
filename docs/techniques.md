@@ -15,8 +15,36 @@ A hero that reacts to the visitor is remembered. The subject is always this busi
 - **The camera walks round it.** As you scroll, the camera orbits the product (a real 3D model or a turntable photo sequence), stopping on the side that matters for each section.
 - **A parade.** The business's items (loaves, shoes, bottles, tools) cross the hero in a slow line and slow down under the cursor so one can be picked.
 - **A liquid reveal.** The product starts as a grey or outline version; a liquid edge follows the cursor or the scroll and reveals the full-colour product underneath.
+- **The loader becomes the hero** (details below).
+- **The subject steps in front of a giant word** (details below).
 
-Build with `charles-hero-effects`, `charles-liquid-glass`, the GSAP skills or the `threejs-*` skills ([skills-map.md](skills-map.md)). Keep it within the performance budget, pause it off screen and show the finished still under reduced motion.
+### Loader becomes the hero
+
+**What:** the loading screen and the hero are one scene, so there is no cut between them. While a real progress counter loads the first images, the business's cards (dishes, rooms, properties, projects, products) are dealt into a ring or a fan. When loading is done and the deal has finished, whichever comes later, the whole formation opens up into the hero: the ring grows until the visitor stands inside it, or the fan lifts into a slow wheel above the headline. The header and headline arrive while the cards are still settling, so steps overlap and never queue.
+
+**How:** plain CSS 3D transforms driven by two numbers from 0 to 1: formation (about 2.6s, linear, tied to real progress) and expansion (about 1.9s on `cubic-bezier(.5, 0, .15, 1)`). One pure function turns a card's angle and those two numbers into its transform; unit-test it. One animation loop for every card, hooked to `gsap.ticker`, writing only values that changed. Decode every cover image before the deal starts. Video only on the few cards facing the visitor, after the lift; each fades in on its `playing` event. Every card is a real link with a text label. Escape, Tab and a visible skip button end the entrance at once; under reduced motion both numbers jump to 1. No WebGL.
+
+**When to use it:** a business whose proof is many visual items: a portfolio, a menu, hotel rooms, a property list, a product range, past events, a wedding gallery. Not for clinics, law or any site where the visitor needs one fact fast. Redesign the card backs, counter and world (sky and clouds become the business's own setting) for the brand.
+
+**Phone version:** fewer cards, a smaller radius, no video until the visitor taps, a static first frame on low-power devices and the skip button always in reach.
+
+Study and numbers: [loader_hero_card_scenes.md](../research/notes/loader_hero_card_scenes.md).
+
+### Subject in front of a giant word
+
+**What:** a giant word (the business name or one strong word) sits behind the hero subject. As the video plays, the subject (a bottle, a dish being plated, a car arriving, a dancer, a bird) passes in front of the letters. It reads as layered 3D but uses no cut-out, alpha video or mask per frame.
+
+**How:** the word gets `mix-blend-mode: darken` and a colour clearly darker than the backdrop but lighter than the subject, so the browser keeps the darker pixel and the subject wins. On a dark backdrop with a lighter subject, use `lighten`. Fade only the bottom of the word with a `mask-image` gradient. On `loadeddata`, sample a clean corner of the video into a 1x1 canvas and set it as the page background token, so the page and the footage never show a seam (wrap in try and catch, fall back to the CSS value). The video is muted, inline and does not loop, so the last frame holds. The UI reveals once the subject has landed (a `timeupdate` time). It also reveals on `ended`, on `error` and after a 12s timeout, so the hero is never blank. Under reduced motion, seek to the last frame and show everything.
+
+**When to use it:** a business with one hero subject that moves against a calm, even background: perfume and beauty, a restaurant's signature dish, a car dealer, a dance or fitness studio, a nature lodge, a property seen at dawn. It needs a light even backdrop with a darker subject or the reverse; test the blend on a real screen, because a word too close to the backdrop vanishes. Make the clip from the business's own photo with image-to-video when possible ([media.md](media.md)).
+
+**Phone version:** a portrait crop of the video with its own focal point, a smaller word that still sits behind the subject, the same blend tested on the real backdrop colour and the poster frame as the fallback when autoplay is blocked.
+
+Study and numbers: [video_blend_hero.md](../research/notes/video_blend_hero.md).
+
+### Building living heroes
+
+Build with `charles-hero-effects`, `charles-liquid-glass`, the GSAP skills or the `threejs-*` skills ([skills-map.md](skills-map.md)). Keep it within the performance budget, pause it off screen and show the finished still under reduced motion. One WebGL engine and one render loop per hero ([motion.md](motion.md#one-smoother-one-loop-one-engine)).
 
 ## Product wheel
 

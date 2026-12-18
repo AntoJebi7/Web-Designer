@@ -44,26 +44,26 @@ Choose faces by the method in [brand.md](brand.md#2-type) (type brief, an object
 - **Hierarchy from a few measured steps, not new colours:** `text` and `text-muted` from the neutral ramp, each passing its contrast pair (body Lc 75, other text Lc 60). Opacity only for decoration; dividers at 10 to 20% of the foreground, input borders at 3:1.
 - **The page background matches the media's edge colour,** so heroes need no overlay and never flash.
 - **Near-blacks and off-whites tinted toward the brand hue:** dark surfaces at OKLCH lightness 0.14 to 0.20, papers at 0.97 to 0.99, chroma 0.004 to 0.02. Not pure black for large areas.
-- Define tokens in `oklch()` (`--fg: oklch(0.98 0.008 80)`). Transparency with `color-mix(in oklch, var(--fg) 60%, transparent)` or Tailwind v4 opacity modifiers. Gradients always `in oklch`. Theme the text selection colour.
+- Define tokens in `oklch()` (`--fg: oklch(0.98 0.008 80)`). Transparency with `color-mix(in oklch, var(--fg) 60%, transparent)` or Tailwind v4 opacity modifiers. Gradients always `in oklch shorter hue` (switch to `in oklab` only when the oklch path passes through an unwanted hue). Theme the text selection colour.
 - **Banned by default:** purple to indigo gradients, glow orbs, blobs, a radial gradient as "the visual", heavy drop shadows.
 
 ## Surfaces and components
 
-- **One material reused everywhere** (liquid glass or frosted): nav, chips, cards, secondary buttons.
+- **One material reused everywhere** (frosted, paper, ink, metal: whatever suits the business): nav, chips, cards, secondary buttons. Glass is one deliberate surface at most (a booking or search card over a photo hero), never a default on every element.
 - **Buttons are pills.** Primary solid and inverse (white on dark, black on light), 14px, weight 500, padding 10 to 12px by 20 to 32px. An arrow in a small contrasting circle that nudges 2px or turns -45deg on hover. Tech brands may use a crisp 6 to 7px radius instead.
 - **Consistent radii:** pills for actions, 20 to 40px for cards.
-- **Credibility micro-components:** announcement badge with an inner chip, three overlapping avatars with one line (only with real customers), 2 to 4 real stats, a logo strip at 40 to 50% opacity with edge fade.
+- **Credibility micro-components:** 2 to 4 real, sourced stats, a logo strip at 40 to 50% opacity with edge fade (real clients only), three overlapping avatars with one line (only with real customers who agreed). An announcement badge only when there is real news, never as a default kicker above the H1.
 - **Grain:** an SVG noise layer at 0.04 to 0.15 opacity on top, `pointer-events: none`. It ties video and UI together and kills banding.
 
 ## Motion values
 
-- **Entrance order:** nav, eyebrow, H1, sub, button, secondary strip. Steps 0.1 to 0.2s apart, all done by about 1.5s. Base move: opacity 0 to 1 and 20 to 30px rise, optional blur 10px to 0. Duration 0.6 to 1.1s.
-- **Easing:** entrances `cubic-bezier(0.22,1,0.36,1)`; state changes `cubic-bezier(0.4,0,0.2,1)`; spring pop `cubic-bezier(.34,1.56,.64,1)`; linear only for marquees.
+- **Entrance order:** nav, H1, sub line, button, secondary strip. No eyebrow by default: every reviewer skill flags a label above the heading as a generated-site tell. Add one only when it carries real information (a date, a place, a status) and write the reason in `DESIGN.md`. Steps 0.1 to 0.2s apart, all done by about 1.5s. Base move: opacity 0 to 1 and 20 to 30px rise, optional blur 10px to 0. Duration 0.6 to 1.1s.
+- **Easing:** the named tokens in [motion.md](motion.md#easing-tokens): `--ease-entrance` for entrances, `--ease-ui` for micro-interactions, `--ease-sheet` for sheets and drawers, `--ease-move` for on-screen moves, `ease` for hover colour, linear only for marquees. The old state-change curve `cubic-bezier(0.4,0,0.2,1)` is retired. The spring pop `cubic-bezier(.34,1.56,.64,1)` is for press feedback only, never entrances.
 - **One headline treatment per page:** per-word blur-in (100ms stagger), masked line rise, per-character slide (30ms), typewriter or scramble.
-- **Scroll reveals:** once, at 10 to 25% in view, 20 to 40px rise, 0.6 to 0.9s, 0.1s stagger.
+- **Scroll reveals only where motion means something:** a group entering, an image unmasking, a stat band. Once, at 10 to 25% in view, 20 to 40px rise, 0.6 to 0.9s, 60 to 80ms stagger capped after six items. Plain text sections simply appear.
 - **Hovers stay small:** scale up to 1.05, 150 to 300ms, `:active` scale 0.97.
 - **Not animated:** backgrounds, decorative layers, pulsing blobs, shimmer on headlines. The media is the ambient motion.
-- **Fail safe:** the rest state is visible. If JavaScript fails, nothing stays at opacity 0.
+- **Fail safe:** the rest state is visible. Hidden start states are set from JavaScript (`gsap.from` or `autoAlpha` inside `useGSAP`, or CSS scoped under a `.js` class), never `opacity: 0` in static CSS. If JavaScript fails, nothing stays invisible.
 
 ## Copy shape
 

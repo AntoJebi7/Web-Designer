@@ -22,7 +22,7 @@ Layout, alignment and usability rules. Read with [design-directions.md](design-d
 - **12-column grid** on desktop, 4 on mobile. Content snaps to columns. Nothing floats at an arbitrary offset.
 - **One left edge.** Headings, body text, buttons and images in a section share the same starting line unless the design breaks it on purpose.
 - **Centre alignment only for short blocks** (a hero line, a closing CTA). Paragraphs longer than two lines are left aligned.
-- **Line length** 45 to 75 characters for body text (`max-w-prose` or `max-w-[65ch]`), never over 80. Words per section and gaps follow [density.md](density.md).
+- **Line length** 45 to 75 characters for body text, never over 80. `max-w-prose` holds 80 or more characters in most faces, so do not use it: count the real characters per line and set `max-w-[65ch]` or `max-w-lg` (512px) to land in range. Words per section and gaps follow [density.md](density.md).
 - **Vertical rhythm**: one spacing scale (4 or 8 based). Section padding uses the same 2 or 3 values across the site, larger on desktop.
 - **Optical alignment**: align icons and text by their visual centre. Pull large quotes and display type slightly into the margin when it looks off.
 - **Consistent cards**: same radius, padding, shadow and image ratio in a row. Equal heights in a grid row.
