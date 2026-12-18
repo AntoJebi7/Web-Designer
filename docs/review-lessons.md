@@ -40,6 +40,7 @@ Corrections an owner made while watching a full build live (December 2026). Each
 - **Phones get no pinned clip scenes.** A pinned, scrubbed sequence felt broken on a phone. Phones get the cards stacked, each revealing once as it scrolls in.
 - **The phone menu is a full screen, not a dropdown.** A small panel over the hero looked cramped. Use a full-screen brand-colour sheet with large links, the main button and the contact details. Stop the page behind it from scrolling.
 - **Hand-offs must not repaint.** A giant shape redrawn every frame stuttered during the dive into the hero. Draw it once and scale the layer. Decode every image before it appears.
+- **Scroll cameras stay calm.** Panning, tilting and zooming toward each highlight made a sheet look like it zigzagged and shook. Keep a scroll camera to a slight zoom. Never animate a flickering grain or a wobble filter on moving content. Bring the next card in with a straight slide and fade.
 - **No orphans.** Paragraphs use `text-wrap: balance` (short) or `pretty`; keep compound words like "one-on-one" together.
 ## Forms
 
