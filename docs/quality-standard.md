@@ -5,7 +5,7 @@ A site ships only when every line here passes. This is the "consistent quality" 
 ## 1. First impression (wow factor)
 
 - The hero says what the business does and for whom in one line, with a clear primary action.
-- The hero has one signature moment: a scroll-driven reveal, a 3D or WebGL scene, an interactive gradient, a kinetic headline or a strong image treatment. One, done well, not five.
+- The hero has a lead signature moment: a scroll-driven reveal, a 3D or WebGL scene, an interactive gradient, a kinetic headline or a strong image treatment. More effects are welcome when they serve the idea and are choreographed; never several fighting for attention at once.
 - Type is confident: a display size of at least 56px on desktop, tight tracking on headings, a deliberate font pairing.
 - Real photography or custom visuals. Stock photos only if heavily art-directed.
 - Something rewards scrolling at least every two sections (a pinned sequence, a counter, a reveal, a horizontal strip).
@@ -125,3 +125,21 @@ Before building, the design director answers in `DESIGN.md`:
 4. **The share test.** What exactly would a visitor screenshot and send to a friend?
 
 The visual reviewer scores originality as part of "Signature". Copying a library effect unchanged caps that score at 5.
+
+## Zero defects
+
+The finish line. Every item must hold at every size, in every browser, before `review/PASS` is written.
+
+| Area | Pass mark | How it is checked |
+|---|---|---|
+| Console | Zero errors and zero React hydration warnings on every page | `scripts/check-layout.mjs` (collects console and page errors) |
+| Network | Zero failed requests (4xx or 5xx) and no mixed content | `scripts/check-layout.mjs` |
+| Layout | Zero overflow, cut-off text, edge-touching text, tiny text or small tap targets at 11 sizes | `scripts/check-layout.mjs` |
+| Layout shift | CLS under 0.05 while loading and scrolling (stricter than Google's 0.1) | `scripts/check-layout.mjs` |
+| Smoothness | No frame over 100ms while scrolling the whole page; animations hold 60fps on desktop | `scripts/check-layout.mjs` (long animation frames) and a Chrome DevTools MCP performance trace |
+| Slow phone | Lighthouse mobile 90+ with 4x CPU slowdown; INP under 200ms; LCP under 2.5s | Unlighthouse or Chrome DevTools MCP `lighthouse_audit` |
+| Browsers | Same look and behaviour in Chromium, Firefox and WebKit (Safari) | `scripts/check-layout.mjs --all-browsers` |
+| Navigation | No leaked animations or WebGL contexts after moving between pages; back and forward work | Manual check by the QA auditor with Chrome DevTools MCP memory snapshot |
+| Fallbacks | Reduced motion, no JavaScript and failed media all leave a complete, readable page | QA auditor |
+| Forms | Every path: valid, invalid, server error, success, double submit | QA auditor |
+

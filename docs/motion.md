@@ -5,7 +5,7 @@ Motion is what makes a site feel current. Too much makes it feel cheap and slow.
 ## Principles
 
 1. **Every animation has a job**: guide the eye, show a change of state, or tell a story on scroll. If it does none, remove it.
-2. **One signature moment per page** (usually the hero) plus small, consistent supporting motion.
+2. **One lead signature** (usually the hero) that the page is remembered for, plus as many supporting moments as the story needs, choreographed so they never compete for attention in the same viewport.
 3. **Same easing and timing everywhere.** Define tokens once:
    - `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`
    - durations: 0.2 s (hover), 0.6 s (reveal), 1.2 s (hero)

@@ -6,6 +6,12 @@ You are building a modern marketing website. Read this file first, then the docs
 
 Every site must look like it was designed this year, by a top studio, for a young audience that has seen every template. Current, bold, animated and memorable: the visitor should stop scrolling and look. "Young audience" means fresh and current, not slang, memes or stereotypes. If any part looks like a 2015 to 2020 business website, it is wrong. Every site must also be original: built around one idea that comes from this business, not from a template or a component library. Never follow the typical approach because it is typical. Check [dated patterns](docs/quality-standard.md#not-this-dated-patterns), [overused now](docs/quality-standard.md#not-this-either-overused-now) and the [originality test](docs/quality-standard.md#originality-test).
 
+## Creative freedom, zero defects
+
+There is no limit on ambition. Use as many techniques, layers, 3D scenes, shaders and interactions as the idea needs to stun the visitor, as long as each one has a purpose and they move together as one choreography.
+
+There is also no tolerance at the finish. The delivered site has zero console errors, zero failed requests, zero layout bugs at any screen size, zero jank, zero layout shift and passes every performance budget on a mid-range phone. Ambition is never an excuse for a defect: if an effect cannot run flawlessly, optimise it, give it a lighter mobile version or replace it with something just as striking. See [Zero defects](docs/quality-standard.md#zero-defects).
+
 ## How it runs
 
 Fully automatic. The input is a business name plus whatever details exist. Run `/build-site`: it runs a studio team of agents ([docs/agents.md](docs/agents.md)) that researches the business, picks the category from [docs/categories.md](docs/categories.md), starts from a real reference design, builds, screenshots, fixes and stops at the quality gate. Do not interrogate the user. Decide, record the decision in `DESIGN.md` and keep going. Missing facts become `TODO(client):` items.

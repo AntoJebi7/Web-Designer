@@ -4,16 +4,22 @@
 // Scrolls every page top to bottom at each width so scroll animations have run,
 // then takes a full-page screenshot.
 //
-// Usage: node scripts/check-layout.mjs <base-url> [path ...]
+// Also collects console errors, page errors, failed requests, layout shift (CLS)
+// and long animation frames (jank) while scrolling.
+//
+// Usage: node scripts/check-layout.mjs <base-url> [path ...] [--all-browsers]
 //   node scripts/check-layout.mjs http://localhost:3000 / /services /contact
+//   --all-browsers also runs Firefox and WebKit (Safari) at 390 and 1440 wide
 // Needs: npm i -D playwright && npx playwright install chromium
 // Output: review/layout/report.md and review/layout/<page>-<width>.png
 // Exit code 1 when a problem is found.
 
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const [base, ...paths] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const allBrowsers = args.includes("--all-browsers");
+const [base, ...paths] = args.filter((a) => !a.startsWith("--"));
 if (!base) {
   console.log("Usage: node scripts/check-layout.mjs <base-url> [path ...]");
   process.exit(2);
@@ -27,15 +33,39 @@ const viewports = [
 const outDir = "review/layout";
 mkdirSync(outDir, { recursive: true });
 
-const browser = await chromium.launch();
+const runs = [["chromium", chromium, viewports]];
+if (allBrowsers) {
+  runs.push(["firefox", firefox, [[390, 844], [1440, 900]]]);
+  runs.push(["webkit", webkit, [[390, 844], [1440, 900]]]);
+}
 const lines = ["# Layout check", "", `Base: ${base}`, ""];
 let problems = 0;
 
+for (const [browserName, engine, sizes] of runs) {
+const browser = await engine.launch();
 for (const path of pages) {
-  for (const [width, height] of viewports) {
+  for (const [width, height] of sizes) {
     const touch = width < 1024;
-    const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch && width < height });
+    const context = await browser.newContext({
+      viewport: { width, height },
+      hasTouch: touch,
+      ...(browserName === "firefox" ? {} : { isMobile: touch && width < height }),
+    });
     const page = await context.newPage();
+    const runtime = [];
+    page.on("console", (m) => { if (m.type() === "error" || /hydrat/i.test(m.text())) runtime.push(`Console ${m.type()}: ${m.text().slice(0, 160)}`); });
+    page.on("pageerror", (e) => runtime.push(`Page error: ${String(e.message).slice(0, 160)}`));
+    page.on("response", (r) => { if (r.status() >= 400) runtime.push(`Failed request ${r.status()}: ${r.url().slice(0, 120)}`); });
+    page.on("requestfailed", (r) => { if (!/ERR_ABORTED|NS_BINDING_ABORTED/.test(r.failure()?.errorText || "")) runtime.push(`Request failed: ${r.url().slice(0, 120)} (${r.failure()?.errorText})`); });
+    await page.addInitScript(() => {
+      window.__cls = 0; window.__longFrames = [];
+      try {
+        new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true });
+      } catch {}
+      try {
+        new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.duration > 100) window.__longFrames.push(Math.round(e.duration)); }).observe({ type: "long-animation-frame", buffered: true });
+      } catch {}
+    });
     await page.goto(new URL(path, base).href, { waitUntil: "networkidle" });
 
     // Scroll through so lazy content and scroll-triggered animations settle.
@@ -120,17 +150,21 @@ for (const path of pages) {
           }
         }
       }
+      if (window.__cls > 0.05) issues.push(`Layout shift CLS ${window.__cls.toFixed(3)} (pass mark under 0.05)`);
+      if (window.__longFrames.length) issues.push(`Jank: ${window.__longFrames.length} frame(s) over 100ms while scrolling (longest ${Math.max(...window.__longFrames)}ms)`);
       return [...new Set(issues)];
     }, { touch });
+    found.push(...new Set(runtime));
 
-    const name = `${path === "/" ? "home" : path.replace(/\W+/g, "-").replace(/^-|-$/g, "")}-${width}x${height}`;
+    const name = `${browserName}-${path === "/" ? "home" : path.replace(/\W+/g, "-").replace(/^-|-$/g, "")}-${width}x${height}`;
     await page.screenshot({ path: `${outDir}/${name}.png`, fullPage: true });
-    lines.push(`## ${path} at ${width}x${height}`, "", found.length ? found.map((f) => `- ${f}`).join("\n") : "- No problems found", "", `Screenshot: ${outDir}/${name}.png`, "");
+    lines.push(`## ${browserName}: ${path} at ${width}x${height}`, "", found.length ? found.map((f) => `- ${f}`).join("\n") : "- No problems found", "", `Screenshot: ${outDir}/${name}.png`, "");
     problems += found.length;
     await context.close();
   }
 }
 await browser.close();
+}
 
 lines.splice(3, 0, `Problems: ${problems}`, "");
 writeFileSync(`${outDir}/report.md`, lines.join("\n"));

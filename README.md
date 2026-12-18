@@ -26,6 +26,8 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | SEO and GEO (being cited by AI answers) | [docs/seo-geo.md](docs/seo-geo.md) |
 | Security basics for public sites | [docs/security.md](docs/security.md) |
 | Outside resources worth using | [docs/resources.md](docs/resources.md) |
+| Running unattended until done | [docs/autonomy.md](docs/autonomy.md) |
+| The research behind all of this | [research/](research/README.md) |
 
 ## Skills (Claude Code)
 
