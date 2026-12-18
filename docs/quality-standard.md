@@ -143,3 +143,32 @@ The finish line. Every item must hold at every size, in every browser, before `r
 | Fallbacks | Reduced motion, no JavaScript and failed media all leave a complete, readable page | QA auditor |
 | Forms | Every path: valid, invalid, server error, success, double submit | QA auditor |
 
+## The AI slop gate
+
+A visitor who has seen a hundred AI-built sites must not recognise ours as one. Each tell below is a **blocking defect**: one visible tell fails the visual review, whatever the scores.
+
+**Looks AI-made:**
+- Purple to blue (or teal to pink) gradient backgrounds, glow blobs, aurora meshes behind a centred headline.
+- Centred hero, two buttons, a grid of three or six identical cards with an icon on top.
+- Glass cards everywhere, a gradient border on every box, the same soft shadow on everything.
+- Default font with no decisions: Inter, Roboto, Poppins or system sans used at default sizes, weights and tracking.
+- One default icon set dropped in as is; emoji as decoration; sparkle icons for "AI".
+- Stock or generated images that could belong to any company: handshakes, laptops, smiling teams, abstract 3D shapes, people with wrong hands or melted text.
+- Every section the same height, same padding, same fade-up animation.
+- Fake numbers and fake proof: "10,000+ happy customers", invented testimonials, logo walls of companies who are not clients.
+
+**Sounds AI-written:** the slop words and sentence patterns caught by `scripts/check-copy.sh`, headlines that could sell anything ("Elevate your experience"), three-item lists in every paragraph, every heading a question.
+
+**Looks vibe-coded:**
+- Library components with their default look (shadcn defaults, untouched Aceternity or Magic UI effects).
+- Uneven spacing and radii, misaligned edges, text touching edges, overflow on phones.
+- Unstyled states: default focus rings, no hover, no loading or error state, a form that only shows a browser alert.
+- Layout jumps while loading, fonts swapping late, janky or stuttering animation, console errors.
+- Placeholder content left in: lorem ipsum, "Your Company", example.com, broken links, `#` buttons.
+- Desktop design squeezed onto a phone instead of a phone design.
+- Dark mode by default for no reason, neon on black.
+
+**The test:** cover the logo and ask "could this page belong to any other business in this category?" and "would a design studio have shipped this?" If the first answer is yes or the second is no, it fails.
+
+Reviewers load the `antislop`, `antislop-ui`, `antislop-copywriting` and `design-taste-frontend` skills if installed. They also run SlopScan on the deployed preview when available.
+

@@ -20,17 +20,18 @@ Fully automatic. The input is a business name plus whatever details exist. Run `
 
 1. **Pass the quality standard.** Every site meets [docs/quality-standard.md](docs/quality-standard.md). If a check fails, fix it before calling the work done.
 2. **One design direction per site.** Pick it from [docs/design-directions.md](docs/design-directions.md) before any code. Write the choice at the top of the project's `DESIGN.md`. Never mix directions.
-3. **No generic output.** No centred hero with a gradient blob and three feature cards. No stock "Welcome to our website". No lorem ipsum. If a section could belong to any company, rewrite it.
-4. **Build section by section.** Plan the section list, build one, check it in the browser at mobile and desktop width, then move to the next.
-5. **Motion with purpose.** Follow [docs/motion.md](docs/motion.md) and the exact values in [docs/craft.md](docs/craft.md). Respect `prefers-reduced-motion`. Animate `transform` and `opacity` only.
-6. **Real content only.** Use the client's real services, city, prices and questions. Never invent reviews, awards, stats, clients or team members. Mark missing facts as `TODO(client):`.
-7. **Track what matters.** Every primary button and form step fires a Clarity event as in [docs/analytics.md](docs/analytics.md).
-8. **Findable by search and AI.** Ship the SEO and GEO checklist in [docs/seo-geo.md](docs/seo-geo.md) with the first deploy, not later.
-9. **Aligned and usable.** Follow [docs/ui-ux.md](docs/ui-ux.md): one container, one grid, one left edge, one spacing scale.
-10. **Human copy.** Follow [docs/content.md](docs/content.md): no comma before "and", no long dashes, no AI slop words. Run `scripts/check-copy.sh`.
-11. **3D only with purpose** and within the budget in [docs/3d.md](docs/3d.md).
-12. **Latest and tailored.** Every package at its latest stable version, checked against current docs before use. Nothing left at its default look: icons, components and library effects are chosen and restyled for this business. See [docs/stack.md](docs/stack.md#latest-and-tailored).
-13. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
+3. **Never looks AI-made or vibe-coded.** One visible tell from the list in [docs/quality-standard.md](docs/quality-standard.md#the-ai-slop-gate) fails the site, however good the rest is.
+4. **No generic output.** No centred hero with a gradient blob and three feature cards. No stock "Welcome to our website". No lorem ipsum. If a section could belong to any company, rewrite it.
+5. **Build section by section.** Plan the section list, build one, check it in the browser at mobile and desktop width, then move to the next.
+6. **Motion with purpose.** Follow [docs/motion.md](docs/motion.md) and the exact values in [docs/craft.md](docs/craft.md). Respect `prefers-reduced-motion`. Animate `transform` and `opacity` only.
+7. **Real content only.** Use the client's real services, city, prices and questions. Never invent reviews, awards, stats, clients or team members. Mark missing facts as `TODO(client):`.
+8. **Track what matters.** Every primary button and form step fires a Clarity event as in [docs/analytics.md](docs/analytics.md).
+9. **Findable by search and AI.** Ship the SEO and GEO checklist in [docs/seo-geo.md](docs/seo-geo.md) with the first deploy, not later.
+10. **Aligned and usable.** Follow [docs/ui-ux.md](docs/ui-ux.md): one container, one grid, one left edge, one spacing scale.
+11. **Human copy.** Follow [docs/content.md](docs/content.md): no comma before "and", no long dashes, no AI slop words. Run `scripts/check-copy.sh`.
+12. **3D only with purpose** and within the budget in [docs/3d.md](docs/3d.md).
+13. **Latest and tailored.** Every package at its latest stable version, checked against current docs before use. Nothing left at its default look: icons, components and library effects are chosen and restyled for this business. See [docs/stack.md](docs/stack.md#latest-and-tailored).
+14. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
 
 ## Default stack
 
