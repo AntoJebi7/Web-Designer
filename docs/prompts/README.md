@@ -11,6 +11,7 @@ Reusable briefs for signature heroes, written in our own words from studied tech
 | [scroll-objects-docking.md](scroll-objects-docking.md) | Real 3D products fly by scroll into a container that docks on the call to action, then load into a giant brand letter; a cursor-scattered text field behind | Physical products or kits: perfume, coffee, records, watches, gadgets, recovery kits, packaged food |
 | [studio-editorial-motion-kit.md](studio-editorial-motion-kit.md) | A photo stack collapses into a framed card while a giant wordmark rises; scroll word fades, difference-blend titles, sticky image swap, roll buttons | Photo-led businesses: studios, agencies, salons, fashion, gyms, architects |
 | [photo-deck-marquee.md](photo-deck-marquee.md) | A tilted stack of photo cards shuffles in front of a giant word that slides sideways and reacts to scroll speed | Photo-led businesses, as a hero or a bold mid-page section |
+| [paper-explainer.md](paper-explainer.md) | The page plays like a paper explainer video: chapter cards tear away, a highlighter swipes key lines, a marker circle draws around numbers and a camera pushes in, all driven by scroll | Explaining something: a treatment, a process, a history, a case study, pricing logic |
 
 ## Rules for every prompt here
 
