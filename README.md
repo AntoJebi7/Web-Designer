@@ -12,6 +12,7 @@ Open this repo (or copy its `skills/` and `docs/` into a project) and the agent 
 | The stack and which library does what | [docs/stack.md](docs/stack.md) |
 | The agent team and how it works together | [docs/agents.md](docs/agents.md) |
 | Business categories: what each kind of business gets | [docs/categories.md](docs/categories.md) |
+| Full design recipe for each of the 16 categories | [docs/category-recipes.md](docs/category-recipes.md) |
 | Design directions, so each site looks different | [docs/design-directions.md](docs/design-directions.md) |
 | Craft: exact type, colour, spacing and motion values | [docs/craft.md](docs/craft.md) |
 | Signature techniques with code (product wheel and more) | [docs/techniques.md](docs/techniques.md) |
