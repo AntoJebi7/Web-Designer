@@ -74,6 +74,7 @@ To make a build keep going until the site really passes, start it under `/goal`:
 - **Let agents read.** The lead hands research, direction, copy, sections and review to agents in `agents/`. Their file dumps stay out of the main conversation, so it lasts longer.
 - **Point, do not paste.** Give links and file paths, not long pasted text. The build reads them itself.
 - **Long builds survive compaction.** Every decision is written to `DESIGN.md`, `NEEDS.md` and `review/`, so a summarised session picks up where it left off.
+- **Spend tokens with care.** Run one heavy build agent at a time unless the work is truly independent. Resume a stopped agent instead of starting a new one. No critic agents inside builder agents: critique inline. Two screenshot sizes per review round (1440x900 and 390x844), the full 13-size check only at the gate. Agents report in under 15 lines. Optional variants wait until the main build passes.
 - **Load skills by step.** The build loads only the skills mapped to the current step ([docs/skills-map.md](docs/skills-map.md#order-of-use-in-a-build)), and each one fully.
 
 ## 7. Review the result
