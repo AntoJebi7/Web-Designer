@@ -98,6 +98,10 @@ A new skill is only useful when it is wired in deeply:
 3. Add it to [docs/skills-map.md](docs/skills-map.md) at the exact build step with the commands. Add it to each category recipe where it fits ([docs/category-recipes.md](docs/category-recipes.md)).
 4. Free prompts or examples that pass our bar go in `references/private/`. Anything below our bar is dropped.
 
+## 9b. Share a prompt you like
+
+Paste any animation or section prompt into the chat. The build does two things with it: it saves the original privately in `references/private/prompts/` and adds our own template to [docs/prompts/](docs/prompts/README.md), then it adapts the idea into the site being built, changed enough to be ours.
+
 ## 10. Troubleshooting
 
 | Problem | Fix |
