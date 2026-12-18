@@ -30,6 +30,7 @@ report "Long dash (use a full stop, comma, colon or brackets)" -e $'\u2014|\u201
 report "Comma before 'and' (no serial comma)" -e ', and '
 report "Exclamation mark in copy" -e '[A-Za-z]![[:space:]"<]'
 report "AI slop word" -i -e '\b(elevate|unleash|unlock|empower|seamless(ly)?|cutting-edge|state-of-the-art|game-?changer|revolutioni[sz]e|next level|fast-paced world|digital age|look no further|delve|embark|tapestry|realm|testament|synergy|holistic|one-stop shop|world-class|best-in-class|next-generation|we pride ourselves|passionate about)\b'
+report "AI sentence pattern" -i -e "not just [^.]{1,40} but|it's not about [^.]{1,40} it's about|more than just|serves as a|stands as a|plays a (vital|key|crucial|pivotal) role|in the heart of|experts agree|studies show|the future looks bright"
 report "Placeholder text" -i -e 'lorem ipsum|your company name|placeholder'
 
 if [ $fail -eq 0 ]; then

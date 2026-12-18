@@ -10,7 +10,7 @@ Outside tools that help. Read any third-party skill's files before installing it
 | GetLayers (getlayers.ai) | Copy-as-prompt cinematic templates, 3D scenes, interactive gradients, sections and backgrounds; templates ship as Next.js with a Claude Code setup | Check the licence for client work and the pricing |
 | Aceternity UI, Magic UI | Copy-paste animated React components | Restyle to the site's direction |
 | Spline | No-code 3D scenes to embed | Watch file size |
-| Awwwards, Godly, Land-book, Lapa Ninja | Reference sites to show the agent what "current" looks like | Use 2 or 3 references per brief |
+| Awwwards, Recent (recent.design, formerly Godly), Land-book, Lapa Ninja | Reference sites to show the agent what "current" looks like | Use 2 or 3 references per brief |
 
 ## MotionSites setup
 

@@ -16,7 +16,14 @@ Banned words and phrases. If one appears, rewrite the sentence:
 
 > elevate, unleash, unlock, empower, seamless, seamlessly, cutting-edge, state-of-the-art, game-changer, revolutionise, transform your, take it to the next level, in today's fast-paced world, in today's digital age, look no further, whether you're, dive into, delve, embark, journey, tapestry, realm, landscape (as a metaphor), testament, robust, leverage, synergy, holistic, bespoke solutions, tailored solutions, one-stop shop, world-class, best-in-class, next-generation, innovative solutions, we pride ourselves, passionate about, it's not just X it's Y, more than just
 
-Patterns to avoid:
+Patterns to avoid. Word lists catch the old tells; current AI writing gives itself away through sentence shapes (see Wikipedia's "Signs of AI writing"):
+
+- "Not just X, but Y", "not X, but Y", "it's not about X, it's about Y" and "more than just".
+- Groups of three used by reflex: three adjectives, three short sentences, three bullet points every time.
+- Avoiding plain "is" and "are": "serves as", "stands as", "boasts", "features" instead of saying what a thing is.
+- Inflating importance: "plays a vital role", "a key part of", "a lasting legacy", "in the heart of".
+- Vague authority: "experts agree", "studies show", "many customers say" with no source.
+- Closing with a vague future: "as the industry evolves", "the future looks bright".
 
 - Three adjectives in a row ("fast, reliable and secure") used as filler.
 - Every paragraph opening with a question.
