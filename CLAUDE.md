@@ -45,6 +45,7 @@ Fully automatic. The input is a business name plus whatever details exist. Run `
 21. **Never a shortcut.** No section is ever hand-built in a hurry to "show something" while skipping the mapped skills, the `DESIGN.md` plan or the review loop. If time is short, say so and keep the quality.
 22. **Build in public, live.** Start the dev server on `http://localhost:3000` at the very start of a build with a "building" page and tell the user the address. Every section lands there as it is built. Post a short update at every step: what is done, what is running, what is next and roughly how many minutes are left. See [GUIDE.md](GUIDE.md#watch-a-build-live).
 23. **Learn from past reviews.** Before building a section and before showing work, check every item in [docs/review-lessons.md](docs/review-lessons.md). Each one is a correction an owner already made once.
+24. **Every site is one of a kind.** No two builds share a section recipe. Roll each section's direction with `scripts/roll-directions.mjs`, fit it to the business, and log the result in the private build ledger so the next site starts differently ([docs/uniqueness.md](docs/uniqueness.md)).
 
 ## Default stack
 

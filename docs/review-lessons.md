@@ -5,6 +5,7 @@ Corrections an owner made while watching a full build live (December 2026). Each
 ## Originality
 
 - **Never an exact copy.** When the owner shares a reference, a prompt or a screenshot, keep the craft and replace the idea, layout details, shapes and words. Reviewers said "looks like an exact copy" three times before a version felt distinct. Ask: would someone who saw the reference recognise it? If yes, change more.
+- **Never the same site twice.** The owner asked that each site built with this playbook start and move differently from the last one. Roll and log directions per [uniqueness.md](uniqueness.md).
 - **Shared prompts follow one workflow:** save the original privately, write our own template in [prompts/](prompts/README.md), then adapt it into the current site with a note in `DESIGN.md`.
 
 ## The opening
