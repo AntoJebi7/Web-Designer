@@ -1,4 +1,4 @@
-# Web Developer Brain
+# Web Designer Brain
 
 A working playbook for an AI coding agent (Claude Code, Cursor, Codex) to build modern marketing websites that look current, load fast, get found by search and AI engines yet still come out different every time.
 
