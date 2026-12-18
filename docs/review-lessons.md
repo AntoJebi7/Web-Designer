@@ -44,6 +44,10 @@ Corrections an owner made while watching a full build live (December 2026). Each
 ## Phones
 
 - **Phones get their own motion plan** ([ui-ux.md](ui-ux.md#responsive)): fewer pinned scenes, taps instead of drag and hover, shorter pins, one video. Not every desktop animation belongs on a phone.
+- **Test at 320, not only 360 and 390.** Big display lines that fit at 390 ran off the screen at 320. Scan every section at 320 and 360 for any text box whose edge leaves the screen (`scripts/check-layout.mjs` style check), not only for sideways scroll: `overflow-x: clip` hides the scrollbar but not the cut text.
+- **Moving display lines must fit on phones.** A title that slides across the screen on desktop wraps inside the screen on phones and only drifts a little.
+- **Switching sizes must never break the page.** Scroll scenes are measured for the width they start at. If the width changes while the entrance plays, end the entrance. If the width crosses between phone, tablet and desktop, rebuild the page at the same section without the entrance. Test it: load at 1440, scroll to the middle, shrink to 320; the page must look right.
+- **Ask for a hard reload before judging.** The dev server swaps code without restarting the page, so a tab can keep old, broken state. Check in a fresh load before calling a fix done or a bug real.
 
 ## Pages beyond the home page
 
