@@ -57,6 +57,7 @@ No prompt template exists yet for forms, layout, type and colour or phone versio
 | Fog day-to-night swap | The building sinks into fog, the light changes, then it rises again in the new light | motionsites-web-builder, charles-hero-effects | WebGL2 | none yet | [luxury recipe](../docs/category-recipes.md#luxury-real-estate-villas-premium-interiors) |
 | Depth lineup carousel | Items stand in a line that recedes into haze; drag walks the line forward | motionsites-web-builder, gestures | CSS 3D | none yet | [luxury recipe](../docs/category-recipes.md#luxury-real-estate-villas-premium-interiors) |
 | Shaped-window curtain opening | A full curtain colour opens through an arch or doorway built from layered CSS masks, widens and dives off the top while the hero scales into place on the same frames | animate, gsap-timeline, frontend-design | GSAP, CustomEase, CSS masks | [film-reel-sections.md](../docs/prompts/film-reel-sections.md) | [film reel prompt](../docs/prompts/film-reel-sections.md) |
+| Pen-drawn wordmark dive | The logo draws itself as a live stroke, fills from the bottom, cards deal into a fan, then the camera dives through a letter into the hero while the cards land in their rail | cast, gsap-timeline, gsap-performance | GSAP, SVG | film-reel-sections | [motion.md](../docs/motion.md) |
 
 ## Scroll scenes
 
@@ -109,6 +110,9 @@ No prompt template exists yet for forms, layout, type and colour or phone versio
 | Curtain lens | Two halves open with polygon clip-paths, the frame scales and the next section rises to meet it | gsap-scrolltrigger, animate | GSAP ScrollTrigger, CSS sticky | [film-reel-sections.md](../docs/prompts/film-reel-sections.md) | [film reel prompt](../docs/prompts/film-reel-sections.md) |
 | Page closes into a card | The whole page clips inward into a card while the footer scales up behind it | gsap-scrolltrigger, animate | GSAP ScrollTrigger, CSS sticky | [film-reel-sections.md](../docs/prompts/film-reel-sections.md) | [film reel prompt](../docs/prompts/film-reel-sections.md) |
 | Velocity corner mark | A round mark that always spins, faster or reversed with scroll speed, plus a progress counter and draggable rail | gsap-scrolltrigger, animate | GSAP ScrollTrigger, CSS sticky | [film-reel-sections.md](../docs/prompts/film-reel-sections.md) | [film reel prompt](../docs/prompts/film-reel-sections.md) |
+| Paper explainer chapters | Torn band tears away, highlighter swipes, a marker circle draws round the key number, a sticky note lands; the sheet ends straight and readable | animate, gsap-scrolltrigger | GSAP, CSS sticky | paper-explainer | [motion.md](../docs/motion.md) |
+| Sideways film strip with word spread | Photos run sideways as you scroll; title words spread apart mid-scroll and rest as one line; the last card ends fully in view; phones get a swipe rail | gsap-scrolltrigger, gsap-performance | GSAP containerAnimation | film-reel-sections | [motion.md](../docs/motion.md) |
+| Closing triptych | A full-screen clip sequence ends by returning as three numbered photo panels under the line and the button | gsap-timeline | GSAP | none | [motion.md](../docs/motion.md) |
 
 ## Section entrances
 
