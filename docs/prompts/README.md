@@ -1,0 +1,22 @@
+# Hero prompt library
+
+Reusable briefs for signature heroes, written in our own words from studied techniques. Each one is a template: fill the slots in `{braces}` from the project's `DESIGN.md`, then give it to the hero builder with the skills from [skills-map.md](../skills-map.md#motion-and-heroes).
+
+| Prompt | What the visitor sees | Best for |
+|---|---|---|
+| [ring-loader-carousel.md](ring-loader-carousel.md) | Cards dealt into a small tilted ring while a real counter loads, then the ring grows and the camera moves inside it: a full-screen carousel | Many visual items: portfolios, rooms, properties, dishes, products, classes, past events |
+| [deck-wheel.md](deck-wheel.md) | A deck flies up face down, flips into a fan, then lifts into a slowly turning wheel rising out of a front band | Collections with a playful or premium feel: menus, collections, programmes, venues |
+| [subject-giant-word.md](subject-giant-word.md) | A video subject passes in front of a giant word by blend mode, then the page reveals itself around it | One hero subject on a calm backdrop: a product, a dish, a vehicle, an athlete, a place at dawn |
+
+## Rules for every prompt here
+
+- **Adapt, never copy.** Change the counts, timings, world, card faces and copy to the business. The result must pass the "Seen it before" gate in [quality-standard.md](../quality-standard.md#seen-it-before-gate).
+- **Opening rules from [CLAUDE.md](../../CLAUDE.md) rule 20:** about 3 to 4.5 seconds, once per session, Escape, Tab and a skip button end it, reduced motion shows the final state.
+- **Real progress only.** Any counter reads assets that really loaded.
+- **Phones:** fewer cards, smaller radius, posters until the visitor interacts, a static fallback on low-power devices.
+- **Media:** the business's own photos and clips first; drafts are `DRAFT-REPLACE` in `media/CREDITS.md`.
+- **Check it:** frame-by-frame with `web-frames.mjs` and `frame-diff.mjs`, then the layout check at all 13 sizes.
+
+## Adding a prompt
+
+When a strong free prompt turns up, save the original in `references/private/prompts/` (git-ignored, never published). Write the template here in our own words with `{slots}`, add a row to the table above and a technique note in `research/notes/`.

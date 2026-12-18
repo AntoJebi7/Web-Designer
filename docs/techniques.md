@@ -6,6 +6,8 @@ More recipes: the `references/techniques/` folder of the MotionSites Web Builder
 
 ## Living hero patterns
 
+Ready-to-fill briefs for the strongest of these are in the [hero prompt library](prompts/README.md).
+
 A hero that reacts to the visitor is remembered. The subject is always this business's own product, mascot, tool or place, never an abstract blob. Pick one, build it to the motion values in [craft.md](craft.md) and give it a calm phone version ([responsive.md](responsive.md)).
 
 - **It watches you.** The product or mascot turns its head, eyes or label toward the cursor with a soft lag; on phones it follows device tilt or a slow idle loop.

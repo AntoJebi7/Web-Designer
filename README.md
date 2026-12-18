@@ -5,6 +5,8 @@ A working playbook for an AI coding agent (Claude Code, Cursor, Codex) to build 
 Open this repo (or copy its `skills/` and `docs/` into a project) and the agent reads the rules before it writes any code.
 
 
+**Hero prompt library:** [docs/prompts/](docs/prompts/README.md), reusable briefs for signature opening heroes.
+
 **New here? Start with [GUIDE.md](GUIDE.md):** setup, starting a build, watching it live at localhost:3000, running it to the end with `/goal` and going live.
 
 ## What it gives you
