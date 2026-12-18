@@ -146,6 +146,7 @@ Optional: the Google Fonts MCP (`claude mcp add google-fonts -- uvx google-fonts
 - Vercel Hobby: no commercial use, so no client sites on it.
 - Unicorn Studio free: badge and no commercial licence. Rive free: splash screen on exports.
 - Unsplash API: not for automated use. unDraw: no automated downloading.
+- Skipped (checked December 2026): Shipframe (getshipframe.com) makes App Store screenshots; we build marketing sites, not apps.
 - Fontshare: no subsetting, converting or committing font files to a public repo. Pangram Pangram and Off-Type free fonts: personal trials only. Every site keeps `fonts/LICENCES.md`.
 - Coolors: no palettes in automated builders or templates. `apca-w3`: do not ship a changed APCA in a public tool.
 - React Bits: use in client projects, never copy its source into this repo.

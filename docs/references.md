@@ -16,6 +16,7 @@ Award galleries readable by an agent (robots.txt allows these paths):
 | Curated | Firecrawl provider `curated-design` | Typed data with videos |
 | CrazyUI (crazyui.com) | Public previews only | 156 designs. Of its 34 motion pieces, 33 are paid (US$12 to US$25 a month or US$15 per 5) and one is free with an account. Use the public previews as idea references only; save any free item to `references/private/crazyui/` |
 | Obsydian (free prompts only) | Public previews at `obsydian.website/library?access=Free`; the prompt text needs a free account | Read the free prompts the user saved in `references/private/obsydian/`. Treat each like a MotionSites design: keep the craft, replace the idea, copy and media |
+| Oversight Supply (supply.madebyoversight.com, free items only) | 41 free section prompts, one free full template and 30 free React components (free account); the rest is paid from US$15 a month | Each item is licensed for one project, so copy a free prompt into the project and into `references/private/oversight/` with its URL; never publish it. Use the free sections as craft references and adapt them like any other prompt ([prompts/README.md](prompts/README.md)). Checked December 2026 |
 
 **Top five for "restaurant 3D", automatically:** take the category tag list, intersect it with the `webgl`, `3d` and `three-js` lists, rank by award level (Site of the Month, Site of the Day, Honorable Mention) and date, then open each live site with Playwright at 390px and 1440px to confirm it still works. Fill gaps from MotionSites, Curated and Codrops.
 
