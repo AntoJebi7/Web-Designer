@@ -44,6 +44,13 @@ Rules:
 | Resend (or the client's mail provider) | Lead notification email (free: 3,000 a month, 100 a day) |
 | Cloudflare Turnstile | Spam protection without puzzles (free, unlimited) |
 
+**Forms are short and tapped, never long.** Never put a wall of empty fields in front of a visitor.
+- Build every lead or question form as a step form: one question per screen, 3 to 5 steps, a progress bar and a step count.
+- Answers are selectable chips or cards wherever the options are known (what it's about, where, budget, timing, how to reply). A tap moves on by itself; Back and the answered chips go back to any step.
+- Ask only for what the business needs to reply. Ask for one way to reply: the visitor picks call, text or email. Only that one field appears. The name comes last.
+- Free text is optional ("Add a line") and short. Focus moves to the step's input; Enter continues; errors show on the step, in plain words.
+- Keep it accessible: radio semantics on the chips, a label per input, focus that moves to each new step.
+
 ## Measurement
 
 Microsoft Clarity (heatmaps, recordings, custom events) plus Search Console and Bing Webmaster Tools on every site. Google Analytics 4 next to Clarity for most businesses (channels, conversions, Google Ads); skip it only for tiny sites with no ads. Sites aimed at under 18s get no Clarity, only a cookieless counter such as Umami. A consent banner (vanilla-cookieconsent v3) with Google Consent Mode v2 and Clarity `consentv2` wherever EEA, UK or Swiss visitors can arrive; Indian sites need it from 13 May 2027 under the DPDP Rules. Details in [strategy.md](strategy.md). `web-vitals/attribution` reports which element made real visitors' INP, LCP or CLS slow. See [analytics.md](analytics.md).
@@ -59,6 +66,8 @@ Vercel's free Hobby plan is for personal, non-commercial use only. For client si
 Preview deploys for every change; production only after the quality gate. After launch, ping IndexNow so Bing and others index the pages fast.
 
 ## Latest and tailored
+
+**Top stack, researched every time:** the stack is always the current best, not just what worked last time. At the start of each project, research what leading studios and the npm ecosystem use now (weekly downloads, release activity, GitHub stars, docs quality) for each layer: framework, component system (shadcn/ui or its strongest current alternative), motion, smooth scroll, 3D, forms, icons, analytics. Keep a component-based architecture with a shared design-token layer. Record what was chosen and why in `DESIGN.md`. Swap a layer only when the replacement is clearly better and maintained.
 
 **Latest:**
 - Install with `@latest` (`npm i next@latest gsap@latest ...`) at project start. Never copy version numbers from old code or memory.

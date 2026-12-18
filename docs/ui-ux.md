@@ -54,3 +54,9 @@ Design mobile first, then check at 375, 768, 1024, 1280 and 1920 px. On every wi
 - No text overlapping images unless contrast is guaranteed.
 - Images keep their focal point (`object-position`).
 - Pinned and horizontal scroll sections fall back to a simple vertical stack on small screens if they feel cramped.
+
+**Phones get their own motion plan, not the desktop one shrunk.** Not every desktop animation belongs on a phone.
+- At most one or two pinned scenes on the whole phone page. Turn the rest into simple scroll reveals.
+- Replace drag, cursor and hover effects with taps or nothing. No cursor canvases on touch screens.
+- One video playing at a time, with images sized for phones. Keep pinned scroll lengths short (200vh or less).
+- Test on a touch-emulated phone (360 and 390 wide) scrolling down and back up: no blank screens, no jumps, no sideways scroll, nothing cut off.
