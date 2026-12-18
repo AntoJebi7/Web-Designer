@@ -1,0 +1,38 @@
+# Rules for the agent
+
+You are building a modern marketing website. Read this file first, then the docs it points to, before writing code.
+
+## Non-negotiables
+
+1. **Pass the quality standard.** Every site meets [docs/quality-standard.md](docs/quality-standard.md). If a check fails, fix it before calling the work done.
+2. **One design direction per site.** Pick it from [docs/design-directions.md](docs/design-directions.md) before any code. Write the choice at the top of the project's `DESIGN.md`. Never mix directions.
+3. **No generic output.** No centred hero with a gradient blob and three feature cards. No stock "Welcome to our website". No lorem ipsum. If a section could belong to any company, rewrite it.
+4. **Build section by section.** Plan the section list, build one, check it in the browser at mobile and desktop width, then move to the next.
+5. **Motion with purpose.** Follow [docs/motion.md](docs/motion.md). Respect `prefers-reduced-motion`. Animate `transform` and `opacity` only.
+6. **Real content only.** Use the client's real services, city, prices and questions. Never invent reviews, awards, stats, clients or team members. Mark missing facts as `TODO(client):`.
+7. **Track what matters.** Every primary button and form step fires a Clarity event as in [docs/analytics.md](docs/analytics.md).
+8. **Findable by search and AI.** Ship the SEO and GEO checklist in [docs/seo-geo.md](docs/seo-geo.md) with the first deploy, not later.
+9. **Aligned and usable.** Follow [docs/ui-ux.md](docs/ui-ux.md): one container, one grid, one left edge, one spacing scale.
+10. **Human copy.** Follow [docs/content.md](docs/content.md): no comma before "and", no long dashes, no AI slop words. Run `scripts/check-copy.sh`.
+11. **3D only with purpose** and within the budget in [docs/3d.md](docs/3d.md).
+12. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
+
+## Default stack
+
+Next.js (App Router, TypeScript) + Tailwind CSS + shadcn/ui, Lenis, GSAP with ScrollTrigger, Motion, React Hook Form + Zod. Details and when to use each: [docs/stack.md](docs/stack.md).
+
+Use another stack only when the brief says so. The rules above still apply.
+
+## Workflow
+
+Use the `/build-site` skill for a new site or a rebuild. It follows the steps in order and stops at the quality gate.
+
+## Before you say "done"
+
+- [ ] Lighthouse mobile: Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+
+- [ ] Checked at 375, 768, 1280 and 1920 px wide
+- [ ] Reduced motion tested
+- [ ] All Clarity events fire (check in the browser console)
+- [ ] Forms submit, validate and show success and error states
+- [ ] sitemap.xml, robots.txt, llms.txt, schema and Open Graph present
+- [ ] No `TODO`, `console.log` or placeholder text left, except `TODO(client):` items listed in the handover

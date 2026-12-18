@@ -1,0 +1,55 @@
+# UI and UX
+
+Layout, alignment and usability rules. Read with [design-directions.md](design-directions.md) and [quality-standard.md](quality-standard.md).
+
+## Libraries
+
+| Need | Use |
+|---|---|
+| Styling and tokens | Tailwind CSS (theme tokens in CSS variables) |
+| Accessible components | shadcn/ui on top of Radix UI primitives |
+| Class handling | `clsx` + `tailwind-merge` (the `cn()` helper) and `class-variance-authority` for variants |
+| Fonts | `next/font` (self-hosted, no layout shift) or Fontsource |
+| Fluid type and spacing | `clamp()` scales generated with Utopia (utopia.fyi) |
+| Icons | Lucide (one icon set per site, one stroke width) |
+| Class order | `prettier-plugin-tailwindcss` |
+| Accessibility linting | `eslint-plugin-jsx-a11y` |
+| Automated checks | Playwright + `@axe-core/playwright`, Lighthouse CI |
+
+## Grid and alignment
+
+- **One container width** for the whole site (for example `max-w-7xl`) with the same side padding on every section: 20px mobile, 32px tablet, 48px+ desktop.
+- **12-column grid** on desktop, 4 on mobile. Content snaps to columns. Nothing floats at an arbitrary offset.
+- **One left edge.** Headings, body text, buttons and images in a section share the same starting line unless the design breaks it on purpose.
+- **Centre alignment only for short blocks** (a hero line, a closing CTA). Paragraphs longer than two lines are left aligned.
+- **Line length** 60 to 75 characters for body text (`max-w-prose` or `max-w-[65ch]`).
+- **Vertical rhythm**: one spacing scale (4 or 8 based). Section padding uses the same 2 or 3 values across the site, larger on desktop.
+- **Optical alignment**: align icons and text by their visual centre. Pull large quotes and display type slightly into the margin when it looks off.
+- **Consistent cards**: same radius, padding, shadow and image ratio in a row. Equal heights in a grid row.
+- **Balanced headings**: `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
+
+## Hierarchy
+
+- One clear primary action per screen. Secondary actions look secondary.
+- Size, weight and colour do the work; avoid boxes and borders around everything.
+- 3 or 4 type sizes per page plus the display size. No more.
+- Body text 16px minimum (18px on desktop for reading pages), line height 1.5 to 1.7.
+
+## Usability
+
+- Tap targets at least 44 by 44 px, with space between them.
+- Navigation: 5 to 7 items maximum, the primary action in the header, a clear mobile menu.
+- Sticky header shrinks or hides on scroll down and returns on scroll up.
+- Links look like links; buttons look like buttons.
+- Loading, empty, error and success states designed for every form and dynamic block.
+- Never hijack scrolling so much that users lose control. Smooth scroll yes, scroll locking no.
+- No pop-ups on entry. No auto-playing sound.
+
+## Responsive
+
+Design mobile first, then check at 375, 768, 1024, 1280 and 1920 px. On every width:
+
+- No horizontal scrolling.
+- No text overlapping images unless contrast is guaranteed.
+- Images keep their focal point (`object-position`).
+- Pinned and horizontal scroll sections fall back to a simple vertical stack on small screens if they feel cramped.

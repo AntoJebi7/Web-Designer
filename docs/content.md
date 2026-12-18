@@ -1,0 +1,44 @@
+# Content and copy
+
+Words matter as much as visuals. Copy that sounds machine-written ruins a beautiful site.
+
+## House style (enforced by `scripts/check-copy.sh`)
+
+- **No comma before "and"** (no serial comma): write "design, build and launch", not "design, build, and launch".
+- **No long dashes.** No em dash (U+2014) or en dash (U+2013) anywhere in copy. Use a full stop, a comma, a colon or brackets instead. For number ranges write "10 to 20".
+- **No exclamation marks** in body copy.
+- Sentence case for headings and buttons ("Book a site visit", not "Book A Site Visit").
+- Indian or British spelling unless the client uses American.
+
+## No AI slop
+
+Banned words and phrases. If one appears, rewrite the sentence:
+
+> elevate, unleash, unlock, empower, seamless, seamlessly, cutting-edge, state-of-the-art, game-changer, revolutionise, transform your, take it to the next level, in today's fast-paced world, in today's digital age, look no further, whether you're, dive into, delve, embark, journey, tapestry, realm, landscape (as a metaphor), testament, robust, leverage, synergy, holistic, bespoke solutions, tailored solutions, one-stop shop, world-class, best-in-class, next-generation, innovative solutions, we pride ourselves, passionate about, it's not just X it's Y, more than just
+
+Patterns to avoid:
+
+- Three adjectives in a row ("fast, reliable and secure") used as filler.
+- Every paragraph opening with a question.
+- Vague claims with no proof ("trusted by many", "high quality").
+- Headings that could belong to any company ("Our services", "Why choose us") with nothing specific under them.
+
+## What good copy does
+
+- **Specific beats clever.** "Two-bedroom flats in Anna Nagar from 85 lakh" beats "Your dream home awaits".
+- **Lead with the outcome** for the customer, then how.
+- **Short sentences.** Mostly under 20 words.
+- **Proof next to claims**: a number, a named result, a real review, a photo.
+- **Buttons say what happens**: "Get a quote", "See floor plans", "Call now", not "Submit" or "Learn more".
+- **Use the client's words** and their customers' words (reviews, calls, WhatsApp chats are the best source).
+
+## Content alignment with the page
+
+- Each section answers one question a visitor has at that point (what is it, is it for me, can I trust them, what does it cost, how do I start).
+- Headings and the first sentence carry the message for people who skim.
+- Copy length fits the layout: write for the component, not a wall of text pasted into it.
+- Keep the same terms everywhere (do not call it "plan" on one page and "package" on another).
+
+## Never
+
+Invent reviews, testimonials, client logos, awards, numbers, team members or credentials. Mark missing facts as `TODO(client):`.
