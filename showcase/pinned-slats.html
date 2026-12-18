@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: pinned slat wipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<style>
+  :root { --bg: #ece9e3; --ink: #141414; --accent: #e4572e; --muted: #6d6a64; --pad: clamp(20px, 3.75vw, 48px); }
+  * { box-sizing: border-box; margin: 0; }
+  html { scrollbar-width: none; }
+  body { font-family: "Bricolage Grotesque", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  .scene { position: relative; height: 100svh; overflow: hidden; }
+  .panel { position: absolute; inset: 0; }
+  .p1 { background: var(--bg); color: var(--ink); }
+  .p2 { color: var(--bg); }
+  .p3 { color: var(--ink); }
+  .slat { position: absolute; overflow: hidden; }
+  .face { position: absolute; display: grid; place-items: center; }
+  .p2 .face { background: var(--ink); }
+  .p3 .face { background: var(--accent); }
+  .word { font-size: clamp(120px, 25vw, 360px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.8; padding-bottom: 0.08em; }
+  .hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; padding: 26px var(--pad); display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; letter-spacing: 0.04em; mix-blend-mode: difference; color: #fff; }
+  .hud .row { display: flex; justify-content: space-between; align-items: center; }
+  .bar { height: 2px; background: rgba(255,255,255,.25); width: 220px; position: relative; overflow: hidden; }
+  .bar i { position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(0); }
+  .idx { font-variant-numeric: tabular-nums; }
+  .after { height: 60svh; display: grid; place-items: center; font-size: 20px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <section class="scene" id="scene" aria-label="Plan, build, launch">
+    <div class="panel p1"><div class="face" style="inset:0"><span class="word">Plan</span></div></div>
+    <div class="panel p2" data-word="Build" data-dir="x" aria-hidden="true"></div>
+    <div class="panel p3" data-word="Launch" data-dir="y" aria-hidden="true"></div>
+    <div class="hud" aria-hidden="true">
+      <div class="row"><span>Pinned scene</span><span class="idx" id="idx">01 / 03</span></div>
+      <div class="row"><span>Scroll to wipe</span><span class="bar"><i id="bar"></i></span></div>
+    </div>
+  </section>
+  <section class="after">End of the pinned scene</section>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const params = new URLSearchParams(location.search);
+const COUNT = 9;
+
+// Each wiping panel is cut into slats. Every slat holds a full-size copy of the panel,
+// shifted so the copies line up into one picture. Slats open one after another like blinds.
+function build(panel) {
+  const W = innerWidth, H = innerHeight, horiz = panel.dataset.dir === "x";
+  const size = (horiz ? W : H) / COUNT;
+  panel.innerHTML = "";
+  const slats = [];
+  for (let i = 0; i < COUNT; i++) {
+    const s = document.createElement("div");
+    s.className = "slat";
+    Object.assign(s.style, horiz
+      ? { left: Math.round(i * size) + "px", top: 0, width: Math.ceil(size) + 1 + "px", height: H + "px" }
+      : { top: Math.round(i * size) + "px", left: 0, height: Math.ceil(size) + 1 + "px", width: W + "px" });
+    const f = document.createElement("div");
+    f.className = "face";
+    Object.assign(f.style, { width: W + "px", height: H + "px", left: horiz ? -Math.round(i * size) + "px" : 0, top: horiz ? 0 : -Math.round(i * size) + "px" });
+    f.innerHTML = '<span class="word">' + panel.dataset.word + "</span>";
+    s.appendChild(f);
+    panel.appendChild(s);
+    slats.push(s);
+  }
+  return slats;
+}
+
+function boot() {
+  const s2 = build(document.querySelector(".p2"));
+  const s3 = build(document.querySelector(".p3"));
+  const w2 = document.querySelectorAll(".p2 .word"), w3 = document.querySelectorAll(".p3 .word");
+  const idx = document.getElementById("idx");
+
+  const tl = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: {
+      trigger: "#scene", start: "top top", end: "+=220%", pin: true, scrub: 0.6,
+      onUpdate: (st) => { idx.textContent = "0" + (st.progress < 0.36 ? 1 : st.progress < 0.78 ? 2 : 3) + " / 03"; },
+    },
+  });
+
+  if (reduce) {
+    // no wipe: a plain crossfade between the three words
+    gsap.set([s2, s3], { clipPath: "inset(0 0 0 0)" });
+    gsap.set([".p2", ".p3"], { autoAlpha: 0 });
+    tl.to(".p2", { autoAlpha: 1, duration: 1 }, 0.3).to(".p3", { autoAlpha: 1, duration: 1 }, 1.6);
+  } else {
+    gsap.set(s2, { clipPath: "inset(0 100% 0 0)" });
+    gsap.set(s3, { clipPath: "inset(0 0 100% 0)" });
+    tl.to(".p1 .word", { scale: 0.86, yPercent: -4, duration: 1.1, ease: "power1.in" }, 0.15)
+      .to(s2, { clipPath: "inset(0 0% 0 0)", duration: 0.55, stagger: 0.07, ease: "power2.inOut" }, 0.3)
+      .fromTo(w2, { scale: 1.2 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0.3)
+      .to(w2, { scale: 0.86, duration: 1.0, ease: "power1.in" }, 1.6)
+      .to(s3, { clipPath: "inset(0 0 0% 0)", duration: 0.55, stagger: 0.07, ease: "power2.inOut" }, 1.75)
+      .fromTo(w3, { scale: 1.2 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 1.75)
+      .to({}, { duration: 0.3 });
+  }
+  tl.to("#bar", { scaleX: 1, duration: tl.duration(), ease: "none" }, 0);
+
+  if (params.has("rec") || params.has("auto")) {
+    const max = () => document.documentElement.scrollHeight - innerHeight - innerHeight * 0.6;
+    const p = { y: 0 };
+    gsap.timeline({ delay: 0.3 })
+      .to(p, { y: () => max() * 0.5, duration: 2.6, ease: "power2.inOut", onUpdate: () => scrollTo(0, p.y) })
+      .to(p, { y: () => max(), duration: 2.6, ease: "power2.inOut", onUpdate: () => scrollTo(0, p.y) }, "+=0.2");
+  }
+}
+
+if (params.has("rec")) window.startDemo = boot;
+else document.fonts.ready.then(boot);
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: short step form with chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+  :root { --bg: #ece9e3; --card: #f7f5f0; --ink: #141414; --stone: #d8d2c6; --accent: #e4572e; --muted: #6d6a64; --line: rgba(20,20,20,.14); --ease-ui: cubic-bezier(0.23, 1, 0.32, 1); }
+  * { box-sizing: border-box; margin: 0; }
+  html { scrollbar-width: none; }
+  body { font-family: "Bricolage Grotesque", system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+  .wrap { width: min(680px, 100%); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 34px 40px 32px; box-shadow: 0 30px 60px -40px rgba(20,20,20,.35); position: relative; overflow: hidden; min-height: 470px; display: flex; flex-direction: column; }
+  .head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); letter-spacing: 0.02em; }
+  .progress { height: 3px; background: var(--stone); border-radius: 3px; margin: 14px 0 34px; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: var(--accent); width: 33.33%; border-radius: 3px; }
+  .steps { position: relative; flex: 1; }
+  .step { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 26px; }
+  .step[hidden] { display: none; }
+  h2 { font-size: 40px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 650; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { font: inherit; font-size: 17px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 12px 18px 12px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background-color .25s ease, color .25s ease, border-color .25s ease; min-height: 48px; }
+  .chip svg { width: 0; height: 16px; overflow: visible; transition: width .3s var(--ease-ui); }
+  .chip path { stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .35s var(--ease-ui) .08s; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  .chip[aria-pressed="true"] svg { width: 16px; }
+  .chip[aria-pressed="true"] path { stroke-dashoffset: 0; }
+  .chip:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .fields { display: grid; gap: 16px; }
+  label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+  input { font: inherit; font-size: 18px; color: var(--ink); border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 13px 14px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 20px; }
+  .back { font: inherit; font-size: 15px; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 10px 0; }
+  .back[disabled] { visibility: hidden; }
+  .btn { font: inherit; font-size: 16px; font-weight: 500; background: var(--ink); color: var(--card); border: 0; border-radius: 999px; padding: 0 22px; height: 50px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; overflow: hidden; transition: opacity .2s ease; }
+  .btn[aria-disabled="true"] { opacity: .35; cursor: not-allowed; }
+  .roll { display: grid; height: 1.2em; overflow: hidden; line-height: 1.2; }
+  .roll span { grid-area: 1 / 1; transition: transform .45s var(--ease-ui); }
+  .roll span + span { transform: translateY(110%); }
+  .btn.is-hover .roll span:first-child { transform: translateY(-110%); }
+  .btn.is-hover .roll span + span { transform: translateY(0); }
+  .done { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 14px; background: var(--card); }
+  .done[hidden] { display: none; }
+  .done svg { width: 72px; height: 72px; margin: 0 auto 6px; }
+  .done circle { fill: var(--accent); }
+  .done path { stroke: var(--card); stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .done p { color: var(--muted); font-size: 18px; }
+  .note { margin-top: 14px; text-align: center; font-size: 13px; color: var(--muted); }
+  .cursor { position: fixed; left: 0; top: 0; width: 26px; z-index: 50; pointer-events: none; visibility: hidden; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+  @media (max-width: 560px) { .card { padding: 26px 22px; } h2 { font-size: 30px; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <form class="card" id="form" novalidate>
+      <div class="head"><span>Start a project</span><span id="count">1 of 3</span></div>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div class="steps">
+        <fieldset class="step" data-step="0" style="border:0;padding:0">
+          <h2>What are we making?</h2>
+          <div class="chips" role="group" aria-label="Project type">
+            <button type="button" class="chip" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg>Website</button>
+            <button type="button" class="chip" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg>Brand</button>
+            <button type="button" class="chip" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg>Online shop</button>
+            <button type="button" class="chip" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg>App</button>
+            <button type="button" class="chip" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg>Not sure yet</button>
+          </div>
+        </fieldset>
+        <fieldset class="step" data-step="1" hidden style="border:0;padding:0">
+          <h2>When should it go live?</h2>
+          <div class="chips" role="group" aria-label="Timing">
+            <button type="button" class="chip" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg>This month</button>
+            <button type="button" class="chip" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg>In 1 to 3 months</button>
+            <button type="button" class="chip" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg>Just exploring</button>
+          </div>
+        </fieldset>
+        <fieldset class="step" data-step="2" hidden style="border:0;padding:0">
+          <h2>Where should we reply?</h2>
+          <div class="fields">
+            <label>Full name<input id="name" name="name" autocomplete="name" required></label>
+            <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="foot">
+        <button type="button" class="back" id="back" disabled>Back</button>
+        <button type="submit" class="btn" id="next" aria-disabled="true"><span class="roll"><span>Continue</span><span>Continue</span></span><span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <div class="done" id="done" hidden>
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36"/><path d="M22 37l9 9 19-20"/></svg>
+        <h2 id="thanks">Thanks.</h2>
+        <p>We reply within one working day.</p>
+      </div>
+    </form>
+    <p class="note">Short and tapped: two taps, two fields, done.</p>
+  </div>
+  <svg class="cursor" id="cursor" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2l20 11.5-8.6 2.2L9 25z" fill="#141414" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const params = new URLSearchParams(location.search);
+const form = document.getElementById("form");
+const steps = [...document.querySelectorAll(".step")];
+const next = document.getElementById("next");
+const back = document.getElementById("back");
+const label = next.querySelectorAll(".roll span");
+const answers = [null, null];
+let current = 0;
+
+function ready() {
+  if (current < 2) return answers[current] !== null;
+  return document.getElementById("name").value.trim() && /.+@.+\..+/.test(document.getElementById("email").value);
+}
+function refresh() {
+  next.setAttribute("aria-disabled", ready() ? "false" : "true");
+  back.disabled = current === 0;
+  label.forEach((s) => (s.textContent = current === 2 ? "Send" : "Continue"));
+  document.getElementById("count").textContent = current + 1 + " of 3";
+  gsap.to("#bar", { width: ((current + 1) / 3) * 100 + "%", duration: reduce ? 0 : 0.6, ease: "power3.out" });
+}
+function go(to) {
+  const from = steps[current], dir = to > current ? 1 : -1;
+  current = to;
+  const target = steps[to];
+  if (reduce) { from.hidden = true; target.hidden = false; refresh(); return; }
+  gsap.to(from, { x: -40 * dir, autoAlpha: 0, duration: 0.25, ease: "power2.in", onComplete: () => {
+    from.hidden = true; gsap.set(from, { clearProps: "all" });
+    target.hidden = false;
+    gsap.fromTo(target, { x: 40 * dir, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out" });
+    const first = target.querySelector("input");
+    if (first && !params.has("rec")) first.focus();
+  } });
+  refresh();
+}
+
+steps.forEach((step, i) => step.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
+  step.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+  answers[i] = chip.textContent.trim();
+  if (!reduce) gsap.fromTo(chip, { scale: 0.95 }, { scale: 1, duration: 0.45, ease: "back.out(3)" });
+  refresh();
+})));
+form.addEventListener("input", refresh);
+back.addEventListener("click", () => current > 0 && go(current - 1));
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!ready()) return;
+  if (current < 2) return go(current + 1);
+  const done = document.getElementById("done");
+  document.getElementById("thanks").textContent = "Thanks, " + document.getElementById("name").value.trim().split(" ")[0] + ".";
+  done.hidden = false;
+  gsap.set("#bar", { width: "100%" });
+  if (reduce) return;
+  gsap.from(done.children, { y: 18, autoAlpha: 0, stagger: 0.08, duration: 0.6, ease: "power3.out" });
+  gsap.fromTo("#done path", { strokeDasharray: 40, strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 0.5, delay: 0.25, ease: "power2.out" });
+});
+next.addEventListener("pointerenter", () => next.classList.add("is-hover"));
+next.addEventListener("pointerleave", () => next.classList.remove("is-hover"));
+refresh();
+
+// Guided tour for the recording (?rec) or for watching (?auto): a fake cursor uses the real form.
+const cursor = document.getElementById("cursor");
+const wait = (s) => new Promise((r) => gsap.delayedCall(s, r));
+async function moveTo(el, d = 0.7) {
+  const r = el.getBoundingClientRect();
+  await gsap.to(cursor, { x: r.left + r.width * 0.55, y: r.top + r.height * 0.55, duration: d * 0.8, ease: "power3.inOut" });
+}
+async function click(el) {
+  await moveTo(el);
+  await gsap.to(cursor, { scale: 0.82, duration: 0.08 });
+  el.click();
+  await gsap.to(cursor, { scale: 1, duration: 0.18 });
+}
+async function hoverNext() { next.classList.add("is-hover"); await wait(0.25); await click(next); next.classList.remove("is-hover"); }
+async function type(input, text) {
+  await click(input);
+  for (const ch of text) { input.value += ch; refresh(); await wait(0.035); }
+}
+async function tour() {
+  gsap.set(cursor, { x: innerWidth * 0.78, y: innerHeight * 0.82, visibility: "visible", transformOrigin: "0 0" });
+  await wait(0.3);
+  const chips0 = steps[0].querySelectorAll(".chip");
+  await click(chips0[0]);
+  await wait(0.35);
+  await hoverNext();
+  await wait(0.55);
+  await click(steps[1].querySelectorAll(".chip")[1]);
+  await wait(0.3);
+  await hoverNext();
+  await wait(0.55);
+  await type(document.getElementById("name"), "Alex Reed");
+  await type(document.getElementById("email"), "alex@example.com");
+  await wait(0.2);
+  await hoverNext();
+  await wait(1.8);
+}
+
+if (params.has("rec")) window.startDemo = tour;
+else if (params.has("auto")) document.fonts.ready.then(tour);
+</script>
+</body>
+</html>

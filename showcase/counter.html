@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: split-flap board and dial counters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+  :root { --bg: #ece9e3; --ink: #141414; --panel: #1d1d1c; --stone: #d8d2c6; --accent: #e4572e; --muted: #6d6a64; --pad: clamp(20px, 3.75vw, 48px); }
+  * { box-sizing: border-box; margin: 0; }
+  html { scrollbar-width: none; }
+  body { font-family: "Bricolage Grotesque", system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100svh; display: grid; align-content: center; gap: 64px; padding: 48px var(--pad); }
+  .top { display: flex; justify-content: space-between; align-items: end; font-size: 14px; letter-spacing: 0.04em; color: var(--muted); }
+
+  /* Split-flap board */
+  .board { display: flex; gap: 10px; justify-content: center; }
+  .cell { --w: clamp(56px, 10.5vw, 132px); width: var(--w); height: calc(var(--w) * 1.36); position: relative; perspective: 600px; font-size: calc(var(--w) * 0.95); font-weight: 700; letter-spacing: -0.02em; color: var(--bg); }
+  .half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--panel); backface-visibility: hidden; }
+  .half span { position: absolute; left: 0; right: 0; height: 200%; display: grid; place-items: center; line-height: 1; }
+  .up { top: 0; border-radius: 8px 8px 0 0; transform-origin: 50% 100%; }
+  .up span { top: 0; }
+  .down { bottom: 0; border-radius: 0 0 8px 8px; transform-origin: 50% 0; background: #222221; }
+  .down span { bottom: 0; }
+  .cell::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: var(--bg); z-index: 5; }
+  .flap { z-index: 3; }
+  .flap.up { background: #262625; }
+
+  /* Dial counters */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(20,20,20,.15); }
+  .stat { padding: 26px 0 0; display: grid; gap: 8px; }
+  .stat + .stat { padding-left: 28px; border-left: 1px solid rgba(20,20,20,.15); }
+  .num { display: flex; align-items: flex-start; font-size: clamp(56px, 7.5vw, 104px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .col { height: 1em; overflow: hidden; display: inline-block; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .col .strip { display: flex; flex-direction: column; }
+  .col .strip b { height: 1em; font-weight: inherit; }
+  .num .unit { color: var(--accent); }
+  .stat p { color: var(--muted); font-size: 16px; }
+  .note { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="top"><span>Split-flap board</span><span>Dial counters</span></div>
+  <div class="board" id="board" role="img" aria-label="Launch"></div>
+  <div class="stats">
+    <div class="stat"><div class="num" data-value="128"></div><p>Projects shipped</p></div>
+    <div class="stat"><div class="num" data-value="4.9"></div><p>Average review</p></div>
+    <div class="stat"><div class="num" data-value="36" data-unit="h"></div><p>First reply, at most</p></div>
+  </div>
+  <p class="note">Sample numbers. On a real site every number has a source.</p>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const params = new URLSearchParams(location.search);
+const CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const SIZE = 6;
+
+const board = document.getElementById("board");
+const cells = Array.from({ length: SIZE }, () => {
+  const c = document.createElement("div");
+  c.className = "cell";
+  c.innerHTML = '<div class="half up s-up"><span></span></div><div class="half down s-down"><span></span></div>' +
+    '<div class="half up flap f-up"><span></span></div><div class="half down flap f-down"><span></span></div>';
+  board.appendChild(c);
+  const q = (s) => c.querySelector(s + " span");
+  const cell = { el: c, cur: " ", sUp: q(".s-up"), sDown: q(".s-down"), fUp: q(".f-up"), fDown: q(".f-down"), fUpEl: c.querySelector(".f-up"), fDownEl: c.querySelector(".f-down") };
+  cell.sUp.textContent = cell.sDown.textContent = " ";
+  gsap.set(cell.fUpEl, { autoAlpha: 0 }); gsap.set(cell.fDownEl, { autoAlpha: 0 });
+  return cell;
+});
+
+// One flip: the top leaf (old letter) falls, then the bottom leaf (new letter) lands.
+function flip(cell, next, d) {
+  const tl = gsap.timeline();
+  tl.call(() => {
+    cell.fUp.textContent = cell.cur; cell.sUp.textContent = next; cell.fDown.textContent = next;
+    gsap.set(cell.fUpEl, { autoAlpha: 1, rotationX: 0 }); gsap.set(cell.fDownEl, { autoAlpha: 1, rotationX: 90 });
+  })
+    .to(cell.fUpEl, { rotationX: -90, duration: d / 2, ease: "power2.in" })
+    .to(cell.fDownEl, { rotationX: 0, duration: d / 2, ease: "power2.out" })
+    .call(() => { cell.sDown.textContent = next; cell.cur = next; gsap.set([cell.fUpEl, cell.fDownEl], { autoAlpha: 0 }); });
+  return tl;
+}
+
+function show(word) {
+  const target = word.padEnd(SIZE, " ").split("");
+  const tl = gsap.timeline();
+  cells.forEach((cell, i) => {
+    const seq = gsap.timeline();
+    let from = CHARS.indexOf(cell.cur);
+    const steps = 2 + Math.round(i * 0.6); // later cells keep spinning a little longer
+    for (let k = 0; k < steps; k++) { from = (from + 1 + Math.floor(Math.random() * 3)) % CHARS.length; seq.add(flip(cell, CHARS[from], 0.1)); }
+    seq.add(flip(cell, target[i], 0.15));
+    tl.add(seq, i * 0.04);
+  });
+  board.setAttribute("aria-label", word);
+  return tl;
+}
+
+// Dial: each digit is a column of 0 to 9 twice, rolled to the target after one full turn.
+document.querySelectorAll(".num").forEach((n) => {
+  const v = n.dataset.value;
+  n.setAttribute("aria-label", v + (n.dataset.unit || ""));
+  v.split("").forEach((ch) => {
+    if (!/\d/.test(ch)) { const s = document.createElement("span"); s.textContent = ch; n.appendChild(s); return; }
+    const col = document.createElement("span");
+    col.className = "col";
+    col.innerHTML = '<span class="strip">' + Array.from({ length: 20 }, (_, k) => "<b>" + (k % 10) + "</b>").join("") + "</span>";
+    col.dataset.digit = ch;
+    n.appendChild(col);
+  });
+  if (n.dataset.unit) { const u = document.createElement("span"); u.className = "unit"; u.textContent = n.dataset.unit; n.appendChild(u); }
+});
+
+function roll() {
+  const strips = document.querySelectorAll(".strip");
+  return gsap.fromTo(strips, { y: 0 }, { y: (i, el) => -(10 + Number(el.parentNode.dataset.digit)) + "em", duration: 2.2, stagger: 0.08, ease: "expo.out" });
+}
+
+function boot() {
+  if (reduce) {
+    cells.forEach((c, i) => { const ch = "LAUNCH"[i] || " "; c.sUp.textContent = c.sDown.textContent = c.cur = ch; });
+    document.querySelectorAll(".strip").forEach((s) => gsap.set(s, { y: -(10 + Number(s.parentNode.dataset.digit)) + "em" }));
+    return;
+  }
+  const tl = gsap.timeline({ delay: 0.2 });
+  tl.add(show("PLAN"))
+    .add(roll(), 0.3)
+    .add(show("BUILD"), "+=0.25")
+    .add(show("LAUNCH"), "+=0.45");
+}
+
+if (params.has("rec")) window.startDemo = boot;
+else document.fonts.ready.then(boot);
+</script>
+</body>
+</html>

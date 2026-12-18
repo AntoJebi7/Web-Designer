@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: roll buttons and magnetic hover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+  :root { --bg: #ece9e3; --ink: #141414; --card: #f7f5f0; --stone: #d8d2c6; --accent: #e4572e; --muted: #6d6a64; --line: rgba(20,20,20,.14); --ease-ui: cubic-bezier(0.23, 1, 0.32, 1); --ease-move: cubic-bezier(0.77, 0, 0.175, 1); }
+  * { box-sizing: border-box; margin: 0; }
+  html { scrollbar-width: none; }
+  body { font-family: "Bricolage Grotesque", system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100svh; display: grid; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; min-height: 100svh; }
+  .cell { position: relative; display: grid; place-items: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cell:nth-child(2n) { border-right: 0; }
+  .cell:nth-child(n+3) { border-bottom: 0; }
+  .tag { position: absolute; left: 28px; top: 24px; font-size: 14px; color: var(--muted); letter-spacing: 0.02em; display: flex; gap: 12px; }
+  .tag b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  /* 1. Roll button: the label rolls up to a copy, the fill rises from below */
+  .roll-btn { position: relative; display: inline-flex; align-items: center; gap: 14px; height: 64px; padding: 0 10px 0 28px; border-radius: 999px; background: var(--ink); color: var(--card); font-size: 20px; font-weight: 500; overflow: hidden; isolation: isolate; }
+  .roll-btn::before { content: ""; position: absolute; inset: 0; background: var(--accent); border-radius: inherit; transform: translateY(101%); transition: transform .55s var(--ease-move); z-index: -1; }
+  .roll { display: grid; height: 1.2em; line-height: 1.2; overflow: hidden; }
+  .roll span { grid-area: 1 / 1; transition: transform .55s var(--ease-move); }
+  .roll span + span { transform: translateY(105%); }
+  .dot { width: 44px; height: 44px; border-radius: 50%; background: var(--card); color: var(--ink); display: grid; place-items: center; transition: transform .55s var(--ease-move); }
+  .is-hover.roll-btn::before { transform: translateY(0); }
+  .is-hover .roll span:first-child { transform: translateY(-105%); }
+  .is-hover .roll span + span { transform: translateY(0); }
+  .is-hover .dot { transform: rotate(-45deg); }
+
+  /* 2. Magnetic button */
+  .mag-zone { position: absolute; inset: 0; display: grid; place-items: center; }
+  .mag { width: 168px; height: 168px; border-radius: 50%; background: var(--accent); color: var(--ink); display: grid; place-items: center; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .mag span { display: block; }
+
+  /* 3. Underline draw */
+  .ul { font-size: clamp(36px, 4.2vw, 56px); font-weight: 650; letter-spacing: -0.04em; position: relative; padding-bottom: 6px; }
+  .ul::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease-move); }
+  .ul.is-hover::after { transform: scaleX(1); transform-origin: left; }
+  .ul em { font-style: normal; display: inline-block; transition: transform .5s var(--ease-ui); }
+  .ul.is-hover em { transform: translateX(10px); }
+
+  /* 4. Arrow swap card */
+  .card { width: min(380px, 80%); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; transition: transform .5s var(--ease-ui), box-shadow .5s var(--ease-ui); }
+  .card .art { grid-column: 1 / -1; height: 120px; border-radius: 10px; background: radial-gradient(circle at 75% 120%, var(--ink) 0 48%, transparent 48.5%), var(--stone); overflow: hidden; transition: background-size .5s; }
+  .card h3 { font-size: 22px; letter-spacing: -0.02em; font-weight: 600; }
+  .card p { font-size: 14px; color: var(--muted); }
+  .swap { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; position: relative; transition: background-color .3s ease, color .3s ease; }
+  .swap i { position: absolute; font-style: normal; font-size: 20px; transition: transform .5s var(--ease-move); }
+  .swap i + i { transform: translateX(-180%); }
+  .card.is-hover { transform: translateY(-6px); box-shadow: 0 26px 50px -30px rgba(20,20,20,.45); }
+  .card.is-hover .swap { background: var(--ink); color: var(--card); }
+  .card.is-hover .swap i:first-child { transform: translateX(180%); }
+  .card.is-hover .swap i + i { transform: translateX(0); }
+
+  .cursor { position: fixed; left: 0; top: 0; width: 26px; z-index: 50; pointer-events: none; visibility: hidden; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01s !important; } }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; grid-template-rows: none; } .cell { min-height: 50svh; border-right: 0; } }
+</style>
+</head>
+<body>
+  <main class="grid">
+    <section class="cell"><span class="tag"><b>01</b>Roll button</span>
+      <a href="#" class="roll-btn hov" id="roll"><span class="roll"><span>Start a project</span><span>Start a project</span></span><span class="dot" aria-hidden="true">&rarr;</span></a>
+    </section>
+    <section class="cell"><span class="tag"><b>02</b>Magnetic button</span>
+      <div class="mag-zone" id="zone"><a href="#" class="mag" id="mag"><span>Let's talk</span></a></div>
+    </section>
+    <section class="cell"><span class="tag"><b>03</b>Underline draw</span>
+      <a href="#" class="ul hov" id="ul">See the work <em aria-hidden="true">&rarr;</em></a>
+    </section>
+    <section class="cell"><span class="tag"><b>04</b>Card lift and arrow swap</span>
+      <a href="#" class="card hov" id="card"><span class="art"></span><span><h3>Case study</h3><p>Plan, build, launch</p></span><span class="swap" aria-hidden="true"><i>&rarr;</i><i>&rarr;</i></span></a>
+    </section>
+  </main>
+  <svg class="cursor" id="cursor" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2l20 11.5-8.6 2.2L9 25z" fill="#141414" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const params = new URLSearchParams(location.search);
+const touring = params.has("rec") || params.has("auto");
+
+// Hover states are classes, so the real pointer and the guided tour share one code path.
+const enter = (el) => el.classList.add("is-hover");
+const leave = (el) => el.classList.remove("is-hover");
+document.querySelectorAll(".hov").forEach((el) => {
+  el.addEventListener("pointerenter", () => enter(el));
+  el.addEventListener("pointerleave", () => leave(el));
+  el.addEventListener("focus", () => enter(el));
+  el.addEventListener("blur", () => leave(el));
+});
+
+// Magnetic: the button follows the pointer a little, the label a little more. Fine pointers only.
+const mag = document.getElementById("mag"), magLabel = mag.querySelector("span"), zone = document.getElementById("zone");
+const mx = gsap.quickTo(mag, "x", { duration: 0.5, ease: "power3.out" }), my = gsap.quickTo(mag, "y", { duration: 0.5, ease: "power3.out" });
+const lx = gsap.quickTo(magLabel, "x", { duration: 0.5, ease: "power3.out" }), ly = gsap.quickTo(magLabel, "y", { duration: 0.5, ease: "power3.out" });
+function pull(x, y) {
+  const r = mag.getBoundingClientRect();
+  const cx = r.left + r.width / 2 - gsap.getProperty(mag, "x"), cy = r.top + r.height / 2 - gsap.getProperty(mag, "y");
+  const dx = x - cx, dy = y - cy;
+  if (Math.hypot(dx, dy) > 190) return active && release();
+  active = true;
+  mx(dx * 0.35); my(dy * 0.35); lx(dx * 0.18); ly(dy * 0.18);
+  gsap.to(mag, { scale: 1.06, duration: 0.4, ease: "power3.out", overwrite: "auto" });
+}
+let active = false;
+function release() {
+  active = false;
+  gsap.to([mag, magLabel], { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.45)", overwrite: true });
+  gsap.to(mag, { scale: 1, duration: 0.4 });
+}
+if (finePointer && !reduce && !touring) {
+  zone.addEventListener("pointermove", (e) => pull(e.clientX, e.clientY));
+  zone.addEventListener("pointerleave", release);
+}
+
+// Guided tour for the recording (?rec) or for watching (?auto)
+const cursor = document.getElementById("cursor");
+const wait = (s) => new Promise((r) => gsap.delayedCall(s, r));
+const center = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+const pos = { x: 0, y: 0 };
+const place = () => { gsap.set(cursor, { x: pos.x, y: pos.y }); if (!reduce) pull(pos.x, pos.y); };
+const glide = (x, y, d = 0.8, ease = "power3.inOut") => gsap.to(pos, { x, y, duration: d, ease, onUpdate: place });
+
+async function tour() {
+  Object.assign(pos, { x: innerWidth * 0.3, y: innerHeight * 0.08 });
+  gsap.set(cursor, { visibility: "visible", x: pos.x, y: pos.y });
+  const roll = document.getElementById("roll"), ul = document.getElementById("ul"), card = document.getElementById("card");
+  let c = center(roll);
+  await glide(c.x - 40, c.y + 4, 0.6); enter(roll);
+  await wait(0.8);
+  await glide(c.x - 40, c.y + 70, 0.35); leave(roll);
+  // magnetic: approach, circle around, leave so it springs back
+  c = center(mag);
+  await glide(c.x - 150, c.y + 60, 0.5);
+  await glide(c.x - 30, c.y + 10, 0.45, "power2.out");
+  const a = { t: Math.PI };
+  await gsap.to(a, { t: Math.PI * 2.6, duration: 1.1, ease: "sine.inOut", onUpdate: () => { pos.x = c.x + Math.cos(a.t) * 60; pos.y = c.y + Math.sin(a.t) * 40; place(); } });
+  await glide(c.x + 260, c.y + 140, 0.45, "power2.in");
+  await wait(0.15);
+  c = center(ul);
+  await glide(c.x, c.y + 6, 0.55); enter(ul);
+  await wait(0.75);
+  await glide(c.x + 30, c.y + 90, 0.35); leave(ul);
+  c = center(card);
+  await glide(c.x - 20, c.y, 0.55); enter(card);
+  await wait(1.0);
+  leave(card);
+  await glide(c.x + 120, c.y + 160, 0.5);
+}
+
+if (params.has("rec")) window.startDemo = tour;
+else if (params.has("auto")) document.fonts.ready.then(tour);
+</script>
+</body>
+</html>

@@ -5,6 +5,37 @@ A working playbook for an AI coding agent (Claude Code, Cursor, Codex) to build 
 Open this repo (or copy its `skills/` and `docs/` into a project) and the agent reads the rules before it writes any code.
 
 
+## What it can do
+
+Short recordings of demos built with the playbook's own rules (sample words and shapes, no client work). Open them in [showcase/](showcase/README.md).
+
+<table>
+<tr>
+<td width="33%"><img src="showcase/media/opening.gif" alt="Loader that turns into the hero"><br><b>Loader becomes the hero.</b> Mark draws, cards deal into a rail, no cut.</td>
+<td width="33%"><img src="showcase/media/pinned-slats.gif" alt="Pinned scene with a slat wipe between three words"><br><b>Pinned scroll scene.</b> Blinds wipe between three words.</td>
+<td width="33%"><img src="showcase/media/counter.gif" alt="Split-flap board and rolling digit counters"><br><b>Split-flap and dial counters.</b> Words flip in, numbers roll.</td>
+</tr>
+<tr>
+<td><img src="showcase/media/step-form.gif" alt="Step form with chips and a progress bar"><br><b>Short step form.</b> Tapped chips, progress, contact last.</td>
+<td><img src="showcase/media/micro.gif" alt="Roll button, magnetic button, underline and card hover"><br><b>Micro-interactions.</b> Roll, magnetic, underline, card lift.</td>
+<td><img src="showcase/media/phone-desktop.gif" alt="Same section on desktop and on a phone"><br><b>Phone and desktop.</b> Same section, lighter on the phone.</td>
+</tr>
+</table>
+
+**Full catalogue: [showcase/CATALOGUE.md](showcase/CATALOGUE.md)** lists every effect, section type, design direction, animation and prompt template by name, with the skills and library that build each one.
+
+Beyond motion:
+
+- **Research first:** the business, its rivals and its own material before any design. [research/](research/README.md), [references](docs/references.md)
+- **A different site every time:** rolled direction, type, colour and layout menus. [uniqueness](docs/uniqueness.md), [design directions](docs/design-directions.md)
+- **Writing:** plain copy in the house style, checked by a script. [content](docs/content.md)
+- **Phone-first checks:** 13 screen sizes, iPhone and Android pitfalls, section fit. [responsive](docs/responsive.md), [browsers](docs/browsers.md), [viewport fit](docs/viewport-fit.md)
+- **Search and AI answers:** SEO and GEO built in. [seo-geo](docs/seo-geo.md)
+- **Analytics:** Clarity, button tracking and Search Console. [analytics](docs/analytics.md), [strategy](docs/strategy.md)
+- **Step forms:** short, tapped, saved and delivered. [interactive forms](docs/interactive-forms.md)
+- **Preview, then go live:** a preview site first, then a go-live check that proves forms, CMS, search and analytics on production. [go-live](docs/go-live.md)
+- **Review lessons:** every review feeds back into the rules. [review lessons](docs/review-lessons.md)
+
 **Hero prompt library:** [docs/prompts/](docs/prompts/README.md), reusable briefs for signature opening heroes.
 
 **New here? Start with [GUIDE.md](GUIDE.md):** setup, starting a build, watching it live at localhost:3000, running it to the end with `/goal` and going live.

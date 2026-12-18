@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: loader becomes the hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<style>
+  :root {
+    --bg: #ece9e3; --ink: #141414; --stone: #d8d2c6; --cool: #aeb8bd; --accent: #e4572e; --muted: #6d6a64;
+    --pad: clamp(20px, 3.75vw, 48px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scrollbar-width: none; }
+  body { font-family: "Bricolage Grotesque", system-ui, sans-serif; background: var(--bg); color: var(--ink); height: 100svh; overflow: hidden; }
+
+  /* Hero (sits under the loader from the start) */
+  .nav { position: fixed; inset: 0 0 auto 0; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--pad); z-index: 2; }
+  .logo { font-weight: 700; font-size: 22px; letter-spacing: -0.03em; display: flex; align-items: center; gap: 10px; }
+  .logo i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .links { display: flex; gap: 34px; font-size: 15px; }
+  .links a { color: inherit; text-decoration: none; }
+  .cta { background: var(--ink); color: var(--bg); border-radius: 999px; padding: 12px 20px; font-size: 15px; font-weight: 500; text-decoration: none; }
+  .hero { position: absolute; inset: 0; padding: 120px var(--pad) 0; display: grid; grid-template-columns: 1.6fr 1fr; align-items: start; gap: 40px; }
+  h1 { font-size: clamp(64px, 9.4vw, 136px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 700; }
+  h1 .line { padding-bottom: 0.04em; }
+  .side { padding-top: 18px; display: grid; gap: 22px; max-width: 34ch; }
+  .side p { font-size: 18px; line-height: 1.45; color: #3a3833; }
+  .side small { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+  /* Loader */
+  .loader { position: fixed; inset: 0; background: var(--ink); color: var(--bg); z-index: 3; clip-path: inset(0 0 0 0); }
+  .mark { position: fixed; left: 50%; top: 42%; width: 560px; transform: translate(-50%, -50%); z-index: 5; overflow: visible; }
+  .mark text { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 120px; letter-spacing: -6px; fill: transparent; stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 900; stroke-dashoffset: 900; }
+  .mark circle { fill: var(--accent); }
+  .mark { color: var(--bg); }
+  .count { position: fixed; right: var(--pad); bottom: 28px; z-index: 4; color: var(--bg); font-size: 15px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; display: flex; gap: 14px; align-items: baseline; }
+  .count b { font-size: 44px; font-weight: 500; letter-spacing: -0.03em; }
+
+  /* Tiles: their own layer so they live through the cut */
+  .rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+  .tile { position: absolute; left: 0; top: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 18px 40px -22px rgba(0,0,0,.45); }
+  .tile span { position: absolute; left: 12px; bottom: 10px; font-size: 12px; letter-spacing: 0.06em; }
+  .t1 { background: radial-gradient(circle at 30% 70%, var(--ink) 0 34%, transparent 34.5%), var(--accent); color: var(--bg); }
+  .t2 { background: radial-gradient(circle at 50% 100%, var(--accent) 0 46%, transparent 46.5%), var(--stone); }
+  .t3 { background: repeating-linear-gradient(90deg, var(--bg) 0 6px, transparent 6px 22px), var(--ink); color: var(--bg); }
+  .t4 { background: radial-gradient(120% 90% at 50% 110%, var(--ink) 0 45%, transparent 45.5%), var(--cool); color: var(--bg); }
+  .t5 { background: linear-gradient(135deg, transparent 0 50%, var(--ink) 50.5%), #f7f5f0; }
+  .t6 { background: radial-gradient(circle at 70% 35%, var(--bg) 0 22%, transparent 22.5%), radial-gradient(circle at 70% 35%, var(--accent) 0 34%, transparent 34.5%), var(--ink); color: var(--bg); }
+  .t7 { background: repeating-linear-gradient(0deg, var(--ink) 0 2px, transparent 2px 16px), var(--stone); }
+  .skip { position: fixed; left: var(--pad); bottom: 28px; z-index: 6; background: none; border: 1px solid rgba(236,233,227,.35); color: var(--bg); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .links { display: none; } .mark { width: 86vw; } }
+</style>
+</head>
+<body>
+  <header class="nav" aria-label="Main">
+    <div class="logo" id="logo"><i></i>Wordmark</div>
+    <nav class="links"><a href="#">Work</a><a href="#">Studio</a><a href="#">Journal</a></nav>
+    <a class="cta" href="#">Start a project</a>
+  </header>
+  <main class="hero">
+    <h1 id="title">Plan.<br>Build.<br>Launch.</h1>
+    <div class="side">
+      <small>Opening scene</small>
+      <p>The loader, the mark and the cards are one shot. Nothing cuts away before the page arrives.</p>
+    </div>
+  </main>
+
+  <div class="loader" id="loader" aria-hidden="true"></div>
+  <svg class="mark" id="mark" viewBox="0 0 560 140" aria-hidden="true">
+    <circle cx="20" cy="94" r="14" style="transform-origin:20px 94px"></circle>
+    <text x="48" y="110">Wordmark</text>
+  </svg>
+  <div class="count" id="count" aria-hidden="true">Loading <b id="num">000</b></div>
+  <div class="rail" id="rail" aria-hidden="true"></div>
+  <button class="skip" id="skip" type="button">Skip intro</button>
+
+<script>
+gsap.registerPlugin(CustomEase, SplitText);
+CustomEase.create("entrance", "0.22, 1, 0.36, 1");
+CustomEase.create("expo", "0.16, 1, 0.3, 1");
+CustomEase.create("move", "0.77, 0, 0.175, 1");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const params = new URLSearchParams(location.search);
+
+const rail = document.getElementById("rail");
+const N = 7;
+const tiles = Array.from({ length: N }, (_, i) => {
+  const t = document.createElement("div");
+  t.className = "tile t" + (i + 1);
+  t.innerHTML = "<span>0" + (i + 1) + "</span>";
+  rail.appendChild(t);
+  return t;
+});
+
+function layout() {
+  const W = innerWidth, H = innerHeight;
+  const w = Math.max(150, Math.min(220, W * 0.165)), h = w * 0.74, gap = 14;
+  const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pad")) || 48;
+  return tiles.map((_, i) => ({ w, h, rx: pad + i * (w + gap), ry: H - h - 92, cx: W / 2 - w / 2, cy: H * 0.66 - h / 2 }));
+}
+
+function boot() {
+  const L = layout();
+  tiles.forEach((t, i) => gsap.set(t, { width: L[i].w, height: L[i].h, x: L[i].cx, y: innerHeight + 40, rotation: gsap.utils.random(-14, 14) }));
+  const split = SplitText.create("#title", { type: "lines", mask: "lines", linesClass: "line" });
+  gsap.set(split.lines, { yPercent: 110 });
+  gsap.set([".links a", ".cta", ".side > *"], { autoAlpha: 0, y: 14 });
+  gsap.set("#logo", { autoAlpha: 0 });
+
+  const counter = { v: 0 };
+  const num = document.getElementById("num");
+  const tl = gsap.timeline({ defaults: { ease: "entrance" } });
+
+  tl.to(".mark text", { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut" }, 0)
+    .from(".mark circle", { scale: 0, duration: 0.7, ease: "back.out(2)" }, 0.5)
+    .to(".mark text", { fill: "#ece9e3", strokeWidth: 0, duration: 0.45, ease: "power1.out" }, 1.15)
+    .to(counter, { v: 100, duration: 2.5, ease: "power1.inOut", onUpdate: () => (num.textContent = String(Math.round(counter.v)).padStart(3, "0")) }, 0)
+    // deal: cards fly up into a loose stack, then spread into the rail
+    .to(tiles, { y: (i) => L[i].cy + i * -3, duration: 0.7, stagger: 0.07, ease: "expo" }, 0.85)
+    .to(tiles, { x: (i) => L[i].rx, y: (i) => L[i].ry, rotation: 0, duration: 1.0, stagger: { each: 0.05, from: "end" }, ease: "move" }, 1.75)
+    .to("#count", { autoAlpha: 0, duration: 0.3 }, 2.55)
+    .to("#skip", { autoAlpha: 0, duration: 0.3 }, 2.55)
+    // the cut that is not a cut: loader lifts while the mark flies into the nav
+    .to("#loader", { clipPath: "inset(0 0 100% 0)", duration: 1.05, ease: "move" }, 2.6)
+    .add(() => {}, 2.6);
+
+  // mark to logo: measured at that moment
+  tl.add(() => {
+    const m = document.getElementById("mark").getBoundingClientRect();
+    const l = document.getElementById("logo").getBoundingClientRect();
+    const s = l.width / m.width;
+    const dx = (l.left + l.width / 2) - (m.left + m.width / 2);
+    const dy = (l.top + l.height / 2) - (m.top + m.height / 2) + 3;
+    gsap.to("#mark", { x: "+=" + dx, y: "+=" + dy, scale: s, color: "#141414", duration: 1.0, ease: "expo" });
+    gsap.to(".mark text", { fill: "#141414", duration: 0.6, delay: 0.2 });
+    gsap.to("#mark", { autoAlpha: 0, duration: 0.25, delay: 0.95 });
+    gsap.to("#logo", { autoAlpha: 1, duration: 0.25, delay: 0.95 });
+  }, 2.6);
+
+  tl.to(split.lines, { yPercent: 0, duration: 1.1, stagger: 0.09 }, 2.95)
+    .to([".links a", ".cta"], { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05 }, 3.2)
+    .to(".side > *", { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08 }, 3.35)
+    .to(tiles, { x: "-=120", duration: 6, ease: "none" }, 2.9);
+
+  const finish = () => tl.progress(1);
+  if (reduce) finish();
+  document.getElementById("skip").addEventListener("click", finish);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
+}
+
+if (params.has("rec")) window.startDemo = boot;
+else document.fonts.ready.then(boot);
+</script>
+</body>
+</html>
