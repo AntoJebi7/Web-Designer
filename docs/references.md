@@ -14,6 +14,7 @@ Award galleries readable by an agent (robots.txt allows these paths):
 | Recent (formerly Godly) | Playwright | No feed |
 | One Page Love | RSS feed | An MCP is announced, not yet installable |
 | Curated | Firecrawl provider `curated-design` | Typed data with videos |
+| Obsydian | Public previews at `obsydian.website/library?category=<name>`; the prompts need the user's account | Use the previews as visual references; use a prompt only when the user has copied it in from their own account |
 
 **Top five for "restaurant 3D", automatically:** take the category tag list, intersect it with the `webgl`, `3d` and `three-js` lists, rank by award level (Site of the Month, Site of the Day, Honorable Mention) and date, then open each live site with Playwright at 390px and 1440px to confirm it still works. Fill gaps from MotionSites, Curated and Codrops.
 
