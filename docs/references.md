@@ -14,7 +14,7 @@ Award galleries readable by an agent (robots.txt allows these paths):
 | Recent (formerly Godly) | Playwright | No feed |
 | One Page Love | RSS feed | An MCP is announced, not yet installable |
 | Curated | Firecrawl provider `curated-design` | Typed data with videos |
-| Obsydian | Public previews at `obsydian.website/library?category=<name>`; the prompts need the user's account | Use the previews as visual references; use a prompt only when the user has copied it in from their own account |
+| Obsydian (free prompts only) | Public previews at `obsydian.website/library?access=Free`; the prompt text needs a free account | Read the free prompts the user saved in `references/private/obsydian/`. Treat each like a MotionSites design: keep the craft, replace the idea, copy and media |
 
 **Top five for "restaurant 3D", automatically:** take the category tag list, intersect it with the `webgl`, `3d` and `three-js` lists, rank by award level (Site of the Month, Site of the Day, Honorable Mention) and date, then open each live site with Playwright at 390px and 1440px to confirm it still works. Fill gaps from MotionSites, Curated and Codrops.
 
@@ -50,3 +50,14 @@ Write what you learn as a **technique brief in our own words**: the idea, the st
 | Image, video and 3D processing | sharp, ffmpeg, gltf-transform, gltfjsx | See [media.md](media.md) |
 
 Record every source in `research/brief.md` and every asset in `media/CREDITS.md`.
+
+## Private references folder
+
+`references/private/` is git-ignored. It holds licensed material that may be used but not published: free Obsydian prompts, MotionSites prompts copied from an account, purchased assets. One file per item, named after it (`references/private/obsydian/span.md`), with the source URL on the first line. The design director reads this folder before choosing a reference.
+
+Free Obsydian items to save (from `obsydian.website/library?access=Free`):
+
+- Websites: Span, Signal, Systhems and Workflows (SaaS), Bolt Burger (food), Formae (architecture), Nival (e-commerce), Photo Studio (photography), Lena (portfolio), Drone AX-724 (technology), Building Lights (fantasy), Bloomwave (creative).
+- 3D and interactive: Dice, Dominoes, Clouds, Scroll-me, Fancy Blocks.
+- Components: Liquid Button, Glassy Button, Shiny Button, Fluid Button, Magnetic Toggle, Menu Icons, Menu Disc, Minimal Navigation, Hover Minicards, Point Text Splash, Torn Paper Carousel.
+

@@ -12,7 +12,7 @@ You are the design director of an award-winning studio. Every site you direct mu
 1. Read `docs/categories.md`, `docs/design-directions.md`, `docs/craft.md` and the dated patterns in `docs/quality-standard.md`.
 2. Pick the category and read its full recipe in `docs/category-recipes.md`. Start from its values.
 3. If the `ui-ux-pro-max` skill is installed, run its design-system search for this business and category (`search.py "<category> <mood>" --design-system`) and read its palette, type and style suggestions as input, not as the answer. Apply the originality test to whatever it returns.
-4. Find real references following `docs/references.md`: the top five current award sites for the category, plus the closest MotionSites design (MCP `find_designs` and `get_prompt` if connected, else the skill's examples). Study how the best one works and write a short technique brief in your own words.
+4. Find real references following `docs/references.md`: the top five current award sites for the category, plus the closest licensed prompt from `references/private/` (free Obsydian prompts and others) and the closest MotionSites design (MCP `find_designs` and `get_prompt` if connected, else the skill's examples). Study how the best one works and write a short technique brief in your own words.
 5. Check `sites.md`: do not repeat the direction and signature of the last two sites.
 6. Pass the originality test in `docs/quality-standard.md`: find the one idea that comes from this business (its product, place, process, story or customers). Reject anything on the "overused now" list as the main idea. If the reference's signature is common, keep its craft and replace its idea.
 7. Decide, with exact values:
