@@ -31,6 +31,7 @@ Corrections an owner made while watching a full build live (December 2026). Each
 - **Full-screen video needs full-screen files.** Small card clips (432x768) stretched to a full-screen scene looked blurry. Any clip shown at full width gets its own cut at 1600x900 or larger, from the HD source, landscape framed (never a vertical clip cropped to landscape).
 - **Slow down the hero moments.** A scroll scene that races past loses its effect. Give the middle of a long scene a slow-motion stretch (eased progress, slowed clip playback) and keep the ends brisk.
 - **No meaningless gimmicks.** A film "FR 000" frame counter meant nothing to a patient and was removed. Every on-screen element must mean something to the visitor.
+- **No black buttons or black cards.** Buttons and cards use the brand colours (accent fill or outline, light card grounds). Dark ink is for text only, never as a button fill or a card background.
 - **No decorative dots on buttons.** Use the site's standard button (label plus arrow). One button style per site.
 - **A scene's last frame is a designed frame.** Plain text on an empty screen after a big scene felt unfinished. Resolve it into a picture (for example the three clips as a triptych under the line and the button).
 - **Frames that grow to full bleed lose their corners.** Animate the radius to 0 as the scale reaches 1, or the page colour shows at the corners.
