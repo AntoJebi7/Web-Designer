@@ -9,7 +9,7 @@ Written from a public preview of a free-to-view studio template (December 2026);
 ```text
 Build a section for {business} on GSAP:
 
-1. A single line of {2 to 4 words that say what the business does}, set huge (about 22vw), heavy weight, tight tracking, running as a seamless horizontal marquee behind everything (duplicate the line; loop xPercent -50; about 30s per loop). Scroll velocity speeds it up and flips its direction briefly (ScrollTrigger getVelocity, eased back).
+1. A single line of {2 to 4 words that say what the business does}, set huge (about 22vw), heavy weight, tight tracking, running as an endless horizontal marquee behind everything (duplicate the line; loop xPercent -50; about 30s per loop). Scroll velocity speeds it up and flips its direction briefly (ScrollTrigger getVelocity, eased back).
 2. A centred stack of {3 to 4} photo cards ({the business's own photos}), each about 34vw wide on desktop, 78vw on phones, aspect 4:3, radius 12px, each with its own fixed rotation (-6, 3, -2, 5 degrees) and offset (10 to 24px), soft layered shadow.
 3. Shuffle: every 2.8s (pause on hover and when off screen) the top card slides 110% to one side with a small turn, drops to the back of the stack and returns, while the others step forward one place. A pointer drag throws the top card the same way.
 4. On entry the cards fall in from above one by one (0.12s stagger, slight overshoot) and the word fades from 0 to full.
