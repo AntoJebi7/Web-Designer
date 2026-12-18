@@ -9,6 +9,19 @@ Two rules for every item:
 
 The method behind each item is in [strategy.md](strategy.md).
 
+## The 6-point first message
+
+Send this short list first, in the intake message. The full tiers below follow only after handover.
+
+1. **Business details:** name, address, phone, email and hours.
+2. **Photos and brand:** logo, the client's own photos and videos, and any reviews or testimonials to add.
+3. **Domain access:** for both the development (preview) site and the live production site.
+4. **CMS:** does the client need a content editor to update the site themselves, or not? This decides whether the build includes a CMS.
+5. **Form responses:** where form submissions go (which email, phone or sheet).
+6. **Analytics:** which analytics they want, for example Microsoft Clarity, Google Analytics, or none.
+
+The build starts at once and never waits for these answers; missing items go into `NEEDS.md`.
+
 ## Tier 1: needed now
 
 | # | What to give | Why | How |
