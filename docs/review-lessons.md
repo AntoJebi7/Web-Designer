@@ -1,6 +1,6 @@
 # Review lessons
 
-Corrections an owner made while watching a full build live (December 2026). Each one is a rule now. Read this before building any section, and check every item before showing work.
+Corrections an owner made while watching a full build live (December 2026). Each one is a rule now. Read this before building any section. Check every item before showing work.
 
 ## Originality
 
@@ -20,7 +20,7 @@ Corrections an owner made while watching a full build live (December 2026). Each
 - **No giant stacked uppercase headings over a long text column.** That read as heavy and dated. Prefer a small label, one strong line and an image-led layout.
 - **Scroll-driven, not auto-playing.** A photo stack that shuffled on a timer was rejected: the owner wanted motion they control by scrolling.
 - **Pinned scenes follow strict rules:**
-  - No dead scroll. The pin length matches the animation, and the end hold is 5% or less. A long tail where nothing moves was the top complaint.
+  - No dead scroll. The pin length matches the animation. The end hold is 5% or less. A long tail where nothing moves was the top complaint.
   - The first frame is never blank. The scene arrives already showing something.
   - When layers stack, only the active layer is visible. A later layer's closed covers once hid two whole phases.
   - Smoothing is tight, so the scene stops when the visitor stops.
@@ -36,7 +36,7 @@ Corrections an owner made while watching a full build live (December 2026). Each
 - **Measure, don't guess.** Scroll the whole page at desktop and phone sizes and record frame times per section. No frame over 50 ms in any section. Fix the worst section first.
 - **One video plays at a time.** Everything pauses off screen. Cap the WebGL pixel ratio near 1.25 on desktop.
 - **No stale triggers.** Pins and lazy images change the page height after load. Re-measure ScrollTrigger when the body height changes. Use an IntersectionObserver for one-time reveals, so a headline never stays hidden on a blank band.
-- **No sideways scroll:** `overflow-x: clip` on `html` and `body` (clip, not hidden, so sticky still works), and find the element that sticks out.
+- **No sideways scroll:** `overflow-x: clip` on `html` and `body` (clip, not hidden, so sticky still works). Then find the element that sticks out.
 - **Layer order:** when a canvas draws images into HTML card slots, the canvas sits above the card backgrounds with `pointer-events: none`, or the cards cover their own photos.
 - **Hydration:** wrap the page content in one element inside `<body>`, so a browser extension that adds a node to the body cannot break hydration.
 
