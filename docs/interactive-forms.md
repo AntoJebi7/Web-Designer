@@ -11,6 +11,7 @@ Replace the plain form wall with a short conversation. People finish more of the
 5. **Smart branching**: skip questions that do not apply.
 6. **Contact details last**, after the visitor has invested in the answers.
 7. **Clear success screen** that says what happens next and when.
+8. **Evidence from Baymard testing:** one "Full name" field, not First and Last (42% typed the full name into "First name"); mark both required and optional fields; accept phone numbers in any format and normalise them on the server; never use placeholder text as the label; keep visible fields per step few, since 10 to 15 at once intimidates people.
 
 ## Build
 

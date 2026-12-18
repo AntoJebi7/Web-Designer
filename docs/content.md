@@ -10,6 +10,21 @@ Words matter as much as visuals. Copy that sounds machine-written ruins a beauti
 - Sentence case for headings and buttons ("Book a site visit", not "Book A Site Visit").
 - Indian or British spelling unless the client uses American.
 
+## Before any copy: positioning and voice
+
+Write these two sheets in `DESIGN.md` first. Copy without them comes out generic.
+
+**Positioning** (April Dunford's five parts):
+1. Competitive alternatives: what customers would do if this business did not exist.
+2. Unique attributes: what it has that those alternatives lack (from the research, with sources).
+3. Value: what those attributes let the customer do or feel.
+4. Best-fit customers: who cares most about that value.
+5. Market category: the frame that makes the value obvious.
+
+**Voice:** three "we are X, not Y" pairs (for example "warm, not cute"), plus how the tone shifts between the hero, the form and an error message.
+
+Evidence to keep in mind: concise, scannable, objective copy measured 47 to 58% better usability than promotional copy in NN/g testing. Readers distrust marketing language. Say what the business is and does on the first screen.
+
 ## No AI slop
 
 Banned words and phrases. If one appears, rewrite the sentence:

@@ -17,15 +17,21 @@ Use the latest stable version of each package. Check the official docs before us
 | Smooth, weighted scrolling | `lenis` |
 | Scroll-linked reveals, pinned sections, horizontal scroll, scrubbed timelines | `gsap` + ScrollTrigger, with `@gsap/react` (`useGSAP`) in React |
 | Split text and per-letter animation | GSAP SplitText (all GSAP plugins are free) |
-| Hover, layout and presence animations, page transitions in React | `motion` (import from `motion/react`) |
+| Hover, layout and presence animations in React | `motion` (import from `motion/react`) |
+| Page transitions and shared-element morphs | React `<ViewTransition>` (built into Next.js App Router with React 19.3, no package needed) |
+| Simple scroll-linked effects (progress bars, fades, parallax) | Native CSS scroll-driven animations (Baseline since October 2026). Keep GSAP for pinning, scrubbed timelines and SplitText |
+| Living hero backgrounds (mesh and grain gradients, liquid metal, god rays, dithering, fluted glass) | Paper Shaders (`@paper-design/shaders-react`, Apache-2.0) |
+| Light WebGL without three.js | OGL (Unlicense) |
 | 3D objects, particles, shader backgrounds | `three` with `@react-three/fiber` and `@react-three/drei` |
 | 3D without writing shader code | Spline (embed), or a scene prompt from GetLayers |
-| Animated icons and small illustrations | Lottie or Rive |
-| Ready-made striking components | Aceternity UI, Magic UI (copy the code in, then restyle to the direction) |
+| Animated icons and small illustrations | dotLottie (MIT runtime). Rive only on a paid plan (free exports carry a splash screen) |
+| Ready-made striking components | Aceternity UI, Magic UI, Cult UI, Motion Primitives, Animata (MIT; copy in, then restyle to the direction). React Bits is fine in client projects but its Commons Clause forbids redistributing it, so never copy it into this public repo |
+| Cinematic camera and keyframe editing | Theatre.js only if needed: no releases since August 2024 |
 
 Rules:
 
-- Lenis and GSAP ScrollTrigger must be synced (drive ScrollTrigger from the Lenis scroll event and one shared `requestAnimationFrame`).
+- Lenis and GSAP ScrollTrigger must be synced: drive Lenis from `gsap.ticker` with `gsap.ticker.lagSmoothing(0)` and call `ScrollTrigger.update` on Lenis scroll, so there is one animation loop.
+- GSAP is 100% free including every plugin (SplitText, ScrollSmoother, MorphSVG, ScrambleText) under its Standard No Charge licence; commercial client work is allowed.
 - Use GSAP for scroll storytelling and Motion for component state. Do not animate the same element with both.
 - Lazy-load anything 3D with `next/dynamic` and `ssr: false`, plus a static fallback image.
 
@@ -35,12 +41,19 @@ Rules:
 |---|---|
 | `react-hook-form` + `zod` | Validation shared by client and server |
 | Server Actions or a route handler | Submit without exposing keys |
-| Resend (or the client's mail provider) | Lead notification email |
+| Resend (or the client's mail provider) | Lead notification email (free: 3,000 a month, 100 a day) |
+| Cloudflare Turnstile | Spam protection without puzzles (free, unlimited) |
 
 ## Measurement
 
-Microsoft Clarity (heatmaps, recordings, custom events). Add Google Analytics 4 or Vercel Analytics only if the client wants them. See [analytics.md](analytics.md).
+Microsoft Clarity (heatmaps, recordings, custom events). For traffic numbers add Umami Cloud (free for one site) or PostHog (free tier); Google Analytics 4 only if the client wants it. Add a consent banner before any of them where the law asks for one (EU; India under the DPDP Rules). `web-vitals/attribution` reports which element made real visitors' INP, LCP or CLS slow. See [analytics.md](analytics.md).
 
 ## Deploy
 
-Vercel by default. Preview deploys for every change; production only after the quality gate.
+Vercel's free Hobby plan is for personal, non-commercial use only. For client sites:
+
+- **Cloudflare Pages (free):** commercial use allowed, 500 builds a month. The default for client sites.
+- **Netlify (free):** commercial use allowed, capped at 300 credits a month.
+- **Vercel Pro:** when the client pays for it.
+
+Preview deploys for every change; production only after the quality gate. After launch, ping IndexNow so Bing and others index the pages fast.

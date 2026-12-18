@@ -7,7 +7,8 @@ SEO gets the site ranked in Google results. GEO (generative engine optimisation)
 - [ ] Unique `<title>` and meta description on every page (Next.js Metadata API)
 - [ ] Canonical URL, `lang` attribute, semantic HTML (one `h1`, ordered headings)
 - [ ] `sitemap.xml` and `robots.txt` generated (`app/sitemap.ts`, `app/robots.ts`)
-- [ ] `llms.txt` at the root: a short plain summary of the business, services and key pages
+- [ ] `llms.txt` at the root: a short plain summary of the business, services and key pages. Cheap to add and some AI tools read it, but Google says Search ignores it: never sell it as a ranking factor
+- [ ] IndexNow key file and a ping on publish; Bing Webmaster Tools (its AI Performance report shows Copilot citations) and Search Console (Generative AI performance report) connected
 - [ ] Open Graph and Twitter card images
 - [ ] JSON-LD schema: `Organization` or `LocalBusiness`, `Service` per service, `FAQPage`, `BreadcrumbList`; `Review` or `AggregateRating` only with real reviews
 - [ ] One page per service, never all services on one page

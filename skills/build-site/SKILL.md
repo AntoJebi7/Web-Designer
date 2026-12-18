@@ -43,7 +43,7 @@ Spawn `copywriter`. In the same turn, start the foundation yourself:
 - Next.js (App Router, TypeScript), Tailwind, shadcn/ui, Lenis, GSAP + ScrollTrigger + `@gsap/react`, Motion, React Hook Form + Zod, Lucide. Three, R3F and drei only if the signature uses 3D.
 - Tokens in CSS variables from `DESIGN.md`: colours (HSL triplets), fonts, spacing, radius, easing, durations.
 - Root layout: `next/font`, background colour as the first CSS rule, Lenis synced with ScrollTrigger, Clarity and `track()` ([docs/analytics.md](../../docs/analytics.md)), nav and footer.
-- The hero, with its signature technique, to full quality. It sets the language every section follows. Use the `motionsites-web-builder` techniques and the GSAP skills if installed.
+- The hero, with its signature technique, to full quality, with its mobile version from [docs/responsive.md](../../docs/responsive.md). It sets the language every section follows. Use the `motionsites-web-builder` techniques and the GSAP skills if installed.
 - `app/sitemap.ts`, `app/robots.ts`, `public/llms.txt`, metadata, Open Graph image, JSON-LD for the business type. `.env.example` with names only.
 
 When the copywriter returns, put its headline into the hero and check the hero at 390px and 1440px.
