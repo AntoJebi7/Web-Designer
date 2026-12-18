@@ -2,7 +2,7 @@
 
 What the growth strategist sets up on every site and runs every month after launch: measurement, consent, search and AI visibility, lead delivery, integrations, legal pages and operations. The `growth-strategist` agent ([agents/growth-strategist.md](../agents/growth-strategist.md)) follows this file. What the owner has to give is in [onboarding.md](onboarding.md).
 
-Evidence and full code: [growth_analytics_tracking.md](../research/notes/growth_analytics_tracking.md), [growth_search_ai_visibility.md](../research/notes/growth_search_ai_visibility.md), [growth_integrations_operations.md](../research/notes/growth_integrations_operations.md). Dated December 2026. A figure marked "(check)" came from a secondary source or changes often: read the vendor page before quoting it to a client.
+Evidence and full code: [growth_analytics_tracking.md](../research/notes/growth_analytics_tracking.md), [growth_search_ai_visibility.md](../research/notes/growth_search_ai_visibility.md), [growth_integrations_operations.md](../research/notes/growth_integrations_operations.md). Dated December 2026; vendor and legal facts below were checked against the linked primary pages on 18 December 2026. A figure marked "(check)" came from a secondary source or changes often: read the vendor page before quoting it to a client.
 
 Three rules run through everything:
 
@@ -62,7 +62,7 @@ UTM rules for the owner's links: lowercase, words joined by `_`. `utm_medium` mu
 ### Ads tags (tier 2 only)
 
 - Fire conversions after the server confirms the save, never on click. One `lead.id` (UUID) goes everywhere: Ads `transaction_id`, Meta `event_id`, Clarity identify.
-- Google Ads: `gtag('set', 'user_data', ...)` before the conversion event; gtag hashes it. Since April 2026 enhanced conversions for web and leads are one setting; since 15 June 2026 offline imports go through the Data Manager API. Small accounts can import the GA4 `generate_lead` key event instead.
+- Google Ads: `gtag('set', 'user_data', ...)` before the conversion event; gtag hashes it. Since April 2026 enhanced conversions for web and leads are one setting; since 15 June 2026 new offline imports go through the Data Manager API ([Google Ads Help](https://support.google.com/google-ads/answer/15713840)). Small accounts can import the GA4 `generate_lead` key event instead.
 - Meta: Pixel `Lead` with `eventID` plus a server Conversions API call with the same `event_id` and SHA-256 hashed email and phone, sent only when ad consent was granted. Check Event Match Quality after a week.
 - A click on Call or WhatsApp is intent, not a lead: key event, lower value than a form.
 
@@ -76,7 +76,7 @@ window.clarity = window.clarity || function () { (window.clarity.q = window.clar
 
 Use a separate project for staging or no Clarity outside production.
 
-**Consent v2.** Since 31 October 2025 Clarity needs a consent signal for EEA, UK and Swiss visits. Without one it runs in no-consent mode: no cookies, a new ID per page view, so multi-page sessions and returning visitors are lost.
+**Consent v2.** Since 31 October 2025 Clarity needs a consent signal for EEA, UK and Swiss visits ([Clarity docs](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2)). Without one it runs in no-consent mode: no cookies, a new ID per page view, so multi-page sessions and returning visitors are lost.
 
 ```js
 window.clarity("consentv2", { ad_Storage: "granted", analytics_Storage: "granted" });
@@ -98,7 +98,7 @@ Keys are case sensitive (`ad_Storage`, `analytics_Storage`). The v1 `clarity("co
 
 **The under-18 rule.** Microsoft forbids Clarity on sites or apps that target users under 18. Schools, children's classes, toy shops for kids: no Clarity, no pixels; a cookieless counter only.
 
-**Export job.** The Data Export API allows 10 requests per project a day, the last 1 to 3 days only, 3 dimensions, 1,000 rows, no paging. So history needs a daily job: a GitHub Actions cron or Apps Script calls `project-live-insights?numOfDays=1` with dimensions `Source`, `Device`, `URL` once a day and appends rows to a Google Sheet that Looker Studio reads. The token (Settings > Data Export, admin only) lives in the job's secrets, never in the Sheet.
+**Export job.** The Data Export API allows 10 requests per project a day, the last 1 to 3 days only, 3 dimensions, 1,000 rows, no paging ([Clarity docs](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-data-export-api)). So history needs a daily job: a GitHub Actions cron or Apps Script calls `project-live-insights?numOfDays=1` with dimensions `Source`, `Device`, `URL` once a day and appends rows to a Google Sheet that Looker Studio reads. The token (Settings > Data Export, admin only) lives in the job's secrets, never in the Sheet.
 
 **After launch.** The official Clarity MCP server (`@microsoft/clarity-mcp-server`, OAuth sign-in) lets the agent ask "mobile recordings with rage clicks on /contact in the last 3 days" and fix the cause. Clarity's GA4 integration and AI Visibility (citations, plus AI bot crawling when a CDN is connected) need the owner to authorise them.
 
@@ -109,11 +109,11 @@ Keys are case sensitive (`ad_Storage`, `analytics_Storage`). The v1 `clarity("co
 1. **Domain property** (`example.com`) verified by DNS TXT. It covers every protocol and subdomain, survives redesigns and is the top-level property the branded filter and the AI setting need. Leave the TXT record in place for good. The HTML meta tag (Next.js `metadata.verification`) is the fallback only when nobody can touch DNS.
 2. Submit `sitemap.xml`.
 3. Add the agent's service account email as a Restricted user (Full if it must submit sitemaps). Pulls then run from CI with no browser login.
-4. **Settings > Search generative AI: confirm "Include". Check this on every launch** and record it in `review/growth.md`. A site set to Exclude gets no AI Overviews, AI Mode or Discover AI impressions. The setting reached every site on 31 August 2026; default is Include.
+4. **Settings > Search generative AI: confirm "Include". Check this on every launch** and record it in `review/growth.md`. A site set to Exclude gets no AI Overviews, AI Mode or Discover AI impressions. The setting reached every site on 31 August 2026; default is Include; a child property inherits from its parent unless overridden. A change takes a few days. It is not a ranking signal and does not control training (that is Google-Extended) ([Search Console Help](https://support.google.com/webmasters/answer/16908024)).
 5. Associations: GA4, the YouTube channel and platform properties for the brand's social profiles.
 6. URL Inspection on the home page and three key pages; request indexing on launch day.
 
-The API (`searchanalytics.query`) returns 25,000 rows a request, 16 months of data, about 2 days lag. `scope: "generativeAi"` gives AI feature clicks, impressions and CTR by page, country, device and date (no query rows, no position; history from 18 May 2026). `type: "webMultimodal"` covers Lens and Circle to Search. There is no official Search Console MCP: use a small first-party script with a service account rather than a hosted third-party MCP that would read the client's data.
+In the UI, the Search generative AI performance report (all sites since 31 August 2026) shows impressions by page, country, device and date, for Search and Discover ([Search Central blog](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)). The API (`searchanalytics.query`) returns up to 25,000 rows a request (page with `startRow`), 16 months of data, about 2 days lag. `scope: "generativeAi"` (added 9 December 2026) gives AI feature clicks, impressions and CTR by page, country, device and date (no query rows, no position; AI Overviews and AI Mode are not split; history from 18 May 2026). `type: "webMultimodal"` covers Lens, Circle to Search and image uploads ([API reference](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)). There is no official Search Console MCP: use a small first-party script with a service account rather than a hosted third-party MCP that would read the client's data.
 
 ### 3.2 The analyses
 
@@ -137,8 +137,8 @@ Regex buckets for the Performance filter (RE2, queries are lowercase): questions
 Bing grounds Copilot and several third-party assistants, so Bing indexing is AI visibility.
 
 - Set up by **importing from Search Console** (sites and sitemaps in one step). Turn on IndexNow. Generate an API key (Settings > API access) for query and page stats. Import Bing Places from the Business Profile.
-- **AI Performance** shows citations, cited pages, grounding queries and, since June 2026, Intents, Topics, Citation Share and Compare. UI and CSV only, no API: the monthly routine asks the owner for the CSV or uses a logged-in session. Citations are not clicks. A small site with no grounding queries is not penalised.
-- From 1 February 2027 Bing honours `User-Agent: __usage_ai-training` in robots.txt and page-level `<meta name="Bingbot" content="ai-grounding:disallow">`. Never put `ai-grounding:disallow` on a business's service pages.
+- **AI Performance** (public preview since February 2026) shows citations, cited pages, grounding queries and, since June 2026, Intents, Topics, Citation Share and Compare ([Bing blog](https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare)). UI and CSV only, no API: the monthly routine asks the owner for the CSV or uses a logged-in session. Citations are not clicks. A small site with no grounding queries is not penalised.
+- From 1 February 2027 Bing honours the shared `__usage_ai-training` robots.txt token (an IETF draft that Google, OpenAI and Anthropic also said on 30 October 2026 they will honour; Google aims for 2027). Grounding in Copilot answers is a separate, page-level-only Bing preference (meta tag or `X-Robots-Tag`; exact syntax: check Bing's docs before use). From 1 March 2027 Bing stops reading `noarchive` and `nocache` as AI preferences, so sites that used them must move to the new controls. Never block grounding on a business's service pages.
 
 ### 3.4 AI crawlers and robots.txt
 
@@ -154,11 +154,11 @@ Generate `app/robots.ts` so it lives in version control. Default for a business 
 
 ### 3.5 Cloudflare and WAF bot settings
 
-The CDN can silently override robots.txt. Since 15 September 2026 Cloudflare groups bots into Search, Training and Agent buckets. Bot Fight Mode can challenge PerplexityBot even with a skip rule (check). After onboarding a domain, open Security > Bots and allow the search and answer bots. On Vercel or another WAF, allow verified bots by their published IP ranges (`openai.com/searchbot.json`, `perplexity.ai/perplexitybot.json`). In the first week, confirm 200 responses to OAI-SearchBot, PerplexityBot and Claude-SearchBot in the logs.
+The CDN can silently override robots.txt. Since 1 July 2026 Cloudflare groups AI bots into Search, Agent and Training, each set to block everywhere, block only on pages with ads, or allow, on every plan including Free. Domains onboarded from 15 September 2026 start with Training and Agent blocked on pages with ads and Search allowed ([Cloudflare changelog](https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/)). After onboarding a domain, open the AI bot traffic settings and set Search to allow; Agent covers ChatGPT-User, Claude-User and Perplexity-User fetches, so allow it for a business that wants to be recommended. Bot Fight Mode runs outside the rules engine: WAF skip rules cannot exempt anything from it. If it challenges an answer bot, turn it off or use Super Bot Fight Mode with a skip rule ([Cloudflare docs](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/)). On Vercel or another WAF, allow verified bots by their published IP ranges (`openai.com/searchbot.json`, `perplexity.ai/perplexitybot.json`). In the first week, confirm 200 responses to OAI-SearchBot, PerplexityBot and Claude-SearchBot in the logs.
 
 ### 3.6 Structured data that still works
 
-Structured data is not needed for AI features and there is no special AI schema. Use it for rich results and entity clarity.
+Structured data is not needed for AI features and there is no special AI schema; Google Search also ignores `llms.txt` and other AI text files ([Google](https://developers.google.com/search/docs/appearance/ai-features)). Use structured data for rich results and entity clarity.
 
 | Use | Gets |
 |---|---|
@@ -168,7 +168,7 @@ Structured data is not needed for AI features and there is no special AI schema.
 | `Product` with `Offer`, shipping and return policy; `aggregateRating` from real customer reviews of the product | Product snippets, merchant listings |
 | `Event`, `Course` (3 or more on a summary page), `VideoObject`, `Article` with author, `ProfilePage`, `SoftwareApplication` | Their rich results |
 
-- **FAQ rich results are gone**: Google stopped showing them on 7 May 2026 and removed the docs on 12 June 2026. HowTo went in 2023. Keep visible FAQ sections because people and AI answers use them. `FAQPage` markup earns no rich result; keep it only as a light hint of question and answer structure, never sell it as a search feature.
+- **FAQ rich results are gone**: Google stopped showing them on 7 May 2026 and removed the docs on 15 June 2026 ([Google](https://developers.google.com/search/docs/appearance/structured-data/faqpage)). HowTo went in 2023. Keep visible FAQ sections because people and AI answers use them. `FAQPage` markup earns no rich result; keep it only as a light hint of question and answer structure, never sell it as a search feature.
 - **No self-serving review stars.** `Review` or `AggregateRating` about the business on its own `LocalBusiness` or `Organization` pages is ignored by Google, even through an embedded widget. Stars stay possible on `Product`, `Course` and similar items.
 - Type JSON-LD with `schema-dts` so mistakes fail the build; test with the Rich Results Test and the Schema Markup Validator; watch Search Console Enhancements after launch.
 
@@ -176,11 +176,11 @@ Structured data is not needed for AI features and there is no special AI schema.
 
 The local pack, Maps and the facts Gemini uses for "Ask" answers in Maps come from here.
 
-- Owner claims and verifies (usually a short video of premises and signage), then adds the operator as **Manager**.
+- Owner claims and verifies (usually an unedited phone video of at least 30 seconds showing the location, signage and proof of management), then adds the operator as **Manager**. Edits to name, address, category or hours can trigger re-verification, so settle them before launch ([Business Profile Help](https://support.google.com/business/answer/14271705)).
 - Name exactly as on signage: keywords in the name risk suspension. The primary category is the strongest local factor.
 - Services with prices or "from" prices, products or menu, booking link, hours and festival hours, attributes, website URL with `?utm_source=gbp&utm_medium=organic`.
 - Real photos, new ones monthly. One or two posts a month.
-- Q&A was retired in late 2025 in most markets (some reports say it is back in places: check the live profile). Put the answers on the profile and on the site's service and FAQ pages, because Gemini reads those and the reviews.
+- The Q&A API shut on 3 November 2025 and public Q&A was removed from many profiles, replaced in places by Gemini answers in Maps (secondary reports; check the live profile). Put the answers on the profile and on the site's service and FAQ pages, because Gemini reads those and the reviews.
 - NAP (name, address, phone) lives once in `site.config.ts`; footer, contact page and JSON-LD render from it. Copy the same NAP to Bing Places, Apple Business Connect, Facebook, Instagram, LinkedIn, WhatsApp Business and the one vertical directory that matters (Practo, Zomato, Justdial, Clutch and similar).
 - Skip the Business Profile API for a single business: access needs an application and takes weeks. The agent drafts posts and replies; the owner pastes them.
 
@@ -207,7 +207,7 @@ Each lead record holds the form fields plus `submission_id`, `submitted_at`, `pa
 
 | Store | When | Notes |
 |---|---|---|
-| Resend email to owner | Always | `replyTo` set to the lead. Free: 3,000 a month, 100 a day |
+| Resend email to owner | Always | `replyTo` set to the lead. Free: 3,000 a month, 100 a day, 3 domains ([pricing](https://resend.com/pricing)) |
 | Google Sheet | One-person local business | Apps Script `doPost` with a shared secret, or the Sheets API with a service account |
 | HubSpot free | Sales process, outside India | Forms Submission API (no auth) or a private app token. Contact limits (check) |
 | Zoho CRM free | India, already on Zoho | Use the `.in` data centre. Free for 3 users (check) |
@@ -248,7 +248,7 @@ Never store card data. Verify every webhook signature. Show total, taxes and ref
 
 ### 4.5 Newsletters
 
-Default Resend Marketing (free to 1,000 contacts, same domain setup as form mail). Brevo for larger lists sent rarely (300 emails a day, check). Kit for creators (check). Always double opt-in: a signed token by email, the contact added only after the click. Marketing mail carries `List-Unsubscribe` and one-click unsubscribe headers. Lead magnets (a price guide, a checklist) arrive by email after confirmation, not as an instant download. Never import a list without consent records.
+Default Resend Marketing (free to 1,000 contacts, [pricing](https://resend.com/pricing); same domain setup as form mail). Brevo for larger lists sent rarely (300 emails a day, check). Kit for creators (check). Always double opt-in: a signed token by email, the contact added only after the click. Marketing mail carries `List-Unsubscribe` and one-click unsubscribe headers. Lead magnets (a price guide, a checklist) arrive by email after confirmation, not as an instant download. Never import a list without consent records.
 
 ### 4.6 Reviews on the site
 
@@ -268,10 +268,10 @@ Default Resend Marketing (free to 1,000 contacts, same domain setup as form mail
 | Region | Status | What to do |
 |---|---|---|
 | EU and EEA | GDPR plus ePrivacy: opt-in for non-essential storage, including analytics and replay. The Digital Omnibus exemption is still a proposal | Opt-in banner, Reject as easy as Accept |
-| UK | Data (Use and Access) Act 2025 in force from 5 February 2026 (check): some statistical storage may run without prior consent if users are told and can object. Clarity still enforces consent for UK traffic | Keep opt-in for Clarity and GA4 until the ICO guidance is read for the case |
+| UK | Data (Use and Access) Act 2025: most data protection and privacy changes in force from 5 February 2026 ([GOV.UK](https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement)). Some statistical storage may run without prior consent if users are told and can object. The ICO became the Information Commission on 30 September 2026. Clarity still enforces consent for UK traffic | Keep opt-in for Clarity and GA4 unless the regulator's storage and access guidance clearly covers the case |
 | Switzerland | revFADP; Clarity enforces consent | Treat like the EEA |
-| India | DPDP Rules notified 13 November 2025. Consent Manager provisions from 13 November 2026. Notice, consent, security, breach reporting, erasure and rights from **13 May 2027**. Penalties up to ₹250 crore | Build to it now: itemised notice, unticked marketing box, withdrawal as easy as consent, grievance contact, delete unconverted leads after a stated period, notice in plain English (a scheduled Indian language on request) |
-| US | Opt-out model for businesses above thresholds (about USD 26.6 million revenue, check). Ad pixels count as sharing | If covered: "Do Not Sell or Share" link, honour GPC |
+| India | DPDP Rules notified 13 November 2025 ([PIB](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf)). Consent Manager provisions from 13 November 2026. Notice, consent, security, breach reporting, erasure and rights from **13 May 2027**. Penalties up to ₹250 crore | Build to it now: itemised notice, unticked marketing box, withdrawal as easy as consent, grievance contact, delete unconverted leads after a stated period, notice in plain English (a scheduled Indian language on request) |
+| US | Opt-out model for businesses above thresholds. California: USD 26,625,000 annual revenue for 2025 to 2026, USD 28,488,750 from 1 January 2027 ([CPPA](https://www.cppa.ca.gov/regulations/cpi_adjustment.html)), or data on 100,000+ consumers. Ad pixels count as sharing | If covered: "Do Not Sell or Share" link, honour GPC |
 | Children | Clarity forbids under 18s; COPPA and DPDP need verifiable parental consent | No Clarity, no pixels, cookieless counting only |
 
 **Banner choice.** vanilla-cookieconsent v3 (MIT, small, accessible, translations) is the default. c15t when a React-native banner is wanted. Klaro is a fine alternative. A Google-certified CMP is needed only for sites that show Google ads, which business sites normally do not. Rules: equal-weight Accept and Reject on the first layer, no pre-ticked boxes, a "Cookie settings" link in the footer, choice stored 6 to 12 months with version and time, applied on every page before any tag fires.
@@ -284,12 +284,12 @@ Default Resend Marketing (free to 1,000 contacts, same domain setup as form mail
 
 | Area | Default |
 |---|---|
-| Errors | Sentry free (1 user, 5,000 errors a month, check). `npx @sentry/wizard@latest -i nextjs`, `tunnelRoute`, replays off, low traces rate, `beforeSend` strips form values and emails, alert on new issues only |
-| Uptime | UptimeRobot or Better Stack free. Both frame the free tier as personal use: read the terms or use the paid tier for client work. Monitor the home page with a keyword check, the contact page, `sitemap.xml` and a heartbeat for each scheduled job. Alerts to the agency, owner second |
-| Email DNS | Send from a subdomain (`send.example.com`). Resend's MX and SPF on that subdomain, DKIM at `resend._domainkey`, DMARC at `_dmarc` starting `p=none` with reports, moving to `p=quarantine` after 2 to 4 clean weeks. One SPF record per hostname: never overwrite the root's Workspace or Zoho SPF. Test with mail-tester and Google Postmaster Tools |
+| Errors | Sentry Developer, free: 1 user, 5,000 errors, 50 replays, 1 uptime and 1 cron monitor, 30-day lookback ([pricing](https://sentry.io/pricing/)). `npx @sentry/wizard@latest -i nextjs`, `tunnelRoute`, replays off, low traces rate, `beforeSend` strips form values and emails, alert on new issues only |
+| Uptime | UptimeRobot free now allows commercial and client work: 50 monitors, 5-minute checks, one login ([UptimeRobot](https://help.uptimerobot.com/en/articles/11604710-who-is-uptimerobot-s-free-plan-for)). Better Stack's free tier says personal projects, so pay for it on client sites ([pricing](https://betterstack.com/pricing)). Monitor the home page with a keyword check, the contact page, `sitemap.xml` and a heartbeat for each scheduled job. Alerts to the agency, owner second |
+| Email DNS | Send from a subdomain (`send.example.com`). Resend's MX and SPF on that subdomain, DKIM at `resend._domainkey`, DMARC at `_dmarc` starting `p=none` with reports, moving to `p=quarantine` after 2 to 4 clean weeks. Gmail requires SPF or DKIM from every sender and SPF, DKIM and aligned DMARC from anyone sending 5,000+ a day; keep the spam rate under 0.3% (aim under 0.1%); DKIM 2048-bit where possible ([Google](https://support.google.com/a/answer/81126)). One SPF record per hostname: never overwrite the root's Workspace or Zoho SPF. Test with mail-tester and Google Postmaster Tools |
 | Domain | In the owner's name, auto-renew, registrar lock, 2FA. TTL 300 s during launch. Export the DNS zone into the handover pack |
-| Backups | Git with the owner as a second admin; leads in the store plus the owner's inbox; weekly dataset export if Sanity |
-| CMS | Keystatic (content as files in the repo, best for agents; needs a server route, so not with static export; check recent releases). Sanity free when several editors or a polished image workflow are needed. TinaCMS when the owner insists on click-to-edit. Payload when the agency already runs it for other clients. Owners edit text, prices, team, FAQs, testimonials, hours and posts; layout stays in code |
+| Backups | Git with the owner as a second admin; leads in the store plus the owner's inbox; weekly dataset export if Sanity (`sanity dataset export`). Restore one backup into a scratch branch or dataset at launch and once a year: an untested backup is a hope |
+| CMS | Keystatic (MIT; content as files in the repo, best for agents; needs a server route, so not with static export; actively released but still 0.x, `@keystatic/core` 0.6.10 in November 2026, so pin the version). Sanity free when several editors or a polished image workflow are needed. TinaCMS when the owner insists on click-to-edit. Payload when the agency already runs it for other clients (v3 for client work; v4 is in beta as of December 2026). Owners edit text, prices, team, FAQs, testimonials, hours and posts; layout stays in code |
 
 ## 7. Language
 

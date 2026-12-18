@@ -231,6 +231,9 @@ Skip the other text-to-cad tools (`implicits`, `engineering-drawing`, `fea`, `pc
 | `brand-review` | 6 qa | Brand conformance JSON against the brief | `validate_artifact.py` | Acceptance stays pending until the owner approves |
 | `charles-app-audit` | 6 qa, before launch | Keys, data access, rate limits, consent, payments | Report only; fixes are pre-approved | |
 | `antislop-code` | polish, last | Removes AI-slop comments, keeps useful ones | | |
+| `claude-seo` plugin (MIT, optional install) | 6 qa before launch; `growth-strategist` monthly | Technical SEO, schema, local and GEO audit with a ranked fix plan | `/seo audit <live url>`; fixes go through the normal review | Never its paid DataForSEO or Firecrawl extensions without the owner's yes |
+| `seo-audit`, `schema` (marketingskills, MIT) | 6 qa, `growth-strategist` | Canonicals, redirects, indexing, titles, structured data | Point it at the production URL | |
+| Launch-day tools | 6 qa, after deploy | The proofs in [go-live.md](go-live.md): Lighthouse on every page, links and redirects, headers, mail authentication | `npx unlighthouse --site <url>`; `npx @lhci/cli autorun --collect.url=<url>`; `lychee --verbose old-urls.txt`; `npx linkinator <url> --recurse` | Never sign off launch on the home page's Lighthouse alone |
 
 ## Scripts and commands
 

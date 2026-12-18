@@ -7,7 +7,7 @@ Microsoft Clarity is free and gives heatmaps, session recordings and custom even
 1. Create a project at clarity.microsoft.com and copy the project ID.
 2. Store it as `NEXT_PUBLIC_CLARITY_ID` in the environment, never hard-coded.
 3. Load the Clarity script once in the root layout with `next/script` and `strategy="afterInteractive"`, in production only, with the queue stub before it so early consent calls are not lost.
-4. Send consent with `clarity("consentv2", { ad_Storage, analytics_Storage })` from the consent banner (keys are case sensitive; the old `clarity("consent", true)` is deprecated). Since 31 October 2025 Clarity needs this signal for EEA, UK and Swiss visits; without it Clarity runs in no-consent mode and loses multi-page sessions.
+4. Send consent with `clarity("consentv2", { ad_Storage, analytics_Storage })` from the consent banner (keys are case sensitive; the old `clarity("consent", true)` is deprecated). Since 31 October 2025 Clarity needs this signal for EEA, UK and Swiss visits; without it Clarity runs in no-consent mode and loses multi-page sessions ([Clarity docs](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2)). Check the state in the console with `clarity('metadata', ...)`; check GA4 under Admin > Consent settings ([GA4 Help](https://support.google.com/analytics/answer/14275483)).
 5. Never install Clarity on a site aimed at people under 18: Microsoft forbids it. Use a cookieless counter instead.
 
 The full setup (consent banner, GA4 next to Clarity, funnels, tags, the daily export job, attribution on every lead) is in [strategy.md](strategy.md).

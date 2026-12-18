@@ -141,6 +141,27 @@ Optional: the Google Fonts MCP (`claude mcp add google-fonts -- uvx google-fonts
 | Rich Results Test, Schema Markup Validator | Schema checks |
 | WAVE, axe DevTools | Accessibility checks |
 
+## Launch, SEO and monitoring tools
+
+Used by [go-live.md](go-live.md) and the monthly routine in [strategy.md](strategy.md#8-monthly-routine-and-report). Licences and activity checked on GitHub and npm on 18 December 2026; all were updated within the last month except where noted.
+
+| Tool | Licence | What it gives | Where it plugs in | Run |
+|---|---|---|---|---|
+| `claude-seo` (AgriciDaniel/claude-seo) | MIT | Claude Code plugin: 30 sub-skills for technical SEO, Core Web Vitals, schema, local, GEO and `llms.txt` checks, with a ranked fix plan. No telemetry; DataForSEO and Firecrawl extensions are optional and paid | 1 researcher (old-site baseline), 6 qa (pre-launch), monthly audit | `/plugin marketplace add AgriciDaniel/claude-seo`, `/plugin install claude-seo@agricidaniel-claude-seo`, then `/seo audit <url>`. Read its files first; it sets up its own Python env and headless browser |
+| `seo-audit`, `schema`, `ai-seo`, `analytics`, `conversion-tracking` (coreyhaines31/marketingskills) | MIT | Plain audit workflows: indexing, canonicals, redirects, titles, structured data, AI search, tracking plans | 6 qa, `growth-strategist` | `npx skills add coreyhaines31/marketingskills --skill seo-audit --skill schema --skill ai-seo` |
+| `find-skills` (vercel-labs/skills) | MIT | Searches skills.sh from inside the agent for any missing check | Any step | `npx skills add vercel-labs/skills --skill find-skills` |
+| Firecrawl `seo-audit` | Hosted, paid credits | Crawl-based audit of a live or old site | 1 researcher | Connected skill; daily credits run out, so do not rely on it for launch day |
+| Lighthouse CI (GoogleChrome/lighthouse-ci) | Apache-2.0 | Lighthouse on every deploy with budgets that fail the build | CI, launch day | `npx @lhci/cli autorun --collect.url=https://example.com` |
+| Unlighthouse (harlan-zw/unlighthouse) | MIT | Crawls the whole site and runs Lighthouse on every page | 6 qa, launch day | `npx unlighthouse --site https://example.com` |
+| lychee (lycheeverse/lychee) | Apache-2.0 or MIT | Fast link checker; also checks a list of old URLs for redirects and 404s | Redirect map, launch day | `lychee --verbose old-urls.txt` |
+| linkinator (JustinBeckwith/linkinator) | MIT | Crawls a live site for broken links | Launch day, monthly | `npx linkinator https://example.com --recurse` |
+| axe-core CLI | MPL-2.0 | Accessibility rules, including form labels and errors | 6 qa | `npx @axe-core/cli <url>` |
+| Mozilla HTTP Observatory | Free web tool | Grades security headers | Launch day | developer.mozilla.org/en-US/observatory |
+| Gmail "Show original", mail-tester, Google Postmaster Tools | Free | SPF, DKIM and DMARC pass or fail; spam score (mail-tester gives about 3 free tests a day); Gmail spam rate | Launch day, monthly | Send the auto-reply to a Gmail address and a mail-tester address |
+| UptimeRobot free | Free, commercial use allowed | 50 monitors, 5-minute checks, keyword monitors | Operations | Monitor home (keyword), contact and `sitemap.xml` |
+
+Skipped: google/schemarama (archived in 2024). For schema, use the Rich Results Test, the Schema Markup Validator and `schema-dts` types in the build.
+
 ## Licence traps (hard rules)
 
 - Vercel Hobby: no commercial use, so no client sites on it.

@@ -5,14 +5,15 @@ SEO gets the site ranked in Google results. GEO (generative engine optimisation)
 ## Ship with every site
 
 - [ ] Unique `<title>` and meta description on every page (Next.js Metadata API)
-- [ ] Canonical URL, `lang` attribute, semantic HTML (one `h1`, ordered headings)
+- [ ] Canonical URL (one host: `https`, with or without `www`, the other form redirecting in one hop), `lang` attribute, semantic HTML (one `h1`, ordered headings)
+- [ ] Missing pages return a real 404 status (`notFound()`), never a 200 error page; old URLs redirect in one hop (Next.js `permanent: true` sends 308, which Google treats like 301; [Google](https://developers.google.com/search/docs/crawling-indexing/http-network-errors))
 - [ ] `sitemap.xml` and `robots.txt` generated (`app/sitemap.ts`, `app/robots.ts`)
-- [ ] `llms.txt` at the root: a short plain summary of the business, services and key pages. Cheap to add and some AI tools read it, but Google says Search ignores it: never sell it as a ranking factor
+- [ ] `llms.txt` at the root: a short plain summary of the business, services and key pages. Cheap to add and some AI tools read it, but Google says Search does not use it ([Google](https://developers.google.com/search/docs/appearance/ai-features)): never sell it as a ranking factor
 - [ ] IndexNow key file and a ping on publish
-- [ ] Search Console Domain property verified by DNS TXT, sitemap submitted and **Settings > Search generative AI set to Include** (checked on every launch: Exclude means no AI Overviews or AI Mode). Bing Webmaster Tools imported from Search Console (its AI Performance report shows Copilot citations). Without owner access these stay `TODO(client):` items; see [strategy.md](strategy.md#3-search-and-ai-visibility)
+- [ ] Search Console Domain property verified by DNS TXT, sitemap submitted and **Settings > Search generative AI set to Include** (checked on every launch: Exclude means no AI Overviews or AI Mode; [Search Console Help](https://support.google.com/webmasters/answer/16908024)). Bing Webmaster Tools imported from Search Console (its AI Performance report shows Copilot citations). Without owner access these stay `TODO(client):` items; see [strategy.md](strategy.md#3-search-and-ai-visibility)
 - [ ] Open Graph and Twitter card images
 - [ ] JSON-LD schema: `Organization` or `LocalBusiness`, `Service` per service, `BreadcrumbList`. Never `Review` or `AggregateRating` about the business on its own `LocalBusiness` or `Organization`: Google ignores self-serving stars. Ratings belong on `Product` or `Course` items with real reviews
-- [ ] No promise of FAQ rich results: Google stopped showing them on 7 May 2026. `FAQPage` markup is optional, earns no rich result and is kept only as a light structure hint
+- [ ] No promise of FAQ rich results: Google stopped showing them on 7 May 2026 ([Google](https://developers.google.com/search/docs/appearance/structured-data/faqpage)). `FAQPage` markup is optional, earns no rich result and is kept only as a light structure hint
 - [ ] One page per service, never all services on one page
 - [ ] FAQ section answering what customers actually ask, with the direct answer in the first sentence (for people and AI answers, not for a search feature)
 - [ ] Name, address and phone identical everywhere (site, Google Business Profile, directories)
@@ -47,7 +48,7 @@ Use the `/geo-audit` skill. It checks:
 
 It produces a score out of 100, the top 10 fixes ranked by impact and effort, and, after approval, the files for those fixes.
 
-Ready-made alternatives on skills.sh (read the code before installing): `zubair-trabzada/geo-seo-claude` and `Cognitic-Labs/geoskills`.
+Ready-made alternatives (read the code before installing): `zubair-trabzada/geo-seo-claude`, `Cognitic-Labs/geoskills` and the wider `claude-seo` plugin (MIT; technical SEO, schema, local and GEO audits). See [resources.md](resources.md#launch-seo-and-monitoring-tools). After launch, measure instead of guessing: the Search generative AI performance report in Search Console and Bing's AI Performance report ([strategy.md](strategy.md#31-search-console-setup)).
 
 ## High-intent searches in Search Console
 
