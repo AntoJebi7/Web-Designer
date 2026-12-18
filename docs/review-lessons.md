@@ -24,7 +24,7 @@ Corrections an owner made while watching a full build live (December 2026). Each
   - The first frame is never blank. The scene arrives already showing something.
   - When layers stack, only the active layer is visible. A later layer's closed covers once hid two whole phases.
   - Smoothing is tight, so the scene stops when the visitor stops.
-- **Prices are structured, never one long string in the display face.** Each card has a number, a duration chip, a one-line description, a big price with a small qualifier ("$75" over "1–2 areas · $100 for 3+") and a clear button.
+- **Prices are structured, never one long string in the display face.** Each card has a number, a duration chip, a one-line description, a big price with a small qualifier ("$75" over "1 or 2 areas · $100 for 3+") and a clear button.
 - **Credentials and long lists are not gimmicks.** A pinned deck of flipping ID cards was rejected. Use an editorial list that fills in as it scrolls past.
 
 ## Forms
