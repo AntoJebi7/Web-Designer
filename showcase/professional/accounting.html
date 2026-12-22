@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: accountants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<style>
+:root{--bg:#fff;--ink:#17211C;--soft:#5F6B65;--line:#DDE5E0;--c:#00704A;--tint:#E6F4EC}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Schibsted Grotesk",sans-serif}
+.w{max-width:1360px;margin:auto;padding:0 clamp(20px,4vw,56px)}
+nav{display:flex;gap:32px;align-items:center;height:78px;font-size:15px}nav b{font-size:20px;font-weight:700;letter-spacing:-.03em;margin-right:auto}nav .in{color:var(--c);font-weight:600}
+main{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(28px,5vw,84px);align-items:center;min-height:calc(100svh - 78px);padding-bottom:36px}
+h1{font-size:clamp(42px,5.1vw,74px);line-height:1;letter-spacing:-.045em;font-weight:600}
+.sub{margin:24px 0 30px;font-size:18px;color:var(--soft);max-width:40ch}
+.go{display:inline-flex;height:54px;align-items:center;padding:0 24px;border-radius:27px;background:var(--c);color:#fff;font-weight:600}
+.pr{display:block;margin-top:16px;color:var(--soft);font-size:15px}
+.led{position:relative;height:590px}
+.head,.row,.sum{position:absolute;left:0;right:0;display:grid;grid-template-columns:78px 1fr 130px 104px;gap:14px;align-items:center;padding:0 20px}
+.head{top:0;height:40px;font-size:13px;color:var(--soft)}.head :last-child,.row :last-child,.sum :last-child{text-align:right}
+.row{height:58px;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:8px;font-size:15px;transform-origin:50% 50%}.row em{font-style:normal;justify-self:start;background:var(--tint);color:#0A5A3D;border-radius:5px;padding:3px 9px;font-size:13px;font-weight:500}.row span:first-child{color:var(--soft)}
+.sum{bottom:0;height:82px;background:var(--tint);border-radius:8px;font-weight:600;grid-template-columns:1fr auto}.sum b{font-size:34px;letter-spacing:-.04em;font-weight:600}
+@media(max-width:860px){main{grid-template-columns:1fr}nav a:not(.in){display:none}.head,.row{grid-template-columns:52px 1fr 78px;padding:0 12px;font-size:14px}.row em,.head :nth-child(3){display:none}}
+</style></head><body><div class="w"><nav><b>Tallyroom</b><a href="#s">Services</a><a href="#p">Prices</a><a href="#g">Guides</a><a class="in" href="#in">Client sign in</a></nav>
+<main><div><h1>Your year end, finished by the fifth.</h1><p class="sub">Forward your receipts as they come. We sort them, match them to your bank and close the month in five days.</p><a class="go" href="#b">Book a first call</a><span class="pr">Monthly bookkeeping from $280. No setup fee.</span></div>
+<section class="led" aria-label="A month of books"><div class="head"><span>Date</span><span>Paid to</span><span>Category</span><span>Amount</span></div></section></main></div>
+<script type="module">
+import { start, $, $$, reduce } from "../kit/demo.js";
+const D = [["2 Nov", "City Print Works", "Marketing", 184.2], ["4 Nov", "Northline Energy", "Utilities", 212.65], ["9 Nov", "Rail ticket, client visit", "Travel", 63.4], ["12 Nov", "Desk lamp and chair", "Office", 349], ["18 Nov", "Studio rent", "Rent", 1450], ["23 Nov", "Accounting software", "Software", 38], ["27 Nov", "Courier, two parcels", "Delivery", 27.75]], led = $(".led"), f = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+led.insertAdjacentHTML("beforeend", D.map((r, i) => `<div class="row" style="top:${44 + i * 65}px"><span>${r[0]}</span><b style="font-weight:500">${r[1]}</b><em>${r[2]}</em><span>${f(r[3])}</span></div>`).join("") + `<div class="sum"><span>November, matched to the bank</span><b id="s">$0.00</b></div>`);
+start(() => {
+  const all = D.reduce((a, r) => a + r[3], 0), s = $("#s"), n = { v: 0 }; if (reduce) { s.textContent = f(all); return; }
+  const P = [[-90, 150, -13], [120, 60, 9], [-40, 190, 17], [90, -70, -21], [-110, -60, 6], [70, -150, -8], [-20, -230, 14]], R = $$(".row"), order = [4, 1, 6, 0, 3, 5, 2];
+  const t = gsap.timeline({ defaults: { ease: "power3.out" } });
+  gsap.set(R, { x: (i) => P[i][0], y: (i) => P[i][1], rotation: (i) => P[i][2], scale: 0.82, zIndex: (i) => order[i] }); gsap.set(".row em", { opacity: 0, scale: 0.8 });
+  t.from("h1,.sub,.go,.pr", { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 }, 0).from(R, { opacity: 0, duration: 0.35, stagger: 0.05 }, 0.1).from(".head,.sum", { opacity: 0, duration: 0.5 }, 1.1);
+  R.forEach((r, i) => t.to(r, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.85, ease: "expo.inOut" }, 1.15 + i * 0.13).to($("em", r), { opacity: 1, scale: 1, duration: 0.3 }, 1.95 + i * 0.13));
+  t.to(n, { v: all, duration: 1.5, ease: "power2.inOut", onUpdate: () => { s.textContent = f(n.v); } }, 1.8);
+});
+</script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: apartment building</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#DCE3DF;--ink:#20302B;--soft:#5A6B65;--c:#B8472F}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",sans-serif}
+.w{position:relative;height:100svh;min-height:660px;overflow:hidden}#v{position:absolute;inset:0}
+nav{position:absolute;inset:0 0 auto;padding:26px clamp(20px,4vw,56px);display:flex;gap:32px;z-index:2}nav b{margin-right:auto;font-weight:600;font-size:21px;letter-spacing:-.03em}
+.l{position:absolute;left:clamp(20px,4vw,56px);top:19%;width:min(430px,calc(100% - 40px));z-index:2}
+h1{font-size:clamp(44px,5.4vw,78px);line-height:.95;letter-spacing:-.05em;font-weight:500}.l>p{margin:20px 0 26px;font-size:18px;color:var(--soft);max-width:34ch}
+.u{background:#fff;border-radius:14px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:2px 20px;box-shadow:0 30px 60px -36px rgba(32,48,43,.6)}.u h2{font-size:23px;font-weight:600;letter-spacing:-.03em}.u .p{font-size:23px;font-weight:600;letter-spacing:-.03em}.u span{color:var(--soft)}.u svg{grid-column:1/-1;margin:16px 0 14px;width:100%}.u a{grid-column:1/-1;height:52px;border-radius:9px;background:var(--c);color:#fff;font-weight:600;display:grid;place-items:center}
+.k{position:absolute;right:clamp(20px,4vw,56px);top:76px;display:flex;gap:24px;font-size:14px;z-index:2}.k i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;background:#FFC66B;vertical-align:-1px}.k span+span i{background:#8FA5A3}
+@media(max-width:760px){nav a{display:none}#v{inset:34% 0 0 0}.l{top:11%}.u svg,.l>p{display:none}.u{margin-top:18px;row-gap:4px}.u a{margin-top:12px}.k{top:auto;bottom:22px;right:auto;left:20px;background:#fff;padding:8px 12px;border-radius:8px}#v{inset:42% 0 0!important}}
+</style></head><body><div class="w"><div id="v"></div><nav><b>Canal Row</b><a href="#h">Homes and prices</a><a href="#p">The building</a><a href="#v">Visit</a></nav><div class="l"><h1>Eleven homes are still free.</h1><p>Lit windows are for sale. Choose one to see the plan, the price and the hours of sun.</p>
+<section class="u" aria-live="polite"><h2 id="a">Home 2B</h2><b class="p" id="b">$318,000</b><span id="c">One bedroom, 52 m²</span><span id="d">Sun from 9 am</span><svg viewBox="0 0 380 128" fill="none" stroke="#20302B" stroke-width="2.5"><path id="o" pathLength="1" d="M4 4h372v120H4zM150 4v72M150 104v20M4 76h96M268 4v44M268 76v48M268 76h108"/><path stroke-width="1.5" d="M22 20h52v34H22zM176 92h62v18h-62zM300 20h50v16h-50zM300 94h26v20h-26z"/></svg><a href="#visit">Visit this home</a></section></div><div class="k"><span><i></i>For sale</span><span><i></i>Sold</span></div></div>
+<script type="module">
+import { start, $, reduce, mix, smooth, pointer, recording } from "../kit/demo.js"; import { stage, THREE } from "../kit/scene.js";
+start(() => {
+  const s = stage($("#v"), { fov: 26, at: [15, 9, 27], look: [0, 4.3, 0], shift: 0.2, env: 0.62, sun: [-9, 12, 12], power: 2.7, shadow: 17 }), g = new THREE.Group(); s.scene.add(g); s.ground(0, 0.24);
+  const brick = s.mat("#B66A50", { roughness: 0.9 }), pale = s.mat("#EFEAE0"), dark = s.mat("#2D4640", { roughness: 0.5 }), sold = s.mat("#8FA5A3", { roughness: 0.15, metalness: 0.4 }), water = s.mat("#7FA7A6", { roughness: 0.12, metalness: 0.3 }), leaf = s.mat("#6F9160", { roughness: 0.95 });
+  const free = [2, 4, 5, 8, 11, 12, 14, 17, 19, 21, 23], U = []; s.box(9.4, 8.6, 4.4, brick, [0, 5.1, 0], g); s.box(9.6, 1.1, 4.6, pale, [0, 0.55, 0], g); s.box(9.7, 0.24, 4.7, pale, [0, 9.45, 0], g); s.box(5.4, 1.5, 3, dark, [-0.7, 10.2, -0.3], g); s.box(5.8, 0.14, 3.4, pale, [-0.7, 11, -0.3], g);
+  for (let f = 0; f < 4; f++) for (let i = 0; i < 6; i++) { const k = f * 6 + i, x = -3.85 + i * 1.54, y = 2.1 + f * 2.05, lit = free.includes(k), m = lit ? new THREE.MeshStandardMaterial({ color: "#FFC66B", emissive: "#FFA63D", emissiveIntensity: 0, roughness: 0.3 }) : sold, w = s.box(0.92, 1.36, 0.1, m, [x, y, 2.2], g); s.box(1.08, 0.1, 0.24, pale, [x, y - 0.74, 2.26], g); s.box(1.08, 0.12, 0.16, pale, [x, y + 0.75, 2.24], g); if ((i + f) % 2 === 0) { s.box(1.3, 0.09, 0.8, dark, [x, y - 0.76, 2.6], g); for (let q = 0; q < 7; q++) s.box(0.035, 0.5, 0.035, dark, [x - 0.6 + q * 0.2, y - 0.48, 2.97], g); s.box(1.3, 0.05, 0.06, dark, [x, y - 0.22, 2.97], g); } U.push({ w, m, k, lit }); }
+  for (let f = 0; f < 4; f++) [-1.1, 1.1].forEach((z) => { s.box(0.1, 1.36, 0.92, sold, [4.7, 2.1 + f * 2.05, z], g); s.box(0.2, 0.1, 1.08, pale, [4.76, 1.36 + f * 2.05, z], g); }); s.box(1.2, 1.9, 0.14, dark, [0, 0.95, 2.35], g); s.box(120, 0.08, 3.4, water, [0, 0.02, 6.6]); [[-6.6, 3.6, 1.2], [7, 0.2, 1.05], [-7.9, 1, 1.4]].forEach(([x, z, r]) => { s.mesh(new THREE.CylinderGeometry(0.1, 0.14, 2, 10), dark, [x, 1, z]); s.mesh(new THREE.IcosahedronGeometry(r, 3), leaf, [x, 2.5 + r * 0.3, z]); s.mesh(new THREE.IcosahedronGeometry(r * 0.65, 3), leaf, [x + 0.5, 3.4 + r * 0.3, z]); });
+  const e = { i: 0, on: 0, pick: 0 }; let cur = U[8]; const halo = s.box(1.3, 1.74, 0.06, s.mat("#ffffff", { emissive: "#ffffff", emissiveIntensity: 0.6 }), [0, -9, 0], g);
+  s.draw = (t) => { const i = 1 - Math.pow(1 - e.i, 3), a = mix(-0.15, 0.42, i) + Math.sin(t * 0.3) * 0.02; s.camera.position.set(Math.sin(a) * 32, mix(6, 10, i), Math.cos(a) * 32); s.target.y = 5.6; U.forEach((u) => { if (u.lit) u.m.emissiveIntensity = 0.75 * smooth(Math.min(1, Math.max(0, e.on * 1.8 - (u.k % 6 + (u.k / 6 | 0)) * 0.1))) + (u === cur ? e.pick * 0.7 : 0); }); halo.position.copy(cur.w.position); halo.position.z -= 0.02; halo.scale.setScalar(Math.max(0.001, e.pick)); };
+  const set = (k, v) => { cur = U[k]; ["a", "b", "c", "d"].forEach((id, i) => { $("#" + id).textContent = v[i]; }); if (!reduce) { gsap.fromTo("#o", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut" }); gsap.fromTo("#a,#b,#c,#d", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.04 }); gsap.fromTo(e, { pick: 0 }, { pick: 1, duration: 0.5, ease: "back.out(2)" }); } };
+  // Any lit window can be chosen.
+  const ray = new THREE.Raycaster(), v = new THREE.Vector2(); s.r.domElement.onclick = (q) => { const r = s.r.domElement.getBoundingClientRect(); v.set((q.clientX - r.left) / r.width * 2 - 1, 1 - (q.clientY - r.top) / r.height * 2); ray.setFromCamera(v, s.camera); const h = ray.intersectObjects(U.filter((u) => u.lit).map((u) => u.w))[0], u = h && U.find((x) => x.w === h.object); if (u) set(u.k, [`Home ${(u.k / 6 | 0) + 1}${"ABCDEF"[u.k % 6]}`, "$" + (298 + (u.k / 6 | 0) * 34 + u.k % 6 * 9) + ",000", u.k % 2 ? "Two bedrooms, 74 m²" : "One bedroom, 52 m²", u.k % 6 < 3 ? "Sun from 9 am" : "Sun until 7 pm"]); };
+  if (reduce) { e.i = e.on = e.pick = 1; return; } const t = gsap.timeline({ defaults: { ease: "power3.out" } }), p = pointer(t), at = (k) => ({ getBoundingClientRect() { const r = s.r.domElement.getBoundingClientRect(), q = U[k].w.getWorldPosition(new THREE.Vector3()).project(s.camera); return { left: r.left + (q.x + 1) / 2 * r.width, top: r.top + (1 - q.y) / 2 * r.height }; }, offsetWidth: 0, offsetHeight: 0 });
+  t.to(e, { i: 1, duration: 2.6, ease: "none" }, 0).from("h1,.l>p,.u", { y: 30, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.1).to(e, { on: 1, duration: 1.3, ease: "none" }, 0.5).to(e, { pick: 1, duration: 0.4 }, 1.6);
+  if (recording) { p.to(at(17), 2.8); t.call(() => set(17, ["Home 3F", "$411,000", "Two bedrooms, 74 m²", "Sun until 7 pm"]), null, 2.85); p.to(at(21), 4.3); t.call(() => set(21, ["Home 4D", "$436,000", "Two bedrooms, 74 m²", "Sun all day"]), null, 4.35); }
+});
+</script></body></html>

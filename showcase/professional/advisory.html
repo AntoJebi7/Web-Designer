@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: advisory firm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<style>
+:root{--bg:#F1F2F6;--ink:#15172B;--soft:#5B5F78;--c:#2B2FD6}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Hanken Grotesk",sans-serif}
+.w{max-width:1400px;margin:auto;padding:0 clamp(20px,4vw,56px);position:relative;min-height:100svh;display:flex;flex-direction:column}
+nav{display:flex;gap:34px;align-items:center;height:82px}nav b{font-size:21px;font-weight:600;letter-spacing:-.03em;margin-right:auto}nav a:last-child{color:var(--c);font-weight:600}
+h1{font-size:clamp(46px,7.5vw,112px);line-height:.93;letter-spacing:-.055em;font-weight:400;margin-top:14px;position:relative;z-index:1}
+svg.l{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.end{margin-top:auto;padding-bottom:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}.end h2{font-size:21px;font-weight:600;letter-spacing:-.02em}.end p{color:var(--soft);margin-top:6px;max-width:34ch}.end a{color:var(--c);font-weight:600;display:inline-block;margin-top:10px}
+@media(max-width:860px){nav a:not(:last-child){display:none}svg.l{top:0;height:62svh}.end{grid-template-columns:1fr;gap:20px;margin-top:max(280px,calc(46svh - 100px))}}
+</style></head><body><div class="w"><svg class="l" viewBox="0 0 1280 800" preserveAspectRatio="none" fill="none" aria-hidden="true"><path id="p" stroke="#2B2FD6" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+<nav><b>Fathom and Wells</b><a href="#w">Work</a><a href="#p">Partners</a><a href="#i">Papers</a><a href="#t">Talk to a partner</a></nav>
+<h1>Hard questions.<br>Straight answers.</h1>
+<div class="end"><section><h2>Should we enter this market?</h2><p>Six weeks, two partners and a yes or a no.</p><a href="#1">See the method</a></section><section><h2>Why did the margin fall?</h2><p>We trace it order by order and show you where it went.</p><a href="#2">Read a sample report</a></section><section><h2>Who should run it next?</h2><p>A clear plan for the first hundred days.</p><a href="#3">Meet the partners</a></section></div></div>
+<script type="module">
+import { start, lines, $, reduce, mix } from "../kit/demo.js";
+// One thread. It begins as a knot and is pulled straight: the firm's whole promise in one line.
+const N = 220, K = [], L = [];
+for (let i = 0; i <= N; i++) { const u = i / N, a = u * Math.PI * 2; const s = Math.min(1, Math.min(u, 1 - u) * 5); K.push([mix(-20, 1300, u) * (1 - s) + s * (820 + 300 * Math.sin(a * 5 + 0.6) * Math.cos(a * 1.500)), mix(455, 505, u) * (1 - s) + s * (455 + 128 * Math.sin(a * 7) + 40 * Math.cos(a * 3))]); L.push([mix(-20, 1300, u), 530]); }
+const path = $("#p"), draw = (p) => { let d = ""; for (let i = 0; i <= N; i++) { const q = Math.min(1, Math.max(0, p * 1.6 - (i / N) * 0.6)), e = q * q * (3 - 2 * q); d += (i ? "L" : "M") + mix(K[i][0], L[i][0], e).toFixed(1) + " " + (mix(K[i][1], L[i][1], e) + Math.sin(i * 0.12) * 26 * Math.sin(Math.PI * e)).toFixed(1); } path.setAttribute("d", d); };
+start(() => {
+  if (reduce) { draw(1); return; } draw(0); const s = { p: 0 }, len = path.getTotalLength(), t = gsap.timeline({ defaults: { ease: "power3.out" } });
+  gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+  t.from(lines($("h1")), { yPercent: 108, duration: 1.1, stagger: 0.12 }, 0).to(path, { strokeDashoffset: 0, duration: 1.7, ease: "power1.inOut" }, 0.15).set(path, { strokeDasharray: "none" }, 1.9)
+   .to(s, { p: 1, duration: 1.8, ease: "power2.inOut", onUpdate: () => draw(s.p) }, 2.05).from(".end section", { y: 30, opacity: 0, duration: 0.8, stagger: 0.12 }, 3.1);
+});
+</script></body></html>

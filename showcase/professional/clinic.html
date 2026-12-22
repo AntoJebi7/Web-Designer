@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: dental clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<style>
+:root{--bg:#DFF0EF;--ink:#0B3B40;--soft:#46696C;--c:#0A7C7F;--sun:#FFD84D}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,sans-serif}
+.w{max-width:1360px;margin:auto;padding:0 clamp(20px,4vw,56px)}
+nav{display:flex;gap:32px;align-items:center;height:80px}nav b{font-weight:700;font-size:20px;letter-spacing:-.03em;margin-right:auto}.open{display:inline-flex;gap:9px;align-items:center}.open i{width:9px;height:9px;border-radius:50%;background:#1E9E5A}
+main{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 80px);padding-bottom:40px}
+h1{font-size:clamp(44px,5.6vw,82px);line-height:.98;letter-spacing:-.05em;font-weight:600}h1 .t{display:inline-block;background:var(--sun);border-radius:.16em;padding:.02em .16em .08em}
+.sub{margin:26px 0 0;font-size:19px;max-width:41ch;color:var(--soft)}.how{display:flex;gap:28px;margin-top:40px;font-size:15px}.how b{display:block;font-size:19px;font-weight:600}
+.card{background:#fff;border-radius:22px;padding:28px;box-shadow:0 30px 60px -34px rgba(11,59,64,.45);position:relative;overflow:hidden}
+.card h2{font-size:21px;font-weight:600;letter-spacing:-.02em}.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}
+.d{border-radius:12px;padding:10px 0 12px;text-align:center;font-size:14px;color:var(--soft);background:#F1F7F7;transition:background .25s,color .25s}.d b{display:block;font-size:23px;color:var(--ink);font-weight:600;transition:color .25s}.d[aria-pressed=true]{background:var(--c);color:#CBEDEC}.d[aria-pressed=true] b{color:#fff}.d small{display:block;font-size:12px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.s{height:50px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #CFE2E1;font-weight:600;transition:background .2s,box-shadow .2s}.s[aria-pressed=true]{background:var(--sun);box-shadow:inset 0 0 0 1.5px var(--sun)}
+.who{display:flex;align-items:center;gap:14px;margin-top:20px}.who i{width:46px;height:46px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:600}.who small{display:block;color:var(--soft);font-size:14px}
+.go{display:block;width:100%;height:56px;border-radius:14px;margin-top:20px;background:var(--c);color:#fff;font-weight:600;font-size:17px}
+.done{position:absolute;inset:0;background:var(--c);color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;clip-path:circle(0 at 50% 92%)}.done svg{margin-bottom:auto}.done b{font-size:38px;line-height:1.05;letter-spacing:-.035em;font-weight:600}.done p{margin-top:14px;color:#D5F0EF}
+@media(max-width:860px){main{grid-template-columns:1fr}nav a{display:none}.how{flex-wrap:wrap}}
+</style></head><body><div class="w"><nav><b>Northside Dental</b><a href="#t">Treatments and prices</a><a href="#d">Dentists</a><span class="open"><i></i>Open until 6 pm</span></nav>
+<main><div><h1>A dentist<br>can see you<br><span class="t" id="t">today at 4:20</span></h1><p class="sub">Pick a time and it is yours. No phone queue, no account and a price before we begin.</p><div class="how"><span><b>$65</b>first check</span><span><b>40 minutes</b>with one dentist</span><span><b>Free parking</b>behind the clinic</span></div></div>
+<section class="card" aria-label="Book a visit"><h2>Choose a time</h2><div class="days"></div><div class="slots num"></div><div class="who"><i>AR</i><span><b style="font-weight:600">Dr Ana Reyes</b><small>General dentist, here since 2014</small></span></div><button class="go">Book this visit</button>
+<div class="done" role="status"><svg width="86" height="86" viewBox="0 0 86 86" fill="none" stroke="#FFD84D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path id="ck" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M14 46l20 20 38-44"/></svg><b>Thursday at 10:40 with Dr&nbsp;Reyes</b><p>We sent the details to your phone. Reply to that message to move it.</p></div></section></main></div>
+<script type="module">
+import { start, $, $$, pointer, reduce, recording } from "../kit/demo.js";
+const days = [["Tue", 9, 1], ["Wed", 10, 0], ["Thu", 11, 5], ["Fri", 12, 3], ["Sat", 13, 2]], S = { 0: ["4:20 pm"], 1: [], 2: ["9:00 am", "10:40 am", "11:20 am", "2:00 pm", "3:40 pm"], 3: ["9:40 am", "1:00 pm", "5:20 pm"], 4: ["10:00 am", "11:20 am"] };
+$(".days").innerHTML = days.map(([d, n, c], i) => `<button class="d" aria-pressed="${!i}">${d}<b>${n}</b><small>${c ? c + " free" : "Full"}</small></button>`).join("");
+const pick = (i) => { $$(".d").forEach((b, j) => b.setAttribute("aria-pressed", i === j)); $(".slots").innerHTML = S[i].map((s) => `<button class="s" aria-pressed="false">${s}</button>`).join("") || "<span>Try the next day.</span>"; if (!reduce) gsap.from(".s", { y: 14, opacity: 0, duration: 0.4, stagger: 0.04, ease: "power3.out" }); $$(".s").forEach((b) => { b.onclick = () => slot(b); }); };
+const slot = (b) => { $$(".s").forEach((x) => x.setAttribute("aria-pressed", x === b)); };
+const book = () => { if (!$('.s[aria-pressed="true"]')) return; gsap.to(".done", { clipPath: "circle(150% at 50% 92%)", duration: reduce ? 0 : 0.8, ease: "power3.inOut" }); gsap.to("#ck", { strokeDashoffset: 0, duration: 0.5, delay: 0.5, ease: "power2.out" }); };
+$$(".d").forEach((b, i) => { b.onclick = () => pick(i); }); $(".go").onclick = book; pick(0);
+start(() => {
+  if (reduce) return; const t = gsap.timeline({ defaults: { ease: "power3.out" } }), p = pointer(t);
+  t.from("h1,.sub,.how>span", { y: 26, opacity: 0, duration: 0.8, stagger: 0.07 }, 0).from(".card", { y: 70, opacity: 0, duration: 0.9 }, 0.15);
+  if (!recording) return;
+  p.to($$(".d")[2], 1.5); t.call(() => pick(2), null, 1.55); t.call(() => { gsap.to("#t", { opacity: 0, y: -10, duration: 0.18, onComplete() { $("#t").textContent = "Thursday at 10:40"; gsap.fromTo("#t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }); } }); }, null, 2.6);
+  p.to({ getBoundingClientRect: () => $$(".s")[1].getBoundingClientRect(), offsetWidth: 150, offsetHeight: 50 }, 2.6); t.call(() => slot($$(".s")[1]), null, 2.65); p.to($(".go"), 3.6); t.call(book, null, 3.65); p.hide(4);
+});
+</script></body></html>

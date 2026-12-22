@@ -20,6 +20,23 @@ Reusable briefs in [docs/prompts/](../docs/prompts/README.md), written in our ow
 | [film-reel-sections.md](../docs/prompts/film-reel-sections.md) | Full-page brief | A site that plays like a film reel: a curtain opens through a shaped window, six sections with six different scroll behaviours, every entrance rewinds on the way up | Shaped-window curtain opening, Hero camera dive, Word spread, Zoom-through hand-off, Curtain lens, Page closes into a card, Velocity corner mark |
 No prompt template exists yet for forms, layout, type and colour or phone versions: those are built from the docs linked in each row.
 
+## Professional websites
+
+Openings where the company's own work is the show. Plans for 12 kinds of business are in [professional-sites.md](../docs/professional-sites.md).
+
+| Name | What it does | Skills | Library | Doc |
+|---|---|---|---|---|
+| Contract markup ([demo](professional/law.html)) | A clause is highlighted, struck out and rewritten while notes slide in | `professional-site`, `gsap-timeline` | GSAP | [professional-sites](../docs/professional-sites.md) |
+| Receipts into a ledger ([demo](professional/accounting.html)) | Loose rows turn, sort into a table and add up to a total | `professional-site`, `gsap-timeline` | GSAP | [professional-sites](../docs/professional-sites.md) |
+| Headline that answers the booking ([demo](professional/clinic.html)) | The headline changes to the time the visitor picks and the card fills with the confirmation | `professional-site`, `gsap-timeline` | GSAP, CSS clip-path | [professional-sites](../docs/professional-sites.md) |
+| Knot pulled straight ([demo](professional/advisory.html)) | One line starts as a tangle and is pulled into a straight rule | `professional-site`, `gsap-timeline` | SVG, GSAP | [professional-sites](../docs/professional-sites.md) |
+| Exploded product ([demo](professional/manufacturing.html)) | A valve opens into its parts with labels that follow them in 3D | `professional-site`, `threejs-fundamentals` | three.js, GSAP | [professional-sites](../docs/professional-sites.md) |
+| Plan becomes the building ([demo](professional/architecture.html)) | A floor plan is drawn, the camera drops and walls and roof rise from the same lines | `professional-site`, `threejs-fundamentals` | three.js, GSAP | [professional-sites](../docs/professional-sites.md) |
+| Tracking that moves the scene ([demo](professional/logistics.html)) | Searching a number makes the crane lift that container onto a truck | `professional-site`, `threejs-fundamentals` | three.js, GSAP | [professional-sites](../docs/professional-sites.md) |
+| Building as the menu ([demo](professional/residences.html)) | Lit windows are homes for sale. Tap one for its plan, price and sun | `professional-site`, `threejs-fundamentals` | three.js raycasting, GSAP | [professional-sites](../docs/professional-sites.md) |
+| Cover you can see ([demo](professional/insurance.html)) | Each switch colours a part of the house and changes the price | `professional-site`, `threejs-fundamentals` | three.js, GSAP | [professional-sites](../docs/professional-sites.md) |
+| One task, start to end ([demo](professional/software.html)) | A gap in the rota is found and filled with one drag | `professional-site`, `gsap-timeline` | GSAP | [professional-sites](../docs/professional-sites.md) |
+
 ## Openings
 
 | Name | What it does | Skills | Library | Prompt | Doc |

@@ -1,8 +1,8 @@
 # Showcase
 
-Six small demos that show what the playbook builds, plus the full [catalogue](CATALOGUE.md) of every effect, section, direction and prompt it knows.
+Demos that show what the playbook builds, plus the full [catalogue](CATALOGUE.md) of every effect, section, direction and prompt it knows.
 
-The demos use made-up words, sample numbers and CSS shapes only: no client work, no photos and no brand. One font (Bricolage Grotesque from Google Fonts), GSAP from a CDN, the easing curves from [docs/motion.md](../docs/motion.md#easing-tokens). Each one respects reduced motion.
+The demos use made-up names, sample numbers and our own drawings and 3D shapes only: no client work, no photos and no brand. Free fonts from Google Fonts, GSAP and three.js from a CDN, the easing curves from [docs/motion.md](../docs/motion.md#easing-tokens). Each one respects reduced motion.
 
 | Demo | File | Shows |
 |---|---|---|
@@ -12,6 +12,23 @@ The demos use made-up words, sample numbers and CSS shapes only: no client work,
 | Short step form | [step-form.html](step-form.html) | One question per step, chips instead of dropdowns, progress, Back, contact last and a clear thank-you |
 | Micro-interactions | [micro.html](micro.html) | Roll button, magnetic button, underline draw, card lift with arrow swap |
 | Phone and desktop | [phone-desktop.html](phone-desktop.html) | The same section at 1280 (pinned sideways gallery) and at 390 (lighter: stacked cards, nothing pinned) |
+
+## Professional websites
+
+Ten openings where the work of the business is the show. Every one has its own look, works on a phone and answers the visitor when used. They share only a small [kit](kit/).
+
+| Business | File | Shows |
+|---|---|---|
+| Law | [professional/law.html](professional/law.html) | A clause is highlighted, struck out and rewritten while notes slide in |
+| Accounting | [professional/accounting.html](professional/accounting.html) | Loose rows turn, sort into a table and add up to a total |
+| Clinic | [professional/clinic.html](professional/clinic.html) | The headline changes to the time the visitor picks and the card fills with the confirmation |
+| Advisory | [professional/advisory.html](professional/advisory.html) | One line starts as a tangle and is pulled into a straight rule |
+| Manufacturing | [professional/manufacturing.html](professional/manufacturing.html) | A valve opens into its parts with labels that follow them in 3D |
+| Architecture | [professional/architecture.html](professional/architecture.html) | A floor plan is drawn, the camera drops and walls and roof rise from the same lines |
+| Logistics | [professional/logistics.html](professional/logistics.html) | Searching a number makes the crane lift that container onto a truck |
+| Residences | [professional/residences.html](professional/residences.html) | Lit windows are homes for sale. Tap one for its plan, price and sun |
+| Insurance | [professional/insurance.html](professional/insurance.html) | Each switch colours a part of the house and changes the price |
+| Software | [professional/software.html](professional/software.html) | A gap in the rota is found and filled with one drag |
 
 ## Open a demo
 
@@ -23,13 +40,13 @@ npx serve showcase        # then open http://localhost:3000/opening.html
 
 Add `?auto` to the form, micro-interaction, slat and phone demos to watch a guided tour (a fake cursor or an automatic scroll). Without it, use them yourself. The phone and desktop demo needs a local server, since it loads itself in two frames.
 
-## Make the GIFs again
+## Record them again
 
-`record.mjs` serves this folder, opens each demo with `?rec`, fakes the page clock and saves one screenshot per frame, then `ffmpeg` builds a GIF with its own palette (800 wide, 14 to 18 frames a second).
+`record.mjs` serves this folder, opens each demo with `?rec`, fakes the page clock and saves one screenshot per frame, then `ffmpeg` builds a GIF for the first six and a smaller WebP loop for the rest. Add `--still 3` for a picture at 3 seconds or `--size 390x844` for a phone.
 
 ```bash
 npm i -D playwright && npx playwright install chromium   # once; ffmpeg must be on PATH
-node showcase/record.mjs              # all six into showcase/media/
+node showcase/record.mjs              # all of them into showcase/media/
 node showcase/record.mjs counter      # one demo
 ```
 

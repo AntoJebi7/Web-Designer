@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: scheduling software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<style>
+:root{--bg:#F5F1F6;--ink:#26142B;--soft:#6D5B72;--c:#7A1F5C;--l:#E7DCE9}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Geist,sans-serif}
+.w{max-width:1360px;margin:auto;padding:0 clamp(20px,4vw,56px)}
+nav{display:flex;gap:30px;align-items:center;height:76px;font-size:15px}nav b{margin-right:auto;font-weight:600;font-size:20px;letter-spacing:-.04em}nav .t{color:var(--c);font-weight:600}
+.h{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;padding:2.6vh 0 30px}h1{font-size:clamp(40px,5vw,70px);line-height:.98;letter-spacing:-.055em;font-weight:500}.h p{font-size:17px;color:var(--soft)}.go{display:inline-flex;height:48px;align-items:center;padding:0 22px;border-radius:10px;background:var(--c);color:#fff;font-weight:500;margin-top:16px}
+.app{background:#fff;border-radius:16px 16px 0 0;box-shadow:0 0 0 1px var(--l),0 40px 80px -40px rgba(38,20,43,.4);height:470px;padding:18px 22px;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;gap:14px;height:40px}.top b{font-weight:600;font-size:18px;letter-spacing:-.02em}.top .m{margin-left:auto;font-size:14px;padding:7px 14px;border-radius:8px;transition:background .3s,color .3s}
+.g{display:grid;grid-template-columns:120px repeat(5,1fr);margin-top:12px;font-size:14px;position:relative}.g>div{height:78px;border-top:1px solid var(--l);display:flex;align-items:center}.g>.d{height:32px;border:0;color:var(--soft)}.g>.d:nth-child(4){color:var(--ink);font-weight:600}
+.g>.s{display:block;border:0;height:58px}.s{position:absolute;height:58px;border-radius:9px;padding:9px 12px;line-height:1.35;font-size:13.5px}.s b{display:block;font-weight:600}
+.a{background:#EADCF4;color:#4B2566}.b{background:#D6EEDF;color:#174F33}.c{background:#FFE3C2;color:#6B3E07}.n{background:#FFD9DC;color:#8E1730}
+@media(max-width:860px){nav a:not(.t){display:none}.h{grid-template-columns:1fr;gap:16px}.app{overflow-x:auto}.g{width:880px}}
+</style></head><body><div class="w"><nav><b>Rotaline</b><a href="#p">Product</a><a href="#c">Prices</a><a href="#h">Help</a><a class="t" href="#t">Try it free</a></nav><div class="h"><h1>A full rota before the coffee is ready.</h1><div><p>Rotaline spots the gaps, knows who is free and fills them in one drag. $4 a month for each person.</p><a class="go" href="#t">Build this week</a></div></div>
+<section class="app" aria-label="Weekly rota"><div class="top"><b>Week of 8 December</b><span class="m" id="m">1 gap on Wednesday</span></div><div class="g" id="g"></div></section></div>
+<script type="module">
+import { start, $, $$, reduce, pointer, recording } from "../kit/demo.js";
+const g = $("#g"), days = ["", "Mon 8", "Tue 9", "Wed 10", "Thu 11", "Fri 12"], ppl = ["Mira", "Tomas", "Juno", "Idris"]; g.innerHTML = days.map((d) => `<div class="d">${d}</div>`).join("") + ppl.map((p) => `<div><b style="font-weight:500">${p}</b></div>` + "<div></div>".repeat(5)).join("");
+const cw = () => (g.clientWidth - 120) / 5, place = (x, r) => ({ left: 120 + x * cw() + 5, top: 32 + r * 78 + 10, width: cw() - 10 }), X = [[0, 0, "a", "Open"], [1, 0, "a", "Open"], [3, 0, "a", "Open"], [0, 1, "b", "Lunch"], [1, 1, "b", "Lunch"], [4, 1, "b", "Lunch"], [1, 2, "c", "Close"], [3, 2, "c", "Close"], [4, 2, "c", "Close"], [0, 3, "c", "Close"], [4, 3, "a", "Open"], [3, 3, "b", "Lunch"]], T = { Open: "8 am to 2 pm", Lunch: "11 am to 4 pm", Close: "3 to 10 pm" };
+const add = ([x, r, c, n], id = "") => { const e = document.createElement("div"); e.className = "s " + c; e.id = id; e.innerHTML = `<b>${n}</b>${T[n]}`; const p = place(x, r); Object.assign(e.style, { left: p.left + "px", top: p.top + "px", width: p.width + "px" }); g.append(e); return e; };
+start(() => {
+  const S = X.map((x) => add(x)), gap = add([2, 0, "n", "Open"], "gap"); gap.innerHTML = "<b>Nobody yet</b>8 am to 2 pm"; const m = $("#m"); gsap.set(m, { backgroundColor: "#FFD9DC", color: "#8E1730" }); if (reduce) return;
+  const mv = S[11], to = place(2, 0), t = gsap.timeline({ defaults: { ease: "power3.out" } }), p = pointer(t);
+  t.from("h1,.h p,.go", { y: 26, opacity: 0, duration: 0.8, stagger: 0.08 }, 0).from(".app", { y: 110, opacity: 0, duration: 1 }, 0.15).from(S, { scale: 0.8, opacity: 0, duration: 0.45, stagger: 0.04, ease: "back.out(1.6)" }, 0.7).fromTo(gap, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5 }, 1.35).to(gap, { x: 4, duration: 0.07, repeat: 5, yoyo: true }, 1.9); if (!recording) return;
+  p.to(mv, 2.6, true, 0.6); mv.style.zIndex = 5; t.to(mv, { rotation: -2.5, scale: 1.05, boxShadow: "0 18px 30px -10px rgba(38,20,43,.4)", duration: 0.2 }, 2.65).to(mv, { left: to.left, top: to.top, duration: 0.9, ease: "power2.inOut" }, 2.85); p.to({ getBoundingClientRect: () => { const r = g.getBoundingClientRect(); return { left: r.left + to.left, top: r.top + to.top }; }, offsetWidth: to.width, offsetHeight: 58 }, 3.75, false, 0.9);
+  t.to(gap, { opacity: 0, duration: 0.2 }, 3.6).to(mv, { rotation: 0, scale: 1, boxShadow: "0 0 0 0 rgba(0,0,0,0)", duration: 0.3, ease: "back.out(2)" }, 3.75).call(() => { mv.className = "s a"; mv.innerHTML = "<b>Open</b>Idris, 8 am to 2 pm"; m.textContent = "Every shift is covered"; }, null, 3.8).to(m, { backgroundColor: "#D6EEDF", color: "#174F33", duration: 0.3 }, 3.8).fromTo(m, { scale: 0.92 }, { scale: 1, duration: 0.5, ease: "back.out(3)" }, 3.8); p.hide(4.4);
+});
+</script></body></html>

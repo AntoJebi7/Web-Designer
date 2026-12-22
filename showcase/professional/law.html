@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: law firm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<style>
+:root{--bg:#F3F6F4;--ink:#10261E;--soft:#54675F;--line:#CBD6D0;--green:#0F5A41;--mark:#CDEB9B}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",sans-serif}
+.w{max-width:1360px;margin:auto;padding:0 clamp(20px,4vw,56px)}
+nav{display:flex;align-items:center;gap:32px;height:80px;font-size:15px}nav b{font:500 22px "Newsreader",serif;margin-right:auto;letter-spacing:-.01em}nav .tel{font-weight:600}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,5vw,80px);align-items:start;padding-top:clamp(20px,4vh,46px)}
+h1{font:350 clamp(44px,5.7vw,84px)/.98 "Newsreader",serif;letter-spacing:-.032em}
+.sub{margin:26px 0 30px;max-width:44ch;font-size:18px;color:var(--soft)}
+.go{display:inline-flex;gap:14px;align-items:center;height:54px;padding:0 24px;border-radius:4px;background:var(--green);color:#fff;font-weight:600}.go span{font-weight:400;opacity:.8}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:28px;justify-content:start;margin-top:46px;font-size:14px;color:var(--soft)}.facts b{display:block;font:400 26px/1.1 "Newsreader",serif;color:var(--ink);margin-bottom:4px}
+.paper{position:relative;background:#fff;border-radius:3px;padding:44px 48px 56px;box-shadow:0 1px 0 #dfe7e2,0 30px 60px -30px rgba(16,38,30,.28);font:400 17px/1.62 "Newsreader",serif;min-height:560px}
+.paper h2{font-size:21px;font-weight:500;display:flex;justify-content:space-between}.paper h2 small{font:400 13px "Instrument Sans";color:var(--soft)}
+.paper p{margin-top:20px;padding-right:150px;display:grid;grid-template-columns:34px 1fr}.paper p>i{font-style:normal;color:var(--soft)}
+mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 60%/var(--p,0%) 88%}
+s{text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 54%/var(--p,0%) 1.5px}
+.new{color:var(--green);font-weight:500}
+.note{position:absolute;right:-28px;width:176px;background:var(--green);color:#fff;border-radius:4px;padding:14px 16px;font:400 14px/1.42 "Instrument Sans";box-shadow:0 16px 30px -14px rgba(15,90,65,.6)}.note b{font-weight:600;display:block;margin-bottom:2px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}nav a:not(.tel){display:none}.paper{padding:28px 22px 40px}.paper p{padding-right:0}.note{position:static;width:auto;margin-top:14px}.facts{gap:18px}}
+</style></head><body>
+<div class="w"><nav><b>Harrow Lane</b><a href="#w">What we do</a><a href="#f">Fees</a><a href="#p">Our lawyers</a><a class="tel" href="tel:+10000000000">Call the office</a></nav>
+<main class="hero"><div><h1>We read the part<br>you were told<br>is standard.</h1><p class="sub">Contract lawyers for small companies. Send the document before you sign it and get it back marked up within two working days.</p><a class="go" href="#send">Send a contract <span>from $450, fixed</span></a>
+<div class="facts" id="f"><div><b>2 days</b>to a marked copy</div><div><b>Fixed fee</b>agreed before we start</div><div><b>One lawyer</b>from start to finish</div></div></div>
+<article class="paper"><h2>Supply agreement <small>Page 4 of 11</small></h2>
+<p><i>7.1</i><span>The Supplier will deliver the goods to the Customer at the address in Schedule 2.</span></p>
+<p><i>7.2</i><span>This agreement <mark id="m1">renews for a further three years unless the Customer gives notice twelve months before it ends.</mark></span></p>
+<p><i>8.1</i><span>The Customer will pay each invoice within <s id="s1">seven days</s> <span class="new" id="n1">thirty days</span> of the date it is received.</span></p>
+<p><i>8.2</i><span>The Supplier <mark id="m2">may raise its prices at any time</mark> <span class="new" id="n2">once a year with sixty days of notice.</span></span></p>
+<aside class="note" id="a1" style="top:150px"><b>This one traps you</b>Miss one date and you pay for three more years. We ask for one month.</aside>
+<aside class="note" id="a2" style="top:438px"><b>Now it has a limit</b>You can plan for it or leave.</aside></article></main></div>
+<script type="module">
+import { start, lines, $, reduce } from "../kit/demo.js";
+start(() => {
+  if (reduce) { gsap.set("mark,s", { "--p": "100%" }); return; }
+  const t = gsap.timeline({ defaults: { ease: "power3.out" } });
+  t.from(lines($("h1")), { yPercent: 108, duration: 1, stagger: 0.09 }, 0)
+   .from(".sub,.go,.facts>div", { y: 18, opacity: 0, duration: 0.7, stagger: 0.07 }, 0.45)
+   .from(".paper", { y: 60, opacity: 0, duration: 1 }, 0.1)
+   .fromTo("#m1", { "--p": "0%" }, { "--p": "100%", duration: 0.9, ease: "power1.inOut" }, 1.15).from("#a1", { x: 26, opacity: 0, duration: 0.55 }, 1.85)
+   .fromTo("#s1", { "--p": "0%" }, { "--p": "100%", duration: 0.35 }, 2.65).from("#n1", { opacity: 0, y: 8, duration: 0.4 }, 2.95)
+   .fromTo("#m2", { "--p": "0%" }, { "--p": "100%", duration: 0.55, ease: "power1.inOut" }, 3.35).from("#n2", { opacity: 0, y: 8, duration: 0.4 }, 3.85).from("#a2", { x: 26, opacity: 0, duration: 0.55 }, 4);
+});
+</script></body></html>
