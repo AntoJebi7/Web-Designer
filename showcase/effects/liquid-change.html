@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: liquid picture change</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<style>
+body{background:#123;color:#fff;font:400 17px/1.5 "Instrument Sans",sans-serif}.w{position:relative;height:100svh;min-height:600px;overflow:hidden}#v,#v canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+header{position:absolute;inset:0 0 auto;padding:28px clamp(20px,4vw,56px);display:flex;justify-content:space-between;font-weight:600;z-index:2;color:#0F2B36}
+h1{position:absolute;left:clamp(20px,4vw,56px);bottom:15vh;font:400 clamp(52px,9.6vw,150px)/.9 "Young Serif",serif;letter-spacing:-.045em;z-index:2}nav{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:34px;display:flex;gap:30px;z-index:2;font-weight:600}nav button{opacity:.62;padding:8px 0;transition:opacity .3s}nav [aria-pressed=true]{opacity:1}nav a{margin-left:auto}nav{white-space:nowrap;align-items:center}@media(max-width:700px){header span{display:none}nav{gap:18px;font-size:15px;flex-wrap:wrap}nav a{width:100%;order:-1;margin:0}h1{bottom:19vh}}
+</style></head><body><div class="w"><div id="v"></div><header><b>Longwater Trails</b><span>Guided walks, 2 to 9 days</span></header><h1 id="t">Red Ridge</h1><nav><button aria-pressed="true">Red Ridge</button><button aria-pressed="false">Cold Bay</button><button aria-pressed="false">Fern Pass</button><a href="#d">See dates and prices</a></nav></div>
+<script type="module">
+import * as THREE from "three"; import { start, $, $$, reduce, recording, pointer } from "../kit/demo.js"; import { art } from "../kit/art.js";
+start(() => {
+  const box = $("#v"), r = new THREE.WebGLRenderer({ preserveDrawingBuffer: true }); r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); box.append(r.domElement); const tx = [art.hills(1600, 1000), art.sea(1600, 1000, ["#9FD3DD", "#fff", "#17798F", "#0E4F66", "#082C3F"]), art.hills(1600, 1000, ["#CFE8C9", "#7DBB8C", "#3F8F76", "#1F5F5C", "#0E3339"])].map((c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; });
+  const u = { a: { value: tx[0] }, b: { value: tx[1] }, p: { value: 0 }, o: { value: new THREE.Vector2(0.3, 0.2) }, s: { value: new THREE.Vector2(1, 1) }, k: { value: 0 } }, sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  // The new picture spreads from the point that was pressed. The edge bends the light like water.
+  sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: u, vertexShader: "varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}", fragmentShader: `varying vec2 v;uniform sampler2D a,b;uniform float p,k;uniform vec2 o,s;
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5);}float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+vec2 c(vec2 q){return (q-.5)*s+.5;}
+void main(){vec2 q=v*vec2(1.6,1.);float w=n(q*2.6+k)*.62+n(q*6.-k)*.26+n(q*13.)*.06;vec2 d=(v-o)*vec2(1.6,1.);float r=length(d)+(w-.5)*.42;float e=p*2.55-.35;float m=smoothstep(e+.02,e-.02,r);float z=exp(-pow((r-e)*7.,2.))*step(.001,p)*step(p,.999);vec2 g=normalize(d+1e-4)*z*.11;vec4 A=texture2D(a,c(v-g*1.2-(v-.5)*p*.12)),B=texture2D(b,c(v+g*.7+(v-.5)*(1.-p)*-.16));vec4 col=mix(A,B,m);col.rgb+=z*z*.16;gl_FragColor=col;
+#include <colorspace_fragment>
+}` })));
+  const size = () => { const w = box.clientWidth, h = box.clientHeight, R = w / h / 1.6; r.setSize(w, h, false); u.s.value.set(Math.min(1, R), Math.min(1, 1 / R)); }; size(); addEventListener("resize", size); gsap.ticker.add((t) => { u.k.value = t * 0.35; r.render(sc, cam); });
+  const T = ["Red Ridge", "Cold Bay", "Fern Pass"], B = $$("nav button"); let cur = 0, busy = false; const go = (i, x, y) => { if (i === cur || busy) return; busy = true; u.a.value = tx[cur]; u.b.value = tx[i]; u.o.value.set(x, y); cur = i; B.forEach((b, j) => b.setAttribute("aria-pressed", j === i)); const d = reduce ? 0 : 1.7; gsap.fromTo(u.p, { value: 0 }, { value: 1, duration: d, ease: "power2.inOut", onComplete() { busy = false; } }); gsap.to("#t", { yPercent: -28, opacity: 0, duration: d * 0.25, ease: "power2.in", onComplete() { $("#t").textContent = T[i]; gsap.fromTo("#t", { yPercent: 34, opacity: 0 }, { yPercent: 0, opacity: 1, duration: d * 0.5, ease: "power3.out" }); } }); };
+  B.forEach((b, i) => { b.onclick = () => { const q = b.getBoundingClientRect(); go(i, (q.left + q.width / 2) / innerWidth, 1 - q.top / innerHeight); }; }); if (!recording) return; const t = gsap.timeline(), p = pointer(t); [[1, 1], [2, 3.2], [0, 5.4]].forEach(([i, at]) => { p.to(B[i], at); t.call(() => B[i].click(), null, at + 0.05); });
+});
+</script></body></html>

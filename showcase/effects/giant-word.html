@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: object through a giant word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#F7C948;--ink:#1F2A1D}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Instrument Sans",sans-serif}.w{position:relative;height:100svh;min-height:600px;overflow:hidden}
+h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 45vw/.8 Anybody;font-stretch:88%;letter-spacing:-.05em;color:#1F6B45}h1 span{display:block}
+.v{position:absolute;inset:0;pointer-events:none}#b{z-index:0}h1{z-index:1}#f{z-index:2}
+header,footer{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:end;z-index:3;font-weight:600}header{top:26px}header b{font-size:21px}footer{bottom:30px}footer{gap:20px}footer p{max-width:27ch;font-weight:400;font-size:18px}footer a{white-space:nowrap;height:54px;padding:0 24px;background:#1F6B45;color:#fff;border-radius:27px;display:grid;place-items:center}
+</style></head><body><div class="w"><div class="v" id="b"></div><h1 aria-label="Peel"><span>P</span><span>E</span><span>E</span><span>L</span></h1><div class="v" id="f"></div><header><b>Peel Juice Bar</b><a href="#m">Menu and prices</a></header><footer><p>Six oranges in every bottle. Nothing else goes in.</p><a href="#o">Order for today</a></footer></div>
+<script type="module">
+import { start, $, reduce, mix } from "../kit/demo.js"; import { stage, THREE } from "../kit/scene.js";
+start(() => {
+  // Two canvases with the same scene: one behind the word and one in front. Each draws only its half of the path.
+  const mk = (box) => { const s = stage($(box), { fov: 26, at: [0, 0, 16], look: [0, 0, 0], env: 0.5, sun: [-5, 8, 9], power: 2.2 }), skin = s.mat("#FF8A1F", { roughness: 0.42 }), c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"); x.fillStyle = "#808080"; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(0,0,0,${0.15 + (i % 7) * 0.05})`; x.beginPath(); x.arc((i * 97.3) % 256, (i * 57.7 + i * i * 0.13) % 256, 1.3, 0, 7); x.fill(); } const bt = new THREE.CanvasTexture(c); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(5, 3); skin.bumpMap = bt; skin.bumpScale = 1.6;
+    const o = new THREE.Group(); s.scene.add(o); s.mesh(new THREE.SphereGeometry(1.45, 64, 48), skin, [0, 0, 0], o).scale.y = 0.95; const leaf = new THREE.Shape(); leaf.moveTo(0, 0); leaf.quadraticCurveTo(0.55, 0.5, 1.5, 0); leaf.quadraticCurveTo(0.55, -0.5, 0, 0); const l = s.mesh(new THREE.ExtrudeGeometry(leaf, { depth: 0.03, bevelEnabled: false, curveSegments: 20 }), s.mat("#2F8F4E", { roughness: 0.5 }), [0, 1.36, 0], o); l.rotation.set(-0.9, 0.2, 0.35); s.mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.3, 12), s.mat("#5B4A2A"), [0, 1.46, 0], o);
+    const sl = new THREE.Group(); s.scene.add(sl); const half = s.mesh(new THREE.SphereGeometry(0.82, 48, 32, 0, Math.PI * 2, 0, Math.PI / 2), skin, [0, 0, 0], sl); const fc = document.createElement("canvas"); fc.width = fc.height = 512; const y = fc.getContext("2d"); y.fillStyle = "#FFF0D0"; y.fillRect(0, 0, 512, 512); y.translate(256, 256); for (let i = 0; i < 10; i++) { y.rotate(Math.PI / 5); y.fillStyle = "#FF9A2E"; y.beginPath(); y.moveTo(0, -18); y.lineTo(56, -196); y.quadraticCurveTo(0, -250, -56, -196); y.closePath(); y.fill(); } const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace; const face = s.mesh(new THREE.CircleGeometry(0.82, 64), new THREE.MeshStandardMaterial({ map: ft, roughness: 0.35 }), [0, 0, 0], sl); face.rotation.x = Math.PI / 2; half.castShadow = false; return { s, o, sl }; };
+  const A = mk("#b"), B = mk("#f"), e = { p: 0, q: 0 }, m = { x: 0, y: 0 };
+  const run = (h, front) => { h.s.draw = (t) => { const a = e.p * Math.PI * 2.5 - 1.5, W = innerWidth / innerHeight, z = Math.cos(a), sx = Math.min(1, W / 1.6); h.o.position.set(Math.sin(a) * 3.9 * sx + m.x, Math.sin(a * 2 + 0.4) * 0.75 + m.y, z * 1.6); h.o.rotation.set(0.25 + e.p * 3, e.p * 9 + t * 0.2, 0.3); h.o.visible = front ? z >= 0 : z < 0; h.o.scale.setScalar(Math.min(1, e.q * 1.2) * mix(0.75, 1, sx)); const b = a + Math.PI * 0.9, zb = Math.cos(b); h.sl.position.set(Math.sin(b) * 4.7 * sx - m.x * 0.6, Math.cos(b * 1.4) * 1.5, zb * 1.2); h.sl.rotation.set(-1.15 + Math.sin(t * 0.9) * 0.2, 0.4, e.p * 5); h.sl.visible = front ? zb >= 0 : zb < 0; h.sl.scale.setScalar(Math.min(1, e.q)); }; }; run(A, false); run(B, true);
+  addEventListener("pointermove", (q) => gsap.to(m, { x: (q.clientX / innerWidth - 0.5) * 0.7, y: -(q.clientY / innerHeight - 0.5) * 0.5, duration: 1.2, ease: "power3.out" })); if (reduce) { e.q = 1; e.p = 0.6; return; }
+  gsap.timeline().from("h1 span", { yPercent: 130, rotation: (i) => [-8, 6, -5, 9][i], duration: 1, stagger: 0.07, ease: "back.out(1.3)" }, 0).to(e, { q: 1, duration: 0.7, ease: "back.out(1.6)" }, 0.45).to(e, { p: 1, duration: 5.6, ease: "power1.inOut" }, 0.4).from("header,footer", { opacity: 0, y: 14, duration: 0.7 }, 0.7).to(e, { p: "+=.12", duration: 5, ease: "sine.inOut", yoyo: true, repeat: -1 });
+});
+</script></body></html>

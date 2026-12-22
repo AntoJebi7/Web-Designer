@@ -13,6 +13,20 @@ The demos use made-up names, sample numbers and our own drawings and 3D shapes o
 | Micro-interactions | [micro.html](micro.html) | Roll button, magnetic button, underline draw, card lift with arrow swap |
 | Phone and desktop | [phone-desktop.html](phone-desktop.html) | The same section at 1280 (pinned sideways gallery) and at 390 (lighter: stacked cards, nothing pinned) |
 
+## Animated effects
+
+| Effect | File | Shows |
+|---|---|---|
+| Stand inside the ring | [effects/ring-carousel.html](effects/ring-carousel.html) | Cards are dealt into a ring, then the camera steps in. |
+| Object that travels | [effects/travelling-object.html](effects/travelling-object.html) | One pot flies through three sections and pours in the middle. |
+| Beads that rebuild | [effects/bead-morph.html](effects/bead-morph.html) | 5,200 beads turn a bottle into a chair. |
+| Through a giant word | [effects/giant-word.html](effects/giant-word.html) | An orange passes in front of the letters and behind them. |
+| Living cloth | [effects/cloth.html](effects/cloth.html) | Fabric moves under the pointer and changes pattern. |
+| Map that unfolds | [effects/map-unfold.html](effects/map-unfold.html) | Paper panels open and a boat draws the route. |
+| Liquid picture change | [effects/liquid-change.html](effects/liquid-change.html) | The new view spreads like water from where you press. |
+| Letters that lean in | [effects/type-wave.html](effects/type-wave.html) | Weight and width follow the pointer. |
+| Picture becomes the page | [effects/open-card.html](effects/open-card.html) | A card grows into its own page and back. |
+
 ## Professional websites
 
 Ten openings where the work of the business is the show. Every one has its own look, works on a phone and answers the visitor when used. They share only a small [kit](kit/).

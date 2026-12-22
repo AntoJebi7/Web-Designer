@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: beads that rebuild themselves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#DDEBF5;--ink:#12283C}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 Outfit,sans-serif}.w{position:relative;height:100svh;min-height:620px;overflow:hidden}#v{position:absolute;inset:0}header{position:absolute;inset:0 0 auto;padding:28px clamp(20px,4vw,56px);display:flex;justify-content:space-between;font-weight:500;z-index:2}header b{font-size:21px;font-weight:600}
+.l{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(30px,8vh,70px);z-index:2;width:min(520px,calc(100% - 40px))}h1{font-size:clamp(46px,6.6vw,98px);line-height:.92;letter-spacing:-.055em;font-weight:500}.l p{margin-top:18px;font-size:19px;max-width:32ch;min-height:3em}
+</style></head><body><div class="w"><div id="v"></div><header><b>Regrain</b><a href="#s">Send us your plastic</a></header><div class="l"><h1 id="h">It was a bottle.</h1><p id="p">Washed, shredded and melted in our own workshop.</p></div></div>
+<script type="module">
+import { start, $, reduce, smooth, clamp, mix } from "../kit/demo.js"; import { stage, THREE } from "../kit/scene.js";
+start(() => {
+  const s = stage($("#v"), { fov: 26, at: [0, 2.6, 17], look: [0, 0, 0], shift: 0.19, env: 0.75, sun: [-6, 9, 8], power: 2.4, shadow: 9 }); s.ground(-3.05, 0.18); let sd = 7; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, N = 5200, r = 0.098;
+  // Points spread evenly over the surface of simple solids: [mesh maker, share of the beads].
+  const cyl = (y0, y1, ra, rb, x = 0, z = 0) => ({ a: Math.PI * (ra + rb) * Math.abs(y1 - y0), p: () => { const t = R(), a = R() * 6.283, q = mix(ra, rb, t); return [x + Math.cos(a) * q, mix(y0, y1, t), z + Math.sin(a) * q]; } }), disc = (y, ra, x = 0, z = 0) => ({ a: Math.PI * ra * ra, p: () => { const a = R() * 6.283, q = Math.sqrt(R()) * ra; return [x + Math.cos(a) * q, y, z + Math.sin(a) * q]; } }), box = (x0, x1, y0, y1, z0, z1) => ({ a: 2 * ((x1 - x0) * (y1 - y0) + (x1 - x0) * (z1 - z0) + (y1 - y0) * (z1 - z0)), p: () => { const X = x1 - x0, Y = y1 - y0, Z = z1 - z0, A = X * Y, B = X * Z, C = Y * Z; let k = R() * (A + B + C), side = R() < 0.5; return k < A ? [x0 + R() * X, y0 + R() * Y, side ? z0 : z1] : k < A + B ? [x0 + R() * X, side ? y0 : y1, z0 + R() * Z] : [side ? x0 : x1, y0 + R() * Y, z0 + R() * Z]; } });
+  const fill = (parts) => { const T = parts.reduce((a, p) => a + p[0].a, 0), out = []; parts.forEach(([p, c], i) => { const n = i === parts.length - 1 ? N - out.length : Math.round(N * p.a / T); for (let k = 0; k < n; k++) out.push([...p.p(), c]); }); return out; }, B = ["#3E9AD6", "#F4F7F9", "#1C5F93", "#F2663B", "#FFC94A"].map((c) => new THREE.Color(c));
+  const bottle = fill([[cyl(-3, 0.7, 1.15, 1.15), 0], [cyl(-1.5, -0.2, 1.17, 1.17), 1], [disc(-3, 1.15), 0], [cyl(0.7, 1.9, 1.15, 0.42), 0], [cyl(1.9, 2.35, 0.42, 0.42), 0], [cyl(2.35, 2.85, 0.52, 0.52), 3], [disc(2.85, 0.52), 3]]), chair = fill([[box(-1.5, 1.5, -0.75, -0.45, -1.3, 1.4), 3], [box(-1.5, 1.5, -0.45, 2.6, -1.45, -1.15), 3], [box(-1.45, -1.17, -3, -0.75, -1.3, -1.02), 4], [box(1.17, 1.45, -3, -0.75, -1.3, -1.02), 4], [box(-1.45, -1.17, -3, -0.75, 1.05, 1.33), 4], [box(1.17, 1.45, -3, -0.75, 1.05, 1.33), 4]]), S = [bottle, chair];
+  chair.sort((a, b) => a[1] - b[1]); bottle.sort((a, b) => a[1] - b[1]);
+  const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(r, 2), new THREE.MeshStandardMaterial({ roughness: 0.38 }), N); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; const g = new THREE.Group(); g.add(mesh); s.scene.add(g); const rn = Array.from({ length: N }, () => [R(), R() * 6.283, R()]), M = new THREE.Matrix4(), col = new THREE.Color(), e = { p: 0, turn: 0, in: 0 };
+  s.draw = (t) => { for (let i = 0; i < N; i++) { const a = S[0][i], b = S[1][i], [q, w, z] = rn[i], p = smooth(clamp(e.p * 1.7 - i / N * 0.45 - q * 0.25)), h = Math.sin(p * Math.PI), rad = h * (1.6 + z * 2.1), an = w + p * 5.2, k = smooth(clamp(e.in * 1.6 - i / N * 0.6)); M.makeTranslation(mix(a[0], b[0], p) + Math.cos(an) * rad, mix(a[1], b[1], p) + h * (z - 0.35) * 1.8 + (1 - k) * 7, mix(a[2], b[2], p) + Math.sin(an) * rad); if (k < 0.01) M.scale(new THREE.Vector3(0.001, 0.001, 0.001)); mesh.setMatrixAt(i, M); mesh.setColorAt(i, col.lerpColors(B[a[3]], B[b[3]], p)); } mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true; g.rotation.y = -0.45 + e.turn + Math.sin(t * 0.4) * 0.05; };
+  const say = (h, p) => gsap.to("#h,#p", { opacity: 0, y: -14, duration: 0.25, onComplete() { $("#h").textContent = h; $("#p").textContent = p; gsap.fromTo("#h,#p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }); } }); if (reduce) { e.in = e.p = 1; $("#h").textContent = "It is your chair."; return; }
+  const t = gsap.timeline({ repeat: -1, repeatDelay: 1 }); t.to(e, { in: 1, duration: 1.3, ease: "none" }, 0).to(e, { p: 1, duration: 2.4, ease: "none" }, 1.8).to(e, { turn: 6.283 + 0.1, duration: 3, ease: "power2.inOut" }, 1.6).call(() => say("It is your chair.", "46 bottles in each one. Guaranteed for ten years."), null, 2.9).to(e, { p: 0, duration: 2.2, ease: "none" }, 7).call(() => say("It was a bottle.", "Washed, shredded and melted in our own workshop."), null, 8);
+});
+</script></body></html>

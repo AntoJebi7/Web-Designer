@@ -30,6 +30,7 @@ def panel(theme, total, note, stats, groups):
     out += [big.draw(str(total), -6, 146, 180, accent, track=-2), mid.draw("effects and designs", 0, 204, 32, ink), mid.draw(note, 0, 238, 20, soft)]
     for i, (n, t) in enumerate(stats):
         x, y = 420 + (i % 3) * 168, 48 + (i // 3) * 100
+        assert x + mid.width(t, 19) <= min(W, x + 160), "Label too long: " + t
         out += [big.draw(str(n), x, y, 50, ink, track=-1.5), mid.draw(t, x, y + 28, 19, soft)]
     rows = -(-len(groups) // 3); top = 312; out.append(f'<path stroke="{line}" stroke-width="2" d="M0 {top}H{W}"/>')
     for i, (t, n) in enumerate(groups):
@@ -57,13 +58,13 @@ def count():
     stats = [
         (len(list((ROOT / "showcase").rglob("*.html"))), "live demos"),
         (len(re.findall(r"^### ", read("docs/category-recipes.md"), re.M)), "business recipes"),
-        (len(re.findall(r"^\| (?!Business|-)", plans, re.M)), "professional plans"),
+        (len(re.findall(r"^\| (?!Business|-)", plans, re.M)), "industry plans"),
         (len(list((ROOT / "docs").glob("*.md"))), "guides"),
         (len(list((ROOT / "research/notes").glob("*.md"))), "research notes"),
-        (len(links), "sources and links"),
+        (len(links), "sources"),
         (len(re.findall(r"^\d+\. \*\*", read("CLAUDE.md"), re.M)), "design rules"),
         (len(re.findall(r"^- \*\*", read("docs/review-lessons.md"), re.M)), "review lessons"),
-        (13, "screen sizes tested"),
+        (13, "screen sizes"),
     ]
     small = [t for n, t in stats if n < FEWEST]
     if small: sys.exit("Too few to show: " + ", ".join(small))

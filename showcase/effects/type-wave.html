@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: letters that follow the pointer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wdth,wght@25..151,100..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<style>
+:root{--bg:#E8432D;--ink:#FFE9DC}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 "Roboto Flex",sans-serif}.w{height:100svh;min-height:600px;padding:26px clamp(18px,3vw,40px);display:flex;flex-direction:column;overflow:hidden}header,footer{display:flex;justify-content:space-between;gap:24px}a{white-space:nowrap}header b{font-size:21px;letter-spacing:-.02em}
+h1{flex:1;display:flex;flex-direction:column;justify-content:center;font-weight:400;cursor:default}h1 div{display:flex;height:27vh;align-items:center}h1 i{font-style:normal;flex:1 1 0;min-width:0;display:flex;align-items:center;height:100%;line-height:.74;will-change:flex-grow}h1 i span{display:block;flex:none;margin-left:50%;transform-origin:50% 50%;white-space:pre}
+</style></head><body><div class="w"><header><b>Low Tide Radio</b><span>On air until 2 am</span></header><h1 aria-label="Turn it up loud"></h1><footer><span>Four DJs, one small room, no adverts</span><a href="#l">Listen now</a></footer></div>
+<script type="module">
+import { start, $, $$, reduce, recording, mix } from "../kit/demo.js";
+const H = $("h1"); H.innerHTML = ["TURN", "IT UP", "LOUD"].map((r) => `<div aria-hidden="true">${[...r].map((c) => `<i><span>${c}</span></i>`).join("")}</div>`).join("");
+start(() => {
+  const rows = $$("h1 div").map((d) => ({ d, y: 0, L: $$("i", d).map((el) => ({ el, s: $("span", el), v: 0, k: el.textContent === " " ? 0.28 : el.textContent === "I" ? 0.42 : 1 })) })), m = { x: 0.5, y: 0.5, on: 0 };
+  // Each letter is measured once at one size, then stretched to fill its cell. Weight and width come from the variable font.
+  const fit = () => { const W = H.clientWidth, h = innerHeight * 0.27; rows.forEach((r, j) => { let sum = 0; r.L.forEach((l, i) => { const cx = (i + 0.5) / r.L.length, dx = (cx - m.x) * 1.7, dy = ((j + 0.5) / 3 - m.y) * 1.3, g = Math.exp(-(dx * dx + dy * dy) * 4.2) * m.on; l.v += (g - l.v) * 0.16; l.g = l.k * (0.55 + l.v * 2.6); sum += l.g; }); r.L.forEach((l) => { const w = W * l.g / sum, wd = mix(40, 151, Math.min(1, w / h / 1.1)), wt = mix(260, 1000, l.v); l.el.style.flexGrow = l.g; l.s.style.fontVariationSettings = `"wdth" ${wd.toFixed(0)}, "wght" ${wt.toFixed(0)}`; l.s.style.fontSize = h * 1.3 + "px"; const nw = l.s.offsetWidth || 1; l.s.style.transform = `translateX(-50%) scaleX(${(w * 0.97 / nw).toFixed(3)})`; }); }); };
+  if (reduce) { m.on = 0; for (let i = 0; i < 30; i++) fit(); return; } gsap.ticker.add(fit); addEventListener("pointermove", (e) => gsap.to(m, { x: e.clientX / innerWidth, y: (e.clientY / innerHeight - 0.09) / 0.82, on: 1, duration: 0.5, ease: "power3.out" })); addEventListener("pointerleave", () => gsap.to(m, { on: 0, duration: 1 }));
+  const t = gsap.timeline({ repeat: -1 }); t.fromTo(m, { x: -0.2, y: 0.16, on: 1 }, { x: 0.95, y: 0.2, duration: 1.6, ease: "sine.inOut" }).to(m, { x: 0.1, y: 0.52, duration: 1.4, ease: "sine.inOut" }).to(m, { x: 0.86, y: 0.84, duration: 1.5, ease: "sine.inOut" }).to(m, { x: -0.2, y: 0.16, duration: 1.3, ease: "sine.inOut" }); addEventListener("pointermove", () => t.kill(), { once: true });
+});
+</script></body></html>

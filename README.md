@@ -11,7 +11,7 @@ Every site loads fast, works on every phone, can be found by search and AI answe
 
 ## Professional websites
 
-The work of the business is the show. Each one below is a live page you can open, use and read the code of. Names and numbers are made up. Built with the [professional-site](skills/professional-site/SKILL.md) skill and its [guide](docs/professional-sites.md), from studies by Nielsen Norman Group, Stanford and W3C ([all sources](research/notes/professional_sites.md)).
+The work of the business is the show. Each one below is a working page: click it for the code, or run `npx serve showcase` to open and use it. Names and numbers are made up. Built with the [professional-site](skills/professional-site/SKILL.md) skill and its [guide](docs/professional-sites.md), from studies by Nielsen Norman Group, Stanford and W3C ([all sources](research/notes/professional_sites.md)).
 
 <table>
 <tr>
@@ -34,6 +34,28 @@ The work of the business is the show. Each one below is a live page you can open
 Also in the set: an [advisory firm](showcase/professional/advisory.html) whose tangled line is pulled straight.
 
 ## Animated websites
+
+Every picture, product and pattern here is drawn in code. Each demo answers the visitor and has a phone version and a reduced motion version.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="showcase/effects/ring-carousel.html"><img src="showcase/media/ring-carousel.webp" alt="Stand inside the ring" width="100%"></a><br><b>Stand inside the ring</b><br>Cards are dealt into a ring, then the camera steps in.</td>
+<td width="33%" valign="top"><a href="showcase/effects/travelling-object.html"><img src="showcase/media/travelling-object.webp" alt="Object that travels" width="100%"></a><br><b>Object that travels</b><br>One pot flies through three sections and pours in the middle.</td>
+<td width="33%" valign="top"><a href="showcase/effects/bead-morph.html"><img src="showcase/media/bead-morph.webp" alt="Beads that rebuild" width="100%"></a><br><b>Beads that rebuild</b><br>5,200 beads turn a bottle into a chair.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="showcase/effects/giant-word.html"><img src="showcase/media/giant-word.webp" alt="Through a giant word" width="100%"></a><br><b>Through a giant word</b><br>An orange passes in front of the letters and behind them.</td>
+<td width="33%" valign="top"><a href="showcase/effects/cloth.html"><img src="showcase/media/cloth.webp" alt="Living cloth" width="100%"></a><br><b>Living cloth</b><br>Fabric moves under the pointer and changes pattern.</td>
+<td width="33%" valign="top"><a href="showcase/effects/map-unfold.html"><img src="showcase/media/map-unfold.webp" alt="Map that unfolds" width="100%"></a><br><b>Map that unfolds</b><br>Paper panels open and a boat draws the route.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="showcase/effects/liquid-change.html"><img src="showcase/media/liquid-change.webp" alt="Liquid picture change" width="100%"></a><br><b>Liquid picture change</b><br>The new view spreads like water from where you press.</td>
+<td width="33%" valign="top"><a href="showcase/effects/type-wave.html"><img src="showcase/media/type-wave.webp" alt="Letters that lean in" width="100%"></a><br><b>Letters that lean in</b><br>Weight and width follow the pointer.</td>
+<td width="33%" valign="top"><a href="showcase/effects/open-card.html"><img src="showcase/media/open-card.webp" alt="Picture becomes the page" width="100%"></a><br><b>Picture becomes the page</b><br>A card grows into its own page and back.</td>
+</tr>
+</table>
+
+The building blocks:
 
 <table>
 <tr>

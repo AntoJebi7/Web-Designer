@@ -29,6 +29,9 @@ const demos = [
     law: [0.9, 5.4], accounting: [0.5, 4.6], clinic: [0.9, 5.6], advisory: [0.6, 5.2],
     manufacturing: [0.8, 5], architecture: [0.4, 5.6], logistics: [0.5, 5.6], residences: [0.5, 5.7], insurance: [0.8, 5.2], software: [0.7, 5],
   }).map(([name, [from, seconds]]) => ({ name, dir: "professional", w: 1280, h: 800, from, seconds, fps: 15 })),
+  ...Object.entries({
+    "ring-carousel": [0.5, 5.6], "giant-word": [0.4, 5.6], "liquid-change": [0.7, 6.4], "type-wave": [0, 5.8], "open-card": [0.6, 5.2], cloth: [0.6, 5.4], "bead-morph": [0.7, 5], "map-unfold": [0.5, 5.4], "travelling-object": [0.4, 5.6],
+  }).map(([name, [from, seconds]]) => ({ name, dir: "effects", w: 1280, h: 800, from, seconds, fps: 15 })),
 ];
 const OUT_W = 800;
 
