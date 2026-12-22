@@ -68,6 +68,12 @@ Corrections an owner made while watching a full build live (December 2026). Each
 
 - **Inner pages use minimal motion.** The home page carries the show. Inner pages (services, about, FAQ, contact, policies) present their information neatly: clear hierarchy, quiet reveals, fast to read.
 
+## Current, not dated
+
+- **No coloured left border on cards.** The owner calls it a very old style. It is also a known sign of a generated page. Use space, type size or a full tint. The full list is in [current-design.md](current-design.md).
+- **Research before each design.** Look at new work from the last twelve months every time. Do not repeat a look because it is easy to make.
+- **Nothing sloppy.** No label crossing a line, no 3D scene that stops in a hard edge, no menu on top of a moving object. Look at desktop and phone pictures before showing anything.
+
 ## Working with agents
 
 - **One owner per file.** Two agents editing the same file broke it twice. Before handing out work, say who owns each file.

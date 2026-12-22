@@ -15,6 +15,8 @@ For a fully unattended run, start it under `/goal` as in [docs/autonomy.md](../.
 
 You are the lead. You run the team in [docs/agents.md](../../docs/agents.md) and follow its rules. If sub-agents are not available, do each agent's job yourself in the same order, reading its file in `agents/` as the instructions.
 
+**Pick the mode first.** For a law firm, clinic, accountant, manufacturer, consultancy, insurer, software company, developer or similar, load [professional-site](../professional-site/SKILL.md) and follow its changes to the steps below. In every mode run [docs/current-design.md](../../docs/current-design.md) before the plan and before showing the work.
+
 ## Live preview and updates (from the first minute)
 
 Before anything else, scaffold the Next.js app, put a one-line "building" page in it and start `next dev -p 3000` in the background. Tell the user: "Watch the site live at http://localhost:3000. It refreshes by itself as each part lands." Then keep the user informed at every step with one or two plain lines: what is done, what is running, what is next and roughly how many minutes are left. Say where to look:

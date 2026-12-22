@@ -46,6 +46,8 @@ Fully automatic. The input is a business name plus whatever details exist. Run `
 22. **Build in public, live.** Start the dev server on `http://localhost:3000` at the very start of a build with a "building" page and tell the user the address. Every section lands there as it is built. Post a short update at every step: what is done, what is running, what is next and roughly how many minutes are left. See [GUIDE.md](GUIDE.md#watch-a-build-live).
 23. **Learn from past reviews.** Before building a section and before showing work, check every item in [docs/review-lessons.md](docs/review-lessons.md). Each one is a correction an owner already made once.
 24. **Every site is one of a kind.** No two builds share a section recipe. Roll each section's direction with `scripts/roll-directions.mjs`, fit it to the business, and log the result in the private build ledger so the next site starts differently ([docs/uniqueness.md](docs/uniqueness.md)).
+25. **Current and neat, never dated.** Run [docs/current-design.md](docs/current-design.md) before the plan and before showing work. No coloured stripe on the left edge of a card, no icon tile above every heading and no other pattern from its list. Look at work from the last twelve months first and write down what you looked at.
+26. **Two kinds of site, both at the top level.** A show site makes people feel something. A professional site helps them decide. Pick the mode first. For law, health, money, property, industry, software and advice use the [professional-site](skills/professional-site/SKILL.md) skill and [docs/professional-sites.md](docs/professional-sites.md).
 
 ## Default stack
 

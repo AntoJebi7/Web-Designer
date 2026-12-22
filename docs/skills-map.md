@@ -134,7 +134,7 @@ Where several skills do the same job, one wins. The others only support it.
 | Performance second opinion | design-taste-frontend `perf.mjs` | antislop-ui Core Web Vitals; impeccable `optimize` | |
 | Final polish | `charles-polish`; impeccable `polish` and `harden` | `antislop-code` (comments) | |
 | Security, cost and privacy | `charles-app-audit` (report, fixes pre-approved) | | |
-| Orchestration | `/build-site` | | `bunshin`, hallmark or taste pipelines |
+| Orchestration | `/build-site`, with `/professional-site` for law, health, money, property, industry and software | | `bunshin`, hallmark or taste pipelines |
 
 Rulings where skills disagree: gradients `in oklch shorter hue`; brand temperature beats blue-tinted greys; one shadow recipe per site (charles-design-tips tip 7 by default); WCAG and APCA both (Lc 75 body, Lc 60 large); sentence case; no dashes in copy; a fixed theme needs its reason in `DESIGN.md`; tap targets 44px and a 16px body floor; scales come from this playbook, never the stubs; at most one glass surface; a marquee only with pause on hover and focus plus a recorded detector ignore line; the real name, address and phone beat any taste rule; one `DESIGN.md` in impeccable's Stitch format; brand-identity-system "premium detail" words stay on the board, never in the site; study a brand's principles, never its look.
 
