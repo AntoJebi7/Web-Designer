@@ -134,14 +134,22 @@ Before each design the agent studies work from the last twelve months, then chec
 
 ## Install
 
-In Claude Code:
+| Where | How |
+|---|---|
+| **Claude Code**, in the terminal or the Code part of the desktop app | The two commands below |
+| **Claude in the browser or the desktop app** | Run `python scripts/build-zip.py`, then add the zip in Claude under Customize, Plugins, Add, Upload plugin |
+| **Codex, Cursor, Copilot, Gemini, Windsurf or another agent** | Clone this repo, open your project and say: *"Read AGENTS.md in [folder] and follow it."* |
 
 ```text
 /plugin marketplace add AntoJebi7/Web-Designer
 /plugin install web-designer@web-designer
 ```
 
-Then ask, for example: *"Build a website for my dental clinic."*
+To update later, in a terminal: `claude plugin marketplace update web-designer`, then `claude plugin update web-designer@web-designer`.
+
+The terminal is best, because it can run the site and check it in a real browser. Tested so far: Claude Code on Windows 11.
+
+Then just ask, for example: *"Build a website for my dental clinic."*
 
 ## Skills (Claude Code)
 

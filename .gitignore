@@ -9,3 +9,4 @@ Thumbs.db
 
 # Licensed prompts and references: kept locally, never published
 references/private/
+dist/
