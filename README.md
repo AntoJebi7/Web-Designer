@@ -132,6 +132,17 @@ Before each design the agent studies work from the last twelve months, then chec
 | Running unattended until done | [docs/autonomy.md](docs/autonomy.md) |
 | The research behind all of this | [research/](research/README.md) |
 
+## Install
+
+In Claude Code:
+
+```text
+/plugin marketplace add AntoJebi7/Web-Designer
+/plugin install web-designer@web-designer
+```
+
+Then ask, for example: *"Build a website for my dental clinic."*
+
 ## Skills (Claude Code)
 
 | Command | What it does |

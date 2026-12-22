@@ -5,6 +5,8 @@ description: Plan, build and review a professional business website such as a la
 
 # Professional website
 
+Before any job read the shared rules in [CLAUDE.md](../../CLAUDE.md). Paths such as `docs/` and `scripts/` start at the top folder of this repo, two levels above this file, not in the website project.
+
 The same craft as every other site in this repo, pointed at a different goal. A visitor comes with a question, a budget and some doubt. The page answers the question, shows the price, proves the claim and makes the next step easy.
 
 Professional does not mean plain, blue or the same as everyone else. Read [docs/professional-sites.md](../../docs/professional-sites.md) first. It holds the evidence, the exact values and the plan for each of the 12 kinds of business. Then follow `/build-site` with the changes below.

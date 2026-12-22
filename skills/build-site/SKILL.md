@@ -5,6 +5,8 @@ description: Fully automatic website builder. Give it a business name (plus any 
 
 # Build site (automatic)
 
+Before any job read the shared rules in [CLAUDE.md](../../CLAUDE.md). Paths such as `docs/` and `scripts/` start at the top folder of this repo, two levels above this file, not in the website project.
+
 Input: a business name, plus anything else the user gives (city, services, URL, logo, photos, brand colours). Output: a finished, original site that passes [docs/quality-standard.md](../../docs/quality-standard.md).
 
 **Ask once, never wait. Never stop until the site is finished top to bottom.** The only question is the intake message in step 0. The build never waits for its answer. Find the data, design references and media yourself from the best current sources. Never ask about design and never ask about paid tools. Decide, write the decision in one line in `DESIGN.md` and keep going. When something is uncertain, choose the most likely option, note the alternative and continue. A missing fact becomes a `TODO(client):` item and a row in `NEEDS.md`, never a blocker and never an invented fact. The user reviews the finished site and decides what to change.

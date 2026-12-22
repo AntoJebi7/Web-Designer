@@ -1,0 +1,14 @@
+{
+  "name": "web-designer",
+  "owner": {
+    "name": "AntoJebi7"
+  },
+  "description": "Designs and builds professional and animated websites with Claude, checked on phones and computers.",
+  "plugins": [
+    {
+      "name": "web-designer",
+      "source": "./",
+      "description": "Designs and builds professional and animated websites with Claude, checked on phones and computers."
+    }
+  ]
+}

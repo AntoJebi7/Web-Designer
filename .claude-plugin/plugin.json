@@ -1,0 +1,18 @@
+{
+  "name": "web-designer",
+  "version": "1.0.0",
+  "description": "Designs and builds professional and animated websites with Claude, checked on phones and computers. Covers site plans for many industries, motion, copy, search and AI visibility, and layout, safe area, palette and copy checks.",
+  "author": {
+    "name": "AntoJebi7"
+  },
+  "homepage": "https://github.com/AntoJebi7/Web-Designer",
+  "repository": "https://github.com/AntoJebi7/Web-Designer",
+  "keywords": [
+    "web design",
+    "website",
+    "animation",
+    "landing page",
+    "responsive",
+    "seo"
+  ]
+}

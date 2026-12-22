@@ -5,6 +5,8 @@ description: Find high-intent comparison, alternative and pricing searches in Go
 
 # Intent pages
 
+Before any job read the shared rules in [CLAUDE.md](../../CLAUDE.md). Paths such as `docs/` and `scripts/` start at the top folder of this repo, two levels above this file, not in the website project.
+
 ## 1. Get the data
 
 Ask the user for a Search Console export (Performance → Search results → Export) covering the last 3 months, with queries and pages, or walk them through the filter in `docs/seo-geo.md`:

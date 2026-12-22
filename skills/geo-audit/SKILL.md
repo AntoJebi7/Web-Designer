@@ -5,6 +5,8 @@ description: Audit how Google, Google AI Overviews and other AI engines see a bu
 
 # GEO audit
 
+Before any job read the shared rules in [CLAUDE.md](../../CLAUDE.md). Paths such as `docs/` and `scripts/` start at the top folder of this repo, two levels above this file, not in the website project.
+
 Input: a website URL. Read `docs/seo-geo.md` first.
 
 ## Phase 1: Discovery
