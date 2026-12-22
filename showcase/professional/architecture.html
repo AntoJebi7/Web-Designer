@@ -17,6 +17,8 @@ nav{position:absolute;inset:0 0 auto;padding:26px clamp(20px,4vw,56px);display:f
 h1{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(92px,12vh,120px);font-size:clamp(44px,6.8vw,100px);line-height:.9;letter-spacing:-.055em;font-weight:500;z-index:2}
 .i{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:34px;display:flex;gap:44px;font-size:15px;z-index:2}.i span{color:var(--soft)}.i a{margin-left:auto;color:var(--c);font-weight:600}
 @media(max-width:700px){nav a:not(:last-child),.i span:nth-child(n+2){display:none}}
+/* A turned phone: keep words clear of the notch at the side. */
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style></head><body><div class="w"><div id="v"></div><nav><b>Olm Studio</b><a href="#p">Projects</a><a href="#s">Studio</a><a href="#w">Write to us</a></nav><h1>Drawn once.<br>Built that way.</h1><div class="i"><b>Courtyard House</b><span>210 m², brick and larch</span><span>Built for $640,000</span><a href="#1">See the drawings</a></div></div>
 <script type="module">
 import { start, $, reduce, mix, seg, smooth, lines } from "../kit/demo.js"; import { stage, THREE } from "../kit/scene.js";

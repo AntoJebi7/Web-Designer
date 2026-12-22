@@ -72,7 +72,7 @@ A feature that is not "widely available" is an extra: the page must be complete 
 
 ## What automation cannot see
 
-Playwright WebKit on Windows is not Safari. It catches layout and API gaps. It does not reproduce the address bar, safe areas, touch momentum, Low Power Mode, real GPU memory, codecs or in-app browsers. `check-layout.mjs` covers what can be checked by machine. The rest is a handover item.
+Playwright WebKit on Windows is not Safari. It catches layout and API gaps. It does not reproduce the address bar, touch momentum, Low Power Mode, real GPU memory, codecs or in-app browsers. `check-layout.mjs` covers what can be checked by machine. `check-safe-area.mjs` acts like phones with a notch, a camera hole and a home bar and lists what they would cover. The rest is a handover item.
 
 ## Handover item: the 15-step real device check
 

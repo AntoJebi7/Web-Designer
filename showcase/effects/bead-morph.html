@@ -13,6 +13,8 @@
 :root{--bg:#DDEBF5;--ink:#12283C}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.5 Outfit,sans-serif}.w{position:relative;height:100svh;min-height:620px;overflow:hidden}#v{position:absolute;inset:0}header{position:absolute;inset:0 0 auto;padding:28px clamp(20px,4vw,56px);display:flex;justify-content:space-between;font-weight:500;z-index:2}header b{font-size:21px;font-weight:600}
 .l{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(30px,8vh,70px);z-index:2;width:min(520px,calc(100% - 40px))}h1{font-size:clamp(46px,6.6vw,98px);line-height:.92;letter-spacing:-.055em;font-weight:500}.l p{margin-top:18px;font-size:19px;max-width:32ch;min-height:3em}
+/* A turned phone: keep words clear of the notch at the side. */
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style></head><body><div class="w"><div id="v"></div><header><b>Regrain</b><a href="#s">Send us your plastic</a></header><div class="l"><h1 id="h">It was a bottle.</h1><p id="p">Washed, shredded and melted in our own workshop.</p></div></div>
 <script type="module">
 import { start, $, reduce, smooth, clamp, mix } from "../kit/demo.js"; import { stage, THREE } from "../kit/scene.js";

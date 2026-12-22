@@ -70,7 +70,7 @@ Run the pass in [docs/current-design.md](../../docs/current-design.md) twice: be
 - [ ] No sign-up is needed to read, see prices or download a data sheet
 - [ ] Works by keyboard, focus is always visible and tap targets are at least 24 by 24 CSS pixels, 44 where there is room
 - [ ] Largest paint within 2.5 seconds, response within 200 milliseconds and layout shift under 0.1 on a mid-range phone
-- [ ] `node scripts/check-layout.mjs`, `node scripts/check-palette.mjs` and `bash scripts/check-copy.sh` pass
+- [ ] `node scripts/check-safe-area.mjs`, `node scripts/check-layout.mjs`, `node scripts/check-palette.mjs` and `bash scripts/check-copy.sh` pass
 - [ ] Cover the logo: it still could not belong to a rival
 
 Then run the full [quality standard](../../docs/quality-standard.md).

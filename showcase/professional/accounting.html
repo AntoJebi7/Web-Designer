@@ -25,6 +25,8 @@ h1{font-size:clamp(42px,5.1vw,74px);line-height:1;letter-spacing:-.045em;font-we
 .row{height:58px;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:8px;font-size:15px;transform-origin:50% 50%}.row em{font-style:normal;justify-self:start;background:var(--tint);color:#0A5A3D;border-radius:5px;padding:3px 9px;font-size:13px;font-weight:500}.row span:first-child{color:var(--soft)}
 .sum{bottom:0;height:82px;background:var(--tint);border-radius:8px;font-weight:600;grid-template-columns:1fr auto}.sum b{font-size:34px;letter-spacing:-.04em;font-weight:600}
 @media(max-width:860px){main{grid-template-columns:1fr}nav a:not(.in){display:none}.head,.row{grid-template-columns:52px 1fr 78px;padding:0 12px;font-size:14px}.row em,.head :nth-child(3){display:none}}
+/* A turned phone: keep words clear of the notch at the side. */
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style></head><body><div class="w"><nav><b>Tallyroom</b><a href="#s">Services</a><a href="#p">Prices</a><a href="#g">Guides</a><a class="in" href="#in">Client sign in</a></nav>
 <main><div><h1>Your year end, finished by the fifth.</h1><p class="sub">Forward your receipts as they come. We sort them, match them to your bank and close the month in five days.</p><a class="go" href="#b">Book a first call</a><span class="pr">Monthly bookkeeping from $280. No setup fee.</span></div>
 <section class="led" aria-label="A month of books"><div class="head"><span>Date</span><span>Paid to</span><span>Category</span><span>Amount</span></div></section></main></div>

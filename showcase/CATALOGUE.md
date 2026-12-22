@@ -213,6 +213,7 @@ Openings where the company's own work is the show. Plans for 12 kinds of busines
 | Hover sound | Sound on hover, off by default | animate | Web Audio | none yet | [uniqueness](../docs/uniqueness.md#menus-extend-them-never-shrink-them) |
 | Attribute effects | Small parallax, magnetic, split text, spotlight and cursor effects set by HTML attributes | animate | StringTune | none yet | [techniques](../docs/techniques.md#also-in-the-repo) |
 | Toasts | Success and error messages after a form or async button | ask-sonner, charles-ux-animation | Sonner | none yet | [skills map](../docs/skills-map.md#motion-and-heroes) |
+| One product on every screen ([demo](effects/every-screen.html)) | The frame changes from iPhone to Android, tablet, Windows, Mac and website and the product rearranges itself | animate, better-typography | Container queries, GSAP | none yet | [product screens](../docs/product-screens.md) |
 | Letters that lean in ([demo](effects/type-wave.html)) | Letters near the pointer grow wider and heavier while the rest make room | animate, better-typography | Variable font, GSAP | none yet | [craft](../docs/craft.md) |
 
 ## 3D and WebGL

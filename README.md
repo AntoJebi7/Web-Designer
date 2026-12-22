@@ -53,6 +53,9 @@ Every picture, product and pattern here is drawn in code. Each demo answers the 
 <td width="33%" valign="top"><a href="showcase/effects/type-wave.html"><img src="showcase/media/type-wave.webp" alt="Letters that lean in" width="100%"></a><br><b>Letters that lean in</b><br>Weight and width follow the pointer.</td>
 <td width="33%" valign="top"><a href="showcase/effects/open-card.html"><img src="showcase/media/open-card.webp" alt="Picture becomes the page" width="100%"></a><br><b>Picture becomes the page</b><br>A card grows into its own page and back.</td>
 </tr>
+<tr>
+<td width="33%" valign="top"><a href="showcase/effects/every-screen.html"><img src="showcase/media/every-screen.webp" alt="One product, every screen" width="100%"></a><br><b>One product, every screen</b><br>iPhone, Android, tablet, Windows, Mac and website.</td>
+</tr>
 </table>
 
 The building blocks:
@@ -143,6 +146,8 @@ Agents live in `agents/` (researcher, design director, copywriter, section build
 Skills live in `skills/`. Copy them to `.claude/skills/` in a project, or to `~/.claude/skills/` to use them everywhere.
 
 ## Layout check
+
+`node scripts/check-safe-area.mjs http://localhost:3000 / /contact` finds text and buttons under a notch, camera hole or home bar.
 
 `node scripts/check-layout.mjs http://localhost:3000 / /contact` checks 13 screen sizes (including a foldable and a short laptop) for sideways scroll, cut-off text, edge problems, tiny text and small tap targets, with screenshots. It also checks type and spacing: body line length and line height, body size on phones, too many font families, script fonts used where they cannot be read, overlapping text and heading spacing. Section fit: the main action on the first screen, headings stranded at the fold, pinned or sticky content taller than the screen, sticky bars over 22% of the screen and cropped focal areas, with one screenshot per section. Phones and browsers: fixed or sticky elements that break inside their parents, form fields that make iOS zoom, autoplay video rules, extra WebGL contexts, a CSS scan for `100vh`, sticky hover and fixed backgrounds, a reduced-motion pass and a no-JavaScript pass.
 

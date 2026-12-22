@@ -24,6 +24,7 @@ The demos use made-up names, sample numbers and our own drawings and 3D shapes o
 | Living cloth | [effects/cloth.html](effects/cloth.html) | Fabric moves under the pointer and changes pattern. |
 | Map that unfolds | [effects/map-unfold.html](effects/map-unfold.html) | Paper panels open and a boat draws the route. |
 | Liquid picture change | [effects/liquid-change.html](effects/liquid-change.html) | The new view spreads like water from where you press. |
+| One product, every screen | [effects/every-screen.html](effects/every-screen.html) | iPhone, Android, tablet, Windows, Mac and website. The layout follows the frame. |
 | Letters that lean in | [effects/type-wave.html](effects/type-wave.html) | Weight and width follow the pointer. |
 | Picture becomes the page | [effects/open-card.html](effects/open-card.html) | A card grows into its own page and back. |
 

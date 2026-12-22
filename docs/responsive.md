@@ -50,7 +50,7 @@ The rules that prevent them:
 4. **Fluid type:** every display size uses `clamp(min, vw-based, max)`. Check the minimum at 320px: the longest word of the headline must fit with the gutter.
 5. **Gutters:** at least 20px each side on phones, from one container class. Nothing with text touches the screen edge.
 6. **Viewport height:** `min-height: 100svh` for heroes (`100dvh` only when the content must track the address bar). Never plain `100vh` on mobile.
-7. **Safe areas:** `viewport-fit=cover` and `padding: env(safe-area-inset-*)` for anything fixed to the screen edges (nav, bottom bars, sticky buttons).
+7. **Safe areas:** `viewport-fit=cover` and `padding: env(safe-area-inset-*)` for anything fixed to the screen edges (nav, bottom bars, sticky buttons). A turned phone has its notch at the side, so page text needs the left and right values too. Test with `node scripts/check-safe-area.mjs`.
 8. **Media:** `max-width: 100%` and a reserved `aspect-ratio` on every image, video and canvas. Full-bleed media uses `width: 100%`, never `100vw` (which includes the scrollbar).
 9. **Absolutely positioned decoration:** inside a parent with `overflow: clip` and `position: relative`.
 10. **Off-screen start states:** animations that start off screen (`x: 100%`) need a clipping parent, or the page scrolls sideways before they run.

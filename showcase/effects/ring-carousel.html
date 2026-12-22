@@ -15,6 +15,8 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Gabarito,sans-serif
 header{position:absolute;inset:0 0 auto;padding:26px clamp(20px,4vw,56px);display:flex;justify-content:space-between;z-index:2;font-weight:500}header b{font-size:21px;letter-spacing:-.02em}
 h1{position:absolute;left:0;right:0;bottom:7vh;text-align:center;font-size:clamp(40px,6.4vw,94px);line-height:.94;letter-spacing:-.045em;font-weight:600;z-index:2;pointer-events:none}
 #n{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(60px,9vw,130px);font-weight:600;letter-spacing:-.05em;z-index:1;pointer-events:none}
+/* A turned phone: keep words clear of the notch at the side. */
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style></head><body><div class="w"><div id="v"></div><header><b>Halfmoon Prints</b><span>Drag to look around</span></header><div id="n" aria-hidden="true">0</div><h1>Stand inside the shop.</h1></div>
 <script type="module">
 import { start, $, reduce, mix, smooth, seg, lines } from "../kit/demo.js"; import { stage, THREE } from "../kit/scene.js"; import { art } from "../kit/art.js";

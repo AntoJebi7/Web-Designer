@@ -38,7 +38,7 @@ Fully automatic. The input is a business name plus whatever details exist. Run `
 14. **Latest and tailored.** Every package at its latest stable version, checked against current docs before use. Nothing left at its default look: icons, components and library effects are chosen and restyled for this business. See [docs/stack.md](docs/stack.md#latest-and-tailored).
 15. **No secrets in code.** Keys live in environment variables. See [docs/security.md](docs/security.md).
 16. **Phones and browsers.** Apply the scaffold defaults in [docs/browsers.md](docs/browsers.md) from the first commit: `100svh`, `ignoreMobileResize`, fixed UI through portals, `overflow: clip`, `viewport-fit=cover`, `color-scheme`, hover only inside `(hover: hover)`, 16px form fields, gated new features.
-17. **Every section fits its screen.** Main action on the first screen, no heading stranded at the fold, pins that fit or switch off, sticky UI at most about a fifth of the screen, focal points never cropped: [docs/viewport-fit.md](docs/viewport-fit.md).
+17. **Every section fits its screen.** Main action on the first screen, no heading stranded at the fold, pins that fit or switch off, sticky UI at most about a fifth of the screen, focal points never cropped: [docs/viewport-fit.md](docs/viewport-fit.md). Apps and software are shown in the right frame (iPhone, Android, tablet, Windows, Mac or website) by [docs/product-screens.md](docs/product-screens.md).
 18. **Never seen before.** Every section passes the "Seen it before" gate in [docs/quality-standard.md](docs/quality-standard.md#seen-it-before-gate): no layout, effect or template a visitor would recognise, every idea traced to this business.
 19. **Draft images never go live.** Without client images the build may use the best-matching images found anywhere as preview drafts, each listed in `media/CREDITS.md` as `DRAFT-REPLACE` with its source URL. Launch is blocked until every one is replaced by the client's own or licensed images ([docs/media.md](docs/media.md)).
 20. **A cinematic opening on every site.** The first second sets the bar. Every hero has an opening sequence at the level of the studied reels: a loader that becomes the hero, a subject passing in front of a giant word, or an original idea of the same weight ([docs/techniques.md](docs/techniques.md#living-hero-patterns)). It runs about 3 to 4.5 seconds on every page load, skips on Escape, Tab or a skip button. It shows the final state under reduced motion. A static photo beside a headline is never a hero.
@@ -63,6 +63,7 @@ Use the `/build-site` skill for a new site or a rebuild. It follows the steps in
 
 - [ ] Visual review passed: average 8+, nothing under 7 ([docs/quality-standard.md](docs/quality-standard.md#visual-review))
 - [ ] Lighthouse mobile: Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+
+- [ ] `scripts/check-safe-area.mjs` finds nothing under a notch, camera hole or home bar, upright and turned
 - [ ] `scripts/check-layout.mjs` zero problems at all 13 sizes, including the section fit, reduced-motion and phone checks
 - [ ] Every page has a title, a meta description and a share preview (`og:image` 1200x630, Twitter card)
 - [ ] No `DRAFT-REPLACE` image left in `media/CREDITS.md` before launch

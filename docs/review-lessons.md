@@ -74,6 +74,11 @@ Corrections an owner made while watching a full build live (December 2026). Each
 - **Research before each design.** Look at new work from the last twelve months every time. Do not repeat a look because it is easy to make.
 - **Nothing sloppy.** No label crossing a line, no 3D scene that stops in a hard edge, no menu on top of a moving object. Look at desktop and phone pictures before showing anything.
 
+## Phones and frames
+
+- **A rule without a test gets missed.** Safe areas were written down from the start, yet several demos had text under the notch when the phone was turned. Run `check-safe-area.mjs` on every page.
+- **Every kind of screen.** Show apps on Android as well as iPhone, software in its own window and websites in a browser. The frame, bars and arrows must match the system.
+
 ## Working with agents
 
 - **One owner per file.** Two agents editing the same file broke it twice. Before handing out work, say who owns each file.

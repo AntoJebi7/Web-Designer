@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: one product on every screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+:root{--ink:#0C2740;--soft:#4A6379;--hot:#D9480F;--sky:#C9DFF0}
+body{background:var(--sky);color:var(--ink);font:400 17px/1.5 "Instrument Sans",sans-serif}
+.page{height:100svh;min-height:620px;display:grid;grid-template-rows:auto auto 1fr auto;padding:max(24px,env(safe-area-inset-top)) clamp(18px,4vw,56px) max(22px,env(safe-area-inset-bottom));gap:14px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;font-weight:600}header b{font-size:21px;letter-spacing:-.02em}header a{min-height:44px;display:grid;place-items:center}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.04em;font-weight:600;text-align:center}
+.stage{position:relative;min-height:0}.dev{position:absolute;left:50%;top:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 var(--rim) var(--case),0 30px 60px rgba(12,39,64,.24);will-change:transform,width,height}
+.pick{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.pick button{min-height:44px;padding:0 18px;border-radius:22px;font-weight:600;font-size:16px;transition:background .25s,color .25s}.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(hover:hover){.pick button:not([aria-pressed=true]):hover{background:rgba(12,39,64,.1)}}
+.bar{position:absolute;inset:0 0 auto;height:var(--top);z-index:3;font-size:13px;font-weight:600}.bar>*{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transition:opacity .25s}.dev[data-d=iphone] .ip,.dev[data-d=android] .an,.dev[data-d=tablet] .an,.dev[data-d=windows] .wi,.dev[data-d=mac] .ma,.dev[data-d=website] .we{opacity:1}
+.ip,.an{justify-content:space-between;padding:0 26px}.ip i{position:absolute;left:50%;top:10px;width:84px;height:24px;margin-left:-42px;border-radius:12px;background:#000}.an i{position:absolute;left:50%;top:10px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#000}.dev[data-d=tablet] .an i{display:none}
+.wi,.ma,.we{background:#EDF1F5;padding:0 14px;color:var(--soft)}.wi span{margin-left:auto;display:flex;gap:26px}.dots{display:flex;gap:8px}.dots u{width:12px;height:12px;border-radius:50%;background:#FF5F57}.dots u+u{background:#FEBC2E}.dots u+u+u{background:#28C840}.ma b{position:absolute;left:0;right:0;text-align:center;font-weight:600}.we em{font-style:normal;font-weight:500;margin:0 auto;background:#fff;border-radius:8px;padding:4px 70px;color:var(--ink)}
+.home{position:absolute;left:50%;bottom:8px;width:104px;height:4px;margin-left:-52px;border-radius:2px;background:var(--ink);opacity:0;transition:opacity .25s;z-index:4}.dev[data-d=iphone] .home,.dev[data-d=android] .home{opacity:1}
+/* The product lays itself out by the width it is given, not by the width of the browser. */
+.app{position:absolute;inset:var(--top) 0 0;container-type:inline-size}.in{height:100%;display:grid;grid-template:1fr / 1fr}.side,.plan{display:none}.list{padding:14px 18px;overflow:hidden}.list h2{font-size:23px;font-weight:650;letter-spacing:-.02em;margin-bottom:8px}.list button{width:100%;display:grid;grid-template-columns:52px 1fr auto;align-items:center;text-align:left;min-height:54px;border-top:1px solid #E3EAF0;font-size:15.5px}.list time{font-weight:650}.list small{display:block;font-size:13px;color:var(--soft)}.st{font-size:13px;font-weight:600;color:var(--soft)}.list button[aria-pressed=true] .st{color:var(--hot)}
+.tabs{position:absolute;inset:auto 0 0;padding:10px 0 26px;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #E3EAF0;font-size:13px;font-weight:600;color:var(--soft)}.tabs b{color:var(--hot);font-weight:650}
+@container (min-width:560px){.in{grid-template-columns:270px 1fr}.plan{display:block;background:#F1F6FA;position:relative}.tabs{display:none}}
+@container (min-width:800px){.in{grid-template-columns:150px 280px 1fr}.side{display:grid;align-content:start;gap:4px;padding:18px 12px;background:var(--ink);color:#C4D5E3;font-size:15px;font-weight:500}.side b{color:#fff;font-weight:600;background:rgba(255,255,255,.14);border-radius:8px}.side>*{padding:8px 10px}}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}.t{cursor:pointer}.t *{transition:fill .3s}.t .s{fill:#C5D6E4}.t .c{fill:#fff}.t text{font:600 15px "Instrument Sans",sans-serif;fill:var(--ink);text-anchor:middle}.t.on .c{fill:var(--hot)}.t.on text{fill:#fff}
+@media(max-width:600px){.pick button{padding:0 13px;font-size:15px}.pick{gap:2px}}
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}.page{height:auto;overflow:visible}.stage{height:420px}}
+</style>
+</head>
+<body><div class="page"><header><b>Seatline</b><a href="#try">Try it free</a></header><h1>One booking book. Every screen.</h1>
+<div class="stage"><div class="dev" data-d="iphone"><div class="bar" aria-hidden="true"><div class="ip"><span>9:41</span><i></i><span>5G</span></div><div class="an"><span>9:41</span><i></i><span>5G</span></div><div class="wi">Seatline<span><svg width="12" height="12" stroke="currentColor"><path d="M1 6h10"/></svg><svg width="12" height="12" fill="none" stroke="currentColor"><path d="M1.500 1.500h9v9h-9z"/></svg><svg width="12" height="12" stroke="currentColor"><path d="M1 1l10 10M11 1L1 11"/></svg></span></div><div class="ma"><span class="dots"><u></u><u></u><u></u></span><b>Seatline</b></div><div class="we"><span class="dots"><u></u><u></u><u></u></span><em>seatline.example</em></div></div>
+<div class="app"><div class="in"><nav class="side" aria-label="Product sections"><b>Tonight</b><span>Guests</span><span>Tables</span><span>Reports</span></nav><div class="list"><h2>Tonight</h2><div id="rows"></div></div><div class="plan"><svg viewBox="0 0 420 420" preserveAspectRatio="xMidYMid meet" id="plan" aria-hidden="true"></svg></div></div><div class="tabs" aria-hidden="true"><b>Tonight</b><span>Guests</span><span>Tables</span></div></div><i class="home"></i></div></div>
+<div class="pick" role="group" aria-label="Choose a screen"></div></div>
+<script type="module">
+import { start, $, $$, reduce, pointer } from "../kit/demo.js";
+// Real proportions of each screen. top: the system bar. r: corner. rim: the edge of the device.
+const D = { iphone: ["iPhone", 300, 610, 46, 44, 9, "#101418"], android: ["Android", 292, 610, 40, 30, 8, "#23282E"], tablet: ["Tablet", 780, 570, 34, 26, 13, "#23282E"], windows: ["Windows", 1010, 590, 36, 8, 1, "#9DB2C4"], mac: ["Mac", 1010, 590, 38, 12, 1, "#9DB2C4"], website: ["Website", 1040, 590, 46, 12, 1, "#9DB2C4"] };
+const G = [["18:30", "Nora Finch", "4 guests", 3], ["19:00", "Tomas Vale", "2 guests", 1], ["19:15", "Juno Kim", "6 guests", 5], ["19:45", "Elio Park", "3 guests", 2], ["20:15", "Mira Holt", "2 guests", 6]], T = [[90, 90, 2], [210, 90, 4], [330, 90, 4], [90, 225, 2], [230, 225, 6], [90, 345, 2], [230, 345, 4], [345, 300, 2]];
+$("#rows").innerHTML = G.map(([a, n, g, t]) => `<button aria-pressed="false" data-t="${t}"><time>${a}</time><span>${n}<small>${g}</small></span><span class="st">Table ${t}</span></button>`).join("");
+$("#plan").innerHTML = T.map(([x, y, s], i) => { const w = s > 4 ? 100 : 62, h = 62; return `<g class="t" data-t="${i + 1}">${Array.from({ length: s }, (_, k) => { const top = k % 2 === 0, n = Math.ceil(s / 2), q = (Math.floor(k / 2) + .5) / n; return `<rect class="s" x="${x - w / 2 + q * w - 11}" y="${top ? y - h / 2 - 13 : y + h / 2 + 3}" width="22" height="10" rx="5"/>`; }).join("")}<rect class="c" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="14"/><text x="${x}" y="${y + 5}">${i + 1}</text></g>`; }).join("");
+const dev = $(".dev"), stage = $(".stage"), pick = $(".pick"), now = { w: 300, h: 610, top: 46, r: 44, rim: 9 }; pick.innerHTML = Object.entries(D).map(([k, d]) => `<button data-k="${k}" aria-pressed="false">${d[0]}</button>`).join("");
+const seat = (t) => { $$("#rows button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === String(t))); $$(".t").forEach((g) => g.classList.toggle("on", g.dataset.t === String(t))); };
+const place = () => { const k = Math.min(1, (stage.clientWidth - 30) / now.w, (stage.clientHeight - 34) / now.h); gsap.set(dev, { width: now.w, height: now.h, borderRadius: now.r, xPercent: -50, yPercent: -50, scale: k, "--top": now.top + "px", "--rim": now.rim + "px" }); };
+let run; const show = (k, quick) => { const [, w, h, top, r, rim, c] = D[k]; dev.dataset.d = k; $$("button", pick).forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k)); run?.kill(); gsap.set(dev, { "--case": c }); run = gsap.to(now, { w, h, top, r, rim, duration: quick || reduce ? 0 : .75, ease: "power4.inOut", onUpdate: place, onComplete: place }); };
+show("iphone", true); seat(3); place(); addEventListener("resize", place);
+pick.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { tour?.kill(); show(b.dataset.k); } }); $("#rows").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) seat(b.dataset.t); }); $("#plan").addEventListener("click", (e) => { const g = e.target.closest(".t"); if (g) seat(g.dataset.t); });
+let tour; start(() => { if (reduce) return; tour = gsap.timeline(); const p = pointer(tour); [["android", 1], ["tablet", 2.1], ["windows", 3.4], ["website", 4.7]].forEach(([k, t], i) => { p.to(`[data-k=${k}]`, t, true, .55); tour.call(() => { show(k); seat([1, 5, 2, 3][i]); }, null, t + .05); }); tour.call(() => { show("iphone"); seat(3); }, null, 6.1); });
+</script></body></html>

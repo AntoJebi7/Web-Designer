@@ -15,6 +15,8 @@ body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Instrument Sans",s
 h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 45vw/.8 Anybody;font-stretch:88%;letter-spacing:-.05em;color:#1F6B45}h1 span{display:block}
 .v{position:absolute;inset:0;pointer-events:none}#b{z-index:0}h1{z-index:1}#f{z-index:2}
 header,footer{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:end;z-index:3;font-weight:600}header{top:26px}header b{font-size:21px}footer{bottom:30px}footer{gap:20px}footer p{max-width:27ch;font-weight:400;font-size:18px}footer a{white-space:nowrap;height:54px;padding:0 24px;background:#1F6B45;color:#fff;border-radius:27px;display:grid;place-items:center}
+/* A turned phone: keep words clear of the notch at the side. */
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style></head><body><div class="w"><div class="v" id="b"></div><h1 aria-label="Peel"><span>P</span><span>E</span><span>E</span><span>L</span></h1><div class="v" id="f"></div><header><b>Peel Juice Bar</b><a href="#m">Menu and prices</a></header><footer><p>Six oranges in every bottle. Nothing else goes in.</p><a href="#o">Order for today</a></footer></div>
 <script type="module">
 import { start, $, reduce, mix } from "../kit/demo.js"; import { stage, THREE } from "../kit/scene.js";

@@ -25,6 +25,8 @@ h1{font-size:clamp(44px,5.6vw,82px);line-height:.98;letter-spacing:-.05em;font-w
 .go{display:block;width:100%;height:56px;border-radius:14px;margin-top:20px;background:var(--c);color:#fff;font-weight:600;font-size:17px}
 .done{position:absolute;inset:0;background:var(--c);color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;clip-path:circle(0 at 50% 92%)}.done svg{margin-bottom:auto}.done b{font-size:38px;line-height:1.05;letter-spacing:-.035em;font-weight:600}.done p{margin-top:14px;color:#D5F0EF}
 @media(max-width:860px){main{grid-template-columns:1fr}nav a{display:none}.how{flex-wrap:wrap}}
+/* A turned phone: keep words clear of the notch at the side. */
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style></head><body><div class="w"><nav><b>Northside Dental</b><a href="#t">Treatments and prices</a><a href="#d">Dentists</a><span class="open"><i></i>Open until 6 pm</span></nav>
 <main><div><h1>A dentist<br>can see you<br><span class="t" id="t">today at 4:20</span></h1><p class="sub">Pick a time and it is yours. No phone queue, no account and a price before we begin.</p><div class="how"><span><b>$65</b>first check</span><span><b>40 minutes</b>with one dentist</span><span><b>Free parking</b>behind the clinic</span></div></div>
 <section class="card" aria-label="Book a visit"><h2>Choose a time</h2><div class="days"></div><div class="slots num"></div><div class="who"><i>AR</i><span><b style="font-weight:600">Dr Ana Reyes</b><small>General dentist, here since 2014</small></span></div><button class="go">Book this visit</button>

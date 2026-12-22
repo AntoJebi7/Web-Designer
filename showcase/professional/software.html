@@ -21,6 +21,8 @@ nav{display:flex;gap:30px;align-items:center;height:76px;font-size:15px}nav b{ma
 .g>.s{display:block;border:0;height:58px}.s{position:absolute;height:58px;border-radius:9px;padding:9px 12px;line-height:1.35;font-size:13.5px}.s b{display:block;font-weight:600}
 .a{background:#EADCF4;color:#4B2566}.b{background:#D6EEDF;color:#174F33}.c{background:#FFE3C2;color:#6B3E07}.n{background:#FFD9DC;color:#8E1730}
 @media(max-width:860px){nav a:not(.t){display:none}.h{grid-template-columns:1fr;gap:16px}.app{overflow-x:auto}.g{width:880px}}
+/* A turned phone: keep words clear of the notch at the side. */
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style></head><body><div class="w"><nav><b>Rotaline</b><a href="#p">Product</a><a href="#c">Prices</a><a href="#h">Help</a><a class="t" href="#t">Try it free</a></nav><div class="h"><h1>A full rota before the coffee is ready.</h1><div><p>Rotaline spots the gaps, knows who is free and fills them in one drag. $4 a month for each person.</p><a class="go" href="#t">Build this week</a></div></div>
 <section class="app" aria-label="Weekly rota"><div class="top"><b>Week of 8 December</b><span class="m" id="m">1 gap on Wednesday</span></div><div class="g" id="g"></div></section></div>
 <script type="module">

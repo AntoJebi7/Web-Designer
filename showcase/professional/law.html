@@ -27,6 +27,8 @@ s{text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) no-repe
 .new{color:var(--green);font-weight:500}
 .note{position:absolute;right:-28px;width:176px;background:var(--green);color:#fff;border-radius:4px;padding:14px 16px;font:400 14px/1.42 "Instrument Sans";box-shadow:0 16px 30px -14px rgba(15,90,65,.6)}.note b{font-weight:600;display:block;margin-bottom:2px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}nav a:not(.tel){display:none}.paper{padding:28px 22px 40px}.paper p{padding-right:0}.note{position:static;width:auto;margin-top:14px}.facts{gap:18px}}
+/* A turned phone: keep words clear of the notch at the side. */
+@media (orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 </style></head><body>
 <div class="w"><nav><b>Harrow Lane</b><a href="#w">What we do</a><a href="#f">Fees</a><a href="#p">Our lawyers</a><a class="tel" href="tel:+10000000000">Call the office</a></nav>
 <main class="hero"><div><h1>We read the part<br>you were told<br>is standard.</h1><p class="sub">Contract lawyers for small companies. Send the document before you sign it and get it back marked up within two working days.</p><a class="go" href="#send">Send a contract <span>from $450, fixed</span></a>

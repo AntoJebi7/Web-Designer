@@ -88,6 +88,7 @@ Read both reports. Fix every blocking item and every QA failure, then the visual
 **Do not stop early.** Run at least three full review rounds, even if round one passes: each round looks with fresh eyes and catches what the last one missed. Keep going until all of these hold in the same round:
 - visual average 8 or more, no score under 7, Signature 8 or more, mobile 8 or more;
 - QA zero failures;
+- `node scripts/check-safe-area.mjs` finds nothing covered by a notch, camera hole or home bar;
 - `node scripts/check-layout.mjs` zero problems at all 13 sizes and in the reduced-motion pass ([docs/responsive.md](../../docs/responsive.md), [docs/viewport-fit.md](../../docs/viewport-fit.md), [docs/browsers.md](../../docs/browsers.md));
 - every section PASS on the section fit rubric and the "Seen it before" gate ([docs/quality-standard.md](../../docs/quality-standard.md#seen-it-before-gate)).
 
